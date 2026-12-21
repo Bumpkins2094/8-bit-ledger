@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-active-theme="sheet">
   <header class="rpg-box header">
     <h1>8-BIT LEDGER</h1>
     <p class="subtitle">D&amp;D 2024 Party &amp; DM Vault</p>
@@ -20,11 +20,11 @@
       <button id="printSheetBtn" class="rpg-btn mini accent" type="button">PRINT SHEET</button>
     </div>
     <nav class="tabs no-print">
-      <button class="tab-btn active" data-tab="sheet">Hero Sheet</button>
-      <button class="tab-btn" data-tab="spellbook">Spellbook</button>
-      <button class="tab-btn" data-tab="journal">Party Journal</button>
-      <button class="tab-btn" data-tab="dm">DM Forge</button>
-      <button class="tab-btn" data-tab="share">Share / Import</button>
+      <button class="tab-btn active" data-tab="sheet" data-theme="sheet"><span class="tab-ico">⚔</span> Hero Sheet</button>
+      <button class="tab-btn" data-tab="spellbook" data-theme="spellbook"><span class="tab-ico">✦</span> Spellbook</button>
+      <button class="tab-btn" data-tab="journal" data-theme="journal"><span class="tab-ico">📜</span> Party Journal</button>
+      <button class="tab-btn" data-tab="dm" data-theme="dm"><span class="tab-ico">⚒</span> DM Forge</button>
+      <button class="tab-btn" data-tab="share" data-theme="share"><span class="tab-ico">⇄</span> Share / Import</button>
     </nav>
   </header>
 
@@ -35,7 +35,9 @@
 
   <main>
     <!-- ==================== HERO SHEET TAB ==================== -->
-    <section id="sheet" class="tab-content active">
+    <section id="sheet" class="tab-content active" data-theme="sheet">
+      <div class="zone-ribbon no-print">ZONE 01 // HERO SHEET — STATS, VITALS &amp; GEAR</div>
+
       <!-- Character Creator (auto-hides once required fields are complete) -->
       <div id="creatorBox" class="rpg-box collapsible no-print">
         <div class="box-header">
@@ -302,7 +304,9 @@
     </section>
 
     <!-- ==================== SPELLBOOK TAB ==================== -->
-    <section id="spellbook" class="tab-content">
+    <section id="spellbook" class="tab-content" data-theme="spellbook">
+      <div class="zone-ribbon no-print">ZONE 02 // ARCANE SPELLBOOK — SLOTS, CONCENTRATION &amp; CASTING</div>
+
       <div class="rpg-box collapsible">
         <div class="box-header">
           <h2>[ SPELL SLOTS, CONCENTRATION &amp; REST ]</h2>
@@ -369,7 +373,9 @@
     </section>
 
     <!-- ==================== PARTY JOURNAL TAB ==================== -->
-    <section id="journal" class="tab-content">
+    <section id="journal" class="tab-content" data-theme="journal">
+      <div class="zone-ribbon no-print">ZONE 03 // PARTY JOURNAL — NPCS, LOCATIONS &amp; HANDOUTS</div>
+
       <div class="rpg-box collapsible">
         <div class="box-header"><h2>[ NPCs MET ]</h2><button class="collapse-btn no-print" type="button">[-]</button></div>
         <div class="box-body"><div id="npcJournalList" class="card-grid"></div></div>
@@ -387,7 +393,9 @@
     </section>
 
     <!-- ==================== DM FORGE TAB ==================== -->
-    <section id="dm" class="tab-content no-print">
+    <section id="dm" class="tab-content no-print" data-theme="dm">
+      <div class="zone-ribbon">ZONE 04 // DM FORGE — WORKSHOP, MILESTONES &amp; CODES</div>
+
       <div class="rpg-box subnav-box">
         <h2>[ DM FORGE - PASS ACROSS THE TABLE ]</h2>
         <div class="tabs">
@@ -512,7 +520,9 @@
     </section>
 
     <!-- ==================== SHARE / IMPORT TAB ==================== -->
-    <section id="share" class="tab-content no-print">
+    <section id="share" class="tab-content no-print" data-theme="share">
+      <div class="zone-ribbon">ZONE 05 // LINK CABLE SHARE — EXPORT &amp; IMPORT 8BL CODES</div>
+
       <div class="rpg-box collapsible">
         <div class="box-header"><h2>[ EXPORT CHARACTER SHEET ]</h2><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
