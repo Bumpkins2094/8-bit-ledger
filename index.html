@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>8-Bit Ledger | D&D 2024</title>
+  <title>8-Bit Ledger | D&amp;D 2024</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -13,34 +13,98 @@
     <p class="subtitle">D&amp;D 2024 Party &amp; DM Vault</p>
     <nav class="tabs">
       <button class="tab-btn active" data-tab="sheet">Hero Sheet</button>
+      <button class="tab-btn" data-tab="journal">Party Journal</button>
       <button class="tab-btn" data-tab="dm">DM Forge</button>
       <button class="tab-btn" data-tab="share">Share / Import</button>
     </nav>
   </header>
 
   <main>
-    <!-- CHARACTER SHEET TAB -->
+    <!-- ==================== HERO SHEET TAB ==================== -->
     <section id="sheet" class="tab-content active">
       <div class="rpg-box">
-        <h2>[ CHARACTER PROFILE ]</h2>
+        <h2>[ CHARACTER CREATOR &amp; PROFILE ]</h2>
+        <p class="hint">New to D&amp;D? Pick a Species, Class, and Background from the menus below to see what they do!</p>
         <div class="grid-3">
-          <label>Name <input type="text" id="charName" placeholder="Aldric" /></label>
-          <label>Species (2024) <input type="text" id="charSpecies" placeholder="Elf / Dwarf / Human" /></label>
-          <label>Class &amp; Level <input type="text" id="charClass" placeholder="Fighter 3" /></label>
-          <label>Background <input type="text" id="charBg" placeholder="Soldier" /></label>
-          <label>Origin Feat <input type="text" id="charOriginFeat" placeholder="Savage Attacker" /></label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="charInspiration" /> Heroic Inspiration
+          <label>Hero Name
+            <input type="text" id="charName" placeholder="Aldric" />
+          </label>
+          <label>Species (Race)
+            <select id="charSpecies">
+              <option value="">-- Choose Species --</option>
+              <option value="Aasimar">Aasimar</option>
+              <option value="Dragonborn">Dragonborn</option>
+              <option value="Dwarf">Dwarf</option>
+              <option value="Elf">Elf</option>
+              <option value="Gnome">Gnome</option>
+              <option value="Goliath">Goliath</option>
+              <option value="Halfling">Halfling</option>
+              <option value="Human">Human</option>
+              <option value="Orc">Orc</option>
+              <option value="Tiefling">Tiefling</option>
+            </select>
+          </label>
+          <label>Class
+            <select id="charClass">
+              <option value="">-- Choose Class --</option>
+              <option value="Barbarian">Barbarian</option>
+              <option value="Bard">Bard</option>
+              <option value="Cleric">Cleric</option>
+              <option value="Druid">Druid</option>
+              <option value="Fighter">Fighter</option>
+              <option value="Monk">Monk</option>
+              <option value="Paladin">Paladin</option>
+              <option value="Ranger">Ranger</option>
+              <option value="Rogue">Rogue</option>
+              <option value="Sorcerer">Sorcerer</option>
+              <option value="Warlock">Warlock</option>
+              <option value="Wizard">Wizard</option>
+            </select>
+          </label>
+          <label>Level
+            <input type="number" id="charLevel" value="1" min="1" max="20" />
+          </label>
+          <label>Background
+            <select id="charBg">
+              <option value="">-- Choose Background --</option>
+              <option value="Acolyte">Acolyte</option>
+              <option value="Artisan">Artisan</option>
+              <option value="Charlatan">Charlatan</option>
+              <option value="Criminal">Criminal</option>
+              <option value="Entertainer">Entertainer</option>
+              <option value="Farmer">Farmer</option>
+              <option value="Guard">Guard</option>
+              <option value="Guide">Guide</option>
+              <option value="Hermit">Hermit</option>
+              <option value="Merchant">Merchant</option>
+              <option value="Noble">Noble</option>
+              <option value="Sage">Sage</option>
+              <option value="Sailor">Sailor</option>
+              <option value="Scribe">Scribe</option>
+              <option value="Soldier">Soldier</option>
+              <option value="Wayfarer">Wayfarer</option>
+            </select>
+          </label>
+          <label>Origin Feat
+            <input type="text" id="charOriginFeat" placeholder="Auto-filled by Background" />
           </label>
         </div>
+
+        <!-- Beginner Info Boxes -->
+        <div id="classInfoBox" class="info-callout" style="display:none;"></div>
+        <div id="speciesInfoBox" class="info-callout" style="display:none;"></div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="charInspiration" /> Heroic Inspiration (Reroll any die!)
+        </label>
       </div>
 
       <div class="rpg-box">
         <h2>[ VITALS &amp; 2024 EXHAUSTION ]</h2>
         <div class="grid-4">
-          <label>HP Current <input type="number" id="hpCurrent" value="28" /></label>
-          <label>HP Max <input type="number" id="hpMax" value="28" /></label>
-          <label>Armor Class <input type="number" id="ac" value="16" /></label>
+          <label>HP Current <input type="number" id="hpCurrent" value="12" /></label>
+          <label>HP Max <input type="number" id="hpMax" value="12" /></label>
+          <label>Armor Class <input type="number" id="ac" value="14" /></label>
           <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
         </div>
         <div class="exhaustion-row">
@@ -59,8 +123,9 @@
 
       <div class="rpg-box">
         <h2>[ ABILITY SCORES ]</h2>
+        <p class="hint">10 is average. Higher numbers give a bigger bonus (+) to rolls!</p>
         <div class="grid-6 stats-grid">
-          <label>STR <input type="number" id="str" value="16" /><span class="mod" id="strMod">+3</span></label>
+          <label>STR <input type="number" id="str" value="15" /><span class="mod" id="strMod">+2</span></label>
           <label>DEX <input type="number" id="dex" value="12" /><span class="mod" id="dexMod">+1</span></label>
           <label>CON <input type="number" id="con" value="14" /><span class="mod" id="conMod">+2</span></label>
           <label>INT <input type="number" id="int" value="10" /><span class="mod" id="intMod">+0</span></label>
@@ -84,11 +149,39 @@
       <span id="saveStatus" class="status-msg"></span>
     </section>
 
-    <!-- DM FORGE TAB -->
-    <section id="dm" class="tab-content">
+    <!-- ==================== PARTY JOURNAL TAB ==================== -->
+    <section id="journal" class="tab-content">
       <div class="rpg-box">
-        <h2>[ DM ITEM FORGE ]</h2>
-        <p class="hint">Create items to add to your hero or generate a share code to send to a player.</p>
+        <h2>[ NPCs MET ]</h2>
+        <div id="npcJournalList" class="card-grid"></div>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ LOCATIONS DISCOVERED ]</h2>
+        <div id="locationJournalList" class="card-grid"></div>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ TABLE NOTES &amp; HANDOUTS ]</h2>
+        <div id="noteJournalList" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DM FORGE TAB ==================== -->
+    <section id="dm" class="tab-content">
+      <div class="rpg-box subnav-box">
+        <h2>[ DM FORGE - PASS ACROSS THE TABLE ]</h2>
+        <div class="tabs">
+          <button class="subtab-btn active" data-subtab="forge-item">Items</button>
+          <button class="subtab-btn" data-subtab="forge-npc">NPC Profiles</button>
+          <button class="subtab-btn" data-subtab="forge-loc">Locations</button>
+          <button class="subtab-btn" data-subtab="forge-note">Table Notes</button>
+        </div>
+      </div>
+
+      <!-- Forge: Items -->
+      <div id="forge-item" class="rpg-box subtab-content active">
+        <h3>[ CREATE ITEM ]</h3>
         <div class="grid-2">
           <label>Item Name <input type="text" id="itemName" placeholder="Sunforged Greatsword" /></label>
           <label>Type
@@ -119,31 +212,105 @@
           <textarea id="itemDesc" rows="2" placeholder="Glows faintly when goblins are near..."></textarea>
         </label>
         <div class="btn-row">
-          <button id="addItemSelfBtn" class="rpg-btn primary">ADD TO MY SHEET</button>
+          <button id="addItemSelfBtn" class="rpg-btn primary">ADD TO HERO SHEET</button>
           <button id="makeItemCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
         </div>
       </div>
 
-      <div class="rpg-box" id="itemCodeBox" style="display:none;">
+      <!-- Forge: NPCs -->
+      <div id="forge-npc" class="rpg-box subtab-content">
+        <h3>[ CREATE NPC PROFILE ]</h3>
+        <div class="grid-2">
+          <label>NPC Name <input type="text" id="npcName" placeholder="Bram Ironfoot" /></label>
+          <label>Species <input type="text" id="npcSpecies" placeholder="Dwarf / Elf / Goblin" /></label>
+          <label>Role / Title <input type="text" id="npcRole" placeholder="Blacksmith / Tavern Keeper" /></label>
+          <label>Attitude
+            <select id="npcAttitude">
+              <option value="Friendly">Friendly</option>
+              <option value="Neutral">Neutral</option>
+              <option value="Suspicious">Suspicious</option>
+              <option value="Hostile">Hostile</option>
+            </select>
+          </label>
+        </div>
+        <label>Upload Portrait (Optional - auto-resized for sharing)
+          <input type="file" id="npcImageInput" accept="image/*" />
+        </label>
+        <img id="npcPreview" class="portrait-preview" style="display:none;" alt="NPC Preview" />
+        <label>Notes / What the party knows
+          <textarea id="npcNotes" rows="3" placeholder="Missing his prized hammer. Owes money to the thieves' guild..."></textarea>
+        </label>
+        <div class="btn-row">
+          <button id="addNpcSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
+          <button id="makeNpcCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        </div>
+      </div>
+
+      <!-- Forge: Locations -->
+      <div id="forge-loc" class="rpg-box subtab-content">
+        <h3>[ CREATE LOCATION CARD ]</h3>
+        <div class="grid-2">
+          <label>Location Name <input type="text" id="locName" placeholder="The Rusty Anchor Inn" /></label>
+          <label>Region / Type <input type="text" id="locRegion" placeholder="Port Town / Dungeon / Forest" /></label>
+        </div>
+        <label>Upload Scene / Map Image (Optional)
+          <input type="file" id="locImageInput" accept="image/*" />
+        </label>
+        <img id="locPreview" class="portrait-preview" style="display:none;" alt="Location Preview" />
+        <label>Description / Rumors
+          <textarea id="locNotes" rows="3" placeholder="Smells of salt and spiced rum. Secret door behind the bar..."></textarea>
+        </label>
+        <div class="btn-row">
+          <button id="addLocSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
+          <button id="makeLocCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        </div>
+      </div>
+
+      <!-- Forge: Table Notes / Handouts -->
+      <div id="forge-note" class="rpg-box subtab-content">
+        <h3>[ PASS A TABLE NOTE / HANDOUT ]</h3>
+        <div class="grid-2">
+          <label>Note Title <input type="text" id="noteTitle" placeholder="Letter Found on the Bandit" /></label>
+          <label>Category
+            <select id="noteCategory">
+              <option value="Quest Clue">Quest Clue</option>
+              <option value="Lore / Rumor">Lore / Rumor</option>
+              <option value="Secret Note">Secret Note (Private)</option>
+              <option value="House Rule">House Rule</option>
+            </select>
+          </label>
+        </div>
+        <label>Message
+          <textarea id="noteBody" rows="4" placeholder="Meet at the old bridge at midnight. Come alone..."></textarea>
+        </label>
+        <div class="btn-row">
+          <button id="addNoteSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
+          <button id="makeNoteCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        </div>
+      </div>
+
+      <!-- Shared Output Box -->
+      <div class="rpg-box" id="forgeCodeBox" style="display:none;">
         <h3>[ COPY &amp; SEND TO PLAYER ]</h3>
-        <textarea id="generatedItemCode" rows="3" readonly></textarea>
-        <button id="copyItemCodeBtn" class="rpg-btn">COPY CODE</button>
+        <p class="hint">Paste this code in Discord or text so your players can import it.</p>
+        <textarea id="generatedForgeCode" rows="3" readonly></textarea>
+        <button id="copyForgeCodeBtn" class="rpg-btn">COPY CODE</button>
       </div>
     </section>
 
-    <!-- SHARE / IMPORT TAB -->
+    <!-- ==================== SHARE / IMPORT TAB ==================== -->
     <section id="share" class="tab-content">
       <div class="rpg-box">
         <h2>[ EXPORT CHARACTER SHEET ]</h2>
-        <p class="hint">Generate a text code for this entire character to back it up or send to your DM/players.</p>
+        <p class="hint">Generate a text code for this hero to back it up or send to your DM.</p>
         <button id="exportCharBtn" class="rpg-btn primary">EXPORT HERO CODE</button>
         <textarea id="exportCharOutput" rows="4" readonly placeholder="Your hero code will appear here..."></textarea>
       </div>
 
       <div class="rpg-box">
-        <h2>[ IMPORT ITEM OR CHARACTER ]</h2>
-        <p class="hint">Paste a code from your DM (an item or a full character profile) below:</p>
-        <textarea id="importInput" rows="4" placeholder="Paste 8BL code here..."></textarea>
+        <h2>[ IMPORT FROM DM OR PLAYER ]</h2>
+        <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, NPC, Location, Table Note, or Character Sheet):</p>
+        <textarea id="importInput" rows="4" placeholder="Paste 8BL:... code here"></textarea>
         <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
         <span id="importStatus" class="status-msg"></span>
       </div>
