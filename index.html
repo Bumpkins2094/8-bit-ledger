@@ -28,133 +28,165 @@
   <main>
     <!-- ==================== HERO SHEET TAB ==================== -->
     <section id="sheet" class="tab-content active">
-      <div class="rpg-box">
-        <h2>[ CHARACTER CREATOR &amp; PROFILE ]</h2>
-        <p class="hint">New to D&amp;D? Pick a Species, Class, and Background from the menus below to see what they do!</p>
-        <div class="grid-3">
-          <label>Hero Name
-            <input type="text" id="charName" placeholder="Aldric" />
-          </label>
-          <label>Species (Race)
-            <select id="charSpecies">
-              <option value="">-- Choose Species --</option>
-              <option value="Aasimar">Aasimar</option>
-              <option value="Dragonborn">Dragonborn</option>
-              <option value="Dwarf">Dwarf</option>
-              <option value="Elf">Elf</option>
-              <option value="Gnome">Gnome</option>
-              <option value="Goliath">Goliath</option>
-              <option value="Halfling">Halfling</option>
-              <option value="Human">Human</option>
-              <option value="Orc">Orc</option>
-              <option value="Tiefling">Tiefling</option>
-            </select>
-          </label>
-          <label>Primary Class
-            <select id="charClass">
-              <option value="">-- Choose Class --</option>
-              <option value="Barbarian">Barbarian</option>
-              <option value="Bard">Bard</option>
-              <option value="Cleric">Cleric</option>
-              <option value="Druid">Druid</option>
-              <option value="Fighter">Fighter</option>
-              <option value="Monk">Monk</option>
-              <option value="Paladin">Paladin</option>
-              <option value="Ranger">Ranger</option>
-              <option value="Rogue">Rogue</option>
-              <option value="Sorcerer">Sorcerer</option>
-              <option value="Warlock">Warlock</option>
-              <option value="Wizard">Wizard</option>
-            </select>
-          </label>
-          <label>Total Level
-            <input type="number" id="charLevel" value="1" min="1" max="20" />
-          </label>
-          <label>Background
-            <select id="charBg">
-              <option value="">-- Choose Background --</option>
-              <option value="Acolyte">Acolyte</option>
-              <option value="Artisan">Artisan</option>
-              <option value="Charlatan">Charlatan</option>
-              <option value="Criminal">Criminal</option>
-              <option value="Entertainer">Entertainer</option>
-              <option value="Farmer">Farmer</option>
-              <option value="Guard">Guard</option>
-              <option value="Guide">Guide</option>
-              <option value="Hermit">Hermit</option>
-              <option value="Merchant">Merchant</option>
-              <option value="Noble">Noble</option>
-              <option value="Sage">Sage</option>
-              <option value="Sailor">Sailor</option>
-              <option value="Scribe">Scribe</option>
-              <option value="Soldier">Soldier</option>
-              <option value="Wayfarer">Wayfarer</option>
-            </select>
-          </label>
-          <label>Origin Feat
-            <input type="text" id="charOriginFeat" placeholder="Auto-filled by Background" />
-          </label>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ CHARACTER CREATOR &amp; PROFILE ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-
-        <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
-        <div id="classInfoBox" class="info-callout" style="display:none;"></div>
-        <div id="speciesInfoBox" class="info-callout" style="display:none;"></div>
-
-        <label class="checkbox-label">
-          <input type="checkbox" id="charInspiration" /> Heroic Inspiration (Reroll any die!)
-        </label>
-      </div>
-
-      <div class="rpg-box">
-        <h2>[ VITALS &amp; 2024 EXHAUSTION ]</h2>
-        <div class="grid-4">
-          <label>HP Current <input type="number" id="hpCurrent" value="12" /></label>
-          <label>HP Max <input type="number" id="hpMax" value="12" /></label>
-          <label>Armor Class <input type="number" id="ac" value="14" /></label>
-          <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
-        </div>
-        <div class="exhaustion-row">
-          <span>2024 Exhaustion (-2 d20 Tests, -5 ft Speed per lvl):</span>
-          <div id="exhaustionBoxes" class="inline-checks">
-            <label><input type="checkbox" data-ex="1" />1</label>
-            <label><input type="checkbox" data-ex="2" />2</label>
-            <label><input type="checkbox" data-ex="3" />3</label>
-            <label><input type="checkbox" data-ex="4" />4</label>
-            <label><input type="checkbox" data-ex="5" />5</label>
-            <label><input type="checkbox" data-ex="6" />6 (Death)</label>
+        <div class="box-body">
+          <p class="hint">New to D&amp;D? Pick a Species, Class, and Background below to see what they do!</p>
+          <div class="grid-3">
+            <label>Hero Name
+              <input type="text" id="charName" placeholder="Aldric" />
+            </label>
+            <label>Species (Race)
+              <div class="inline-lock">
+                <select id="charSpecies">
+                  <option value="">-- Choose Species --</option>
+                  <option value="Aasimar">Aasimar</option>
+                  <option value="Dragonborn">Dragonborn</option>
+                  <option value="Dwarf">Dwarf</option>
+                  <option value="Elf">Elf</option>
+                  <option value="Gnome">Gnome</option>
+                  <option value="Goliath">Goliath</option>
+                  <option value="Halfling">Halfling</option>
+                  <option value="Human">Human</option>
+                  <option value="Orc">Orc</option>
+                  <option value="Tiefling">Tiefling</option>
+                </select>
+                <button id="unlockSpeciesBtn" class="rpg-btn mini" type="button" style="display:none;" title="Unlock Species">🔓</button>
+              </div>
+            </label>
+            <label>Primary Class
+              <select id="charClass">
+                <option value="">-- Choose Class --</option>
+                <option value="Barbarian">Barbarian</option>
+                <option value="Bard">Bard</option>
+                <option value="Cleric">Cleric</option>
+                <option value="Druid">Druid</option>
+                <option value="Fighter">Fighter</option>
+                <option value="Monk">Monk</option>
+                <option value="Paladin">Paladin</option>
+                <option value="Ranger">Ranger</option>
+                <option value="Rogue">Rogue</option>
+                <option value="Sorcerer">Sorcerer</option>
+                <option value="Warlock">Warlock</option>
+                <option value="Wizard">Wizard</option>
+              </select>
+            </label>
+            <label>Total Level
+              <input type="number" id="charLevel" value="1" min="1" max="20" />
+            </label>
+            <label>Background
+              <select id="charBg">
+                <option value="">-- Choose Background --</option>
+                <option value="Acolyte">Acolyte</option>
+                <option value="Artisan">Artisan</option>
+                <option value="Charlatan">Charlatan</option>
+                <option value="Criminal">Criminal</option>
+                <option value="Entertainer">Entertainer</option>
+                <option value="Farmer">Farmer</option>
+                <option value="Guard">Guard</option>
+                <option value="Guide">Guide</option>
+                <option value="Hermit">Hermit</option>
+                <option value="Merchant">Merchant</option>
+                <option value="Noble">Noble</option>
+                <option value="Sage">Sage</option>
+                <option value="Sailor">Sailor</option>
+                <option value="Scribe">Scribe</option>
+                <option value="Soldier">Soldier</option>
+                <option value="Wayfarer">Wayfarer</option>
+              </select>
+            </label>
+            <label>Origin Feat
+              <input type="text" id="charOriginFeat" placeholder="Auto-filled by Background" />
+            </label>
           </div>
-          <span id="exhaustionPenalty" class="penalty-text">Penalty: None</span>
+
+          <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
+          <div id="classInfoBox" class="info-callout" style="display:none;"></div>
+          <div id="speciesInfoBox" class="info-callout" style="display:none;"></div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="charInspiration" /> Heroic Inspiration (Reroll any die!)
+          </label>
         </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ ABILITY SCORES &amp; PROFICIENCY ]</h2>
-        <p class="hint">10 is average. Proficiency Bonus: <strong id="profBonusDisplay">+2</strong></p>
-        <div class="grid-6 stats-grid">
-          <label>STR <input type="number" id="str" value="15" /><span class="mod" id="strMod">+2</span></label>
-          <label>DEX <input type="number" id="dex" value="12" /><span class="mod" id="dexMod">+1</span></label>
-          <label>CON <input type="number" id="con" value="14" /><span class="mod" id="conMod">+2</span></label>
-          <label>INT <input type="number" id="int" value="10" /><span class="mod" id="intMod">+0</span></label>
-          <label>WIS <input type="number" id="wis" value="11" /><span class="mod" id="wisMod">+0</span></label>
-          <label>CHA <input type="number" id="cha" value="8" /><span class="mod" id="chaMod">-1</span></label>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ VITALS, RESTS &amp; 2024 EXHAUSTION ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div class="grid-4">
+            <label>HP Current <input type="number" id="hpCurrent" value="12" /></label>
+            <label>HP Max <input type="number" id="hpMax" value="12" /></label>
+            <label>Armor Class <input type="number" id="ac" value="14" /></label>
+            <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
+          </div>
+          <div class="btn-row">
+            <button id="shortRestBtn" class="rpg-btn accent" type="button">SHORT REST (+Hit Die)</button>
+            <button id="sheetLongRestBtn" class="rpg-btn primary" type="button">LONG REST (FULL HP &amp; SLOTS)</button>
+          </div>
+          <div class="exhaustion-row">
+            <span>2024 Exhaustion (-2 d20 Tests, -5 ft Speed per lvl):</span>
+            <div id="exhaustionBoxes" class="inline-checks">
+              <label><input type="checkbox" data-ex="1" />1</label>
+              <label><input type="checkbox" data-ex="2" />2</label>
+              <label><input type="checkbox" data-ex="3" />3</label>
+              <label><input type="checkbox" data-ex="4" />4</label>
+              <label><input type="checkbox" data-ex="5" />5</label>
+              <label><input type="checkbox" data-ex="6" />6 (Death)</label>
+            </div>
+            <span id="exhaustionPenalty" class="penalty-text">Penalty: None</span>
+          </div>
         </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ FEATURES &amp; LEVEL-UP PERKS ]</h2>
-        <ul id="featuresList" class="item-list"></ul>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ ABILITY SCORES &amp; PROFICIENCY ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">10 is average. Proficiency Bonus: <strong id="profBonusDisplay">+2</strong></p>
+          <div class="grid-6 stats-grid">
+            <label>STR <input type="number" id="str" value="15" /><span class="mod" id="strMod">+2</span></label>
+            <label>DEX <input type="number" id="dex" value="12" /><span class="mod" id="dexMod">+1</span></label>
+            <label>CON <input type="number" id="con" value="14" /><span class="mod" id="conMod">+2</span></label>
+            <label>INT <input type="number" id="int" value="10" /><span class="mod" id="intMod">+0</span></label>
+            <label>WIS <input type="number" id="wis" value="11" /><span class="mod" id="wisMod">+0</span></label>
+            <label>CHA <input type="number" id="cha" value="8" /><span class="mod" id="chaMod">-1</span></label>
+          </div>
+        </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ INVENTORY &amp; WEAPON MASTERY ]</h2>
-        <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
-        <div class="attunement-row">
-          <span>Attunement Slots:</span>
-          <label><input type="checkbox" id="attune1" /> Slot 1</label>
-          <label><input type="checkbox" id="attune2" /> Slot 2</label>
-          <label><input type="checkbox" id="attune3" /> Slot 3</label>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ FEATURES, SPECIES &amp; SUBCLASS PERKS ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-        <ul id="inventoryList" class="item-list"></ul>
+        <div class="box-body">
+          <ul id="featuresList" class="item-list"></ul>
+        </div>
+      </div>
+
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ INVENTORY &amp; WEAPON MASTERY ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
+          <div class="attunement-row">
+            <span>Attunement Slots:</span>
+            <label><input type="checkbox" id="attune1" /> Slot 1</label>
+            <label><input type="checkbox" id="attune2" /> Slot 2</label>
+            <label><input type="checkbox" id="attune3" /> Slot 3</label>
+          </div>
+          <ul id="inventoryList" class="item-list"></ul>
+        </div>
       </div>
 
       <div class="btn-row">
@@ -170,63 +202,93 @@
 
     <!-- ==================== SPELLBOOK TAB ==================== -->
     <section id="spellbook" class="tab-content">
-      <div class="rpg-box">
-        <h2>[ SPELL SLOTS &amp; REST ]</h2>
-        <p class="hint">Click <strong>CAST</strong> on a spell below to automatically spend a slot, or click any box to toggle it manually.</p>
-        <div id="spellSlotsContainer" class="slots-grid"></div>
-        <button id="longRestBtn" class="rpg-btn primary">LONG REST (REFILL ALL SLOTS &amp; HP)</button>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ SPELL SLOTS &amp; REST ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">Click <strong>CAST</strong> on a spell below to spend a slot, or click any box to toggle it manually.</p>
+          <div id="spellSlotsContainer" class="slots-grid"></div>
+          <button id="longRestBtn" class="rpg-btn primary">LONG REST (REFILL ALL SLOTS &amp; HP)</button>
+        </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ ADD A SPELL ]</h2>
-        <div class="grid-3">
-          <label>Quick Preset (Optional)
-            <select id="spellPreset">
-              <option value="">-- Pick a Common Spell --</option>
-              <option value="Fire Bolt">Fire Bolt (Cantrip)</option>
-              <option value="Sacred Flame">Sacred Flame (Cantrip)</option>
-              <option value="Eldritch Blast">Eldritch Blast (Cantrip)</option>
-              <option value="Magic Missile">Magic Missile (Lvl 1)</option>
-              <option value="Cure Wounds">Cure Wounds (Lvl 1)</option>
-              <option value="Shield">Shield (Lvl 1)</option>
-              <option value="Healing Word">Healing Word (Lvl 1)</option>
-              <option value="Fireball">Fireball (Lvl 3)</option>
-              <option value="Misty Step">Misty Step (Lvl 2)</option>
-            </select>
-          </label>
-          <label>Spell Name <input type="text" id="spellName" placeholder="Magic Missile" /></label>
-          <label>Spell Level (0 = Cantrip)
-            <input type="number" id="spellLevel" value="1" min="0" max="9" />
-          </label>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ ADD A SPELL ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-        <div class="grid-2">
-          <label>Damage / Heal Dice (Optional) <input type="text" id="spellDice" placeholder="e.g. 3d4+3 or 1d8" /></label>
-          <label>Simple Description <input type="text" id="spellDesc" placeholder="3 glowing darts hit automatically." /></label>
+        <div class="box-body">
+          <div class="grid-3">
+            <label>Quick Preset (Optional)
+              <select id="spellPreset">
+                <option value="">-- Pick a Common Spell --</option>
+                <option value="Fire Bolt">Fire Bolt (Cantrip)</option>
+                <option value="Sacred Flame">Sacred Flame (Cantrip)</option>
+                <option value="Eldritch Blast">Eldritch Blast (Cantrip)</option>
+                <option value="Magic Missile">Magic Missile (Lvl 1)</option>
+                <option value="Cure Wounds">Cure Wounds (Lvl 1)</option>
+                <option value="Shield">Shield (Lvl 1)</option>
+                <option value="Healing Word">Healing Word (Lvl 1)</option>
+                <option value="Misty Step">Misty Step (Lvl 2)</option>
+                <option value="Fireball">Fireball (Lvl 3)</option>
+              </select>
+            </label>
+            <label>Spell Name <input type="text" id="spellName" placeholder="Magic Missile" /></label>
+            <label>Spell Level (0 = Cantrip)
+              <input type="number" id="spellLevel" value="1" min="0" max="9" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>Damage / Heal Dice (Optional) <input type="text" id="spellDice" placeholder="e.g. 3d4+3 or 1d8" /></label>
+            <label>Simple Description <input type="text" id="spellDesc" placeholder="3 glowing darts hit automatically." /></label>
+          </div>
+          <button id="addSpellBtn" class="rpg-btn primary">ADD TO SPELLBOOK</button>
         </div>
-        <button id="addSpellBtn" class="rpg-btn primary">ADD TO SPELLBOOK</button>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ KNOWN SPELLS ]</h2>
-        <div id="spellList" class="card-grid"></div>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ KNOWN SPELLS ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div id="spellList" class="card-grid"></div>
+        </div>
       </div>
     </section>
 
     <!-- ==================== PARTY JOURNAL TAB ==================== -->
     <section id="journal" class="tab-content">
-      <div class="rpg-box">
-        <h2>[ NPCs MET ]</h2>
-        <div id="npcJournalList" class="card-grid"></div>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ NPCs MET ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div id="npcJournalList" class="card-grid"></div>
+        </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ LOCATIONS DISCOVERED ]</h2>
-        <div id="locationJournalList" class="card-grid"></div>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ LOCATIONS DISCOVERED ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div id="locationJournalList" class="card-grid"></div>
+        </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ TABLE NOTES &amp; HANDOUTS ]</h2>
-        <div id="noteJournalList" class="card-grid"></div>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ TABLE NOTES &amp; HANDOUTS ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div id="noteJournalList" class="card-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -244,125 +306,150 @@
       </div>
 
       <!-- Forge: Items -->
-      <div id="forge-item" class="rpg-box subtab-content active">
-        <h3>[ CREATE ITEM ]</h3>
-        <div class="grid-2">
-          <label>Item Name <input type="text" id="itemName" placeholder="Sunforged Greatsword" /></label>
-          <label>Type
-            <select id="itemType">
-              <option value="Weapon">Weapon</option>
-              <option value="Armor">Armor</option>
-              <option value="Magic Item">Magic Item</option>
-              <option value="Consumable">Consumable</option>
-              <option value="Gear">Gear</option>
-            </select>
-          </label>
-          <label>Weapon Mastery (2024)
-            <select id="itemMastery">
-              <option value="None">None</option>
-              <option value="Cleave">Cleave</option>
-              <option value="Graze">Graze</option>
-              <option value="Nick">Nick</option>
-              <option value="Push">Push</option>
-              <option value="Sap">Sap</option>
-              <option value="Slow">Slow</option>
-              <option value="Topple">Topple</option>
-              <option value="Vex">Vex</option>
-            </select>
-          </label>
-          <label>Damage / AC / Bonus <input type="text" id="itemStat" placeholder="2d6 Slashing, +1" /></label>
+      <div id="forge-item" class="rpg-box subtab-content active collapsible">
+        <div class="box-header">
+          <h3>[ CREATE ITEM ]</h3>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-        <label>Description / Notes
-          <textarea id="itemDesc" rows="2" placeholder="Glows faintly when goblins are near..."></textarea>
-        </label>
-        <div class="btn-row">
-          <button id="addItemSelfBtn" class="rpg-btn primary">ADD TO HERO SHEET</button>
-          <button id="makeItemCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        <div class="box-body">
+          <div class="grid-2">
+            <label>Item Name <input type="text" id="itemName" placeholder="Sunforged Greatsword" /></label>
+            <label>Type
+              <select id="itemType">
+                <option value="Weapon">Weapon</option>
+                <option value="Armor">Armor</option>
+                <option value="Magic Item">Magic Item</option>
+                <option value="Consumable">Consumable</option>
+                <option value="Gear">Gear</option>
+              </select>
+            </label>
+            <label>Weapon Mastery (2024)
+              <select id="itemMastery">
+                <option value="None">None</option>
+                <option value="Cleave">Cleave</option>
+                <option value="Graze">Graze</option>
+                <option value="Nick">Nick</option>
+                <option value="Push">Push</option>
+                <option value="Sap">Sap</option>
+                <option value="Slow">Slow</option>
+                <option value="Topple">Topple</option>
+                <option value="Vex">Vex</option>
+              </select>
+            </label>
+            <label>Damage / AC / Bonus <input type="text" id="itemStat" placeholder="2d6 Slashing, +1" /></label>
+          </div>
+          <label>Description / Notes
+            <textarea id="itemDesc" rows="2" placeholder="Glows faintly when goblins are near..."></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addItemSelfBtn" class="rpg-btn primary">ADD TO HERO SHEET</button>
+            <button id="makeItemCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+          </div>
         </div>
       </div>
 
       <!-- Forge: Level Up Permission -->
-      <div id="forge-levelup" class="rpg-box subtab-content">
-        <h3>[ GRANT LEVEL-UP PERMISSION ]</h3>
-        <p class="hint">Send a Level-Up Token to your players! When they import it (or click Test Locally), a glowing notification pops up at the top of their screen.</p>
-        <label>Optional DM Note for the Milestone
-          <input type="text" id="levelUpNote" placeholder="You defeated the Goblin Boss!" />
-        </label>
-        <div class="btn-row">
-          <button id="grantLevelSelfBtn" class="rpg-btn primary">TRIGGER NOTIFICATION LOCALLY</button>
-          <button id="makeLevelCodeBtn" class="rpg-btn">GENERATE LEVEL-UP CODE</button>
+      <div id="forge-levelup" class="rpg-box subtab-content collapsible">
+        <div class="box-header">
+          <h3>[ GRANT LEVEL-UP PERMISSION ]</h3>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">Send a Level-Up Token to your players! A glowing notification pops up at the top of their screen.</p>
+          <label>Optional DM Note for the Milestone
+            <input type="text" id="levelUpNote" placeholder="You defeated the Goblin Boss!" />
+          </label>
+          <div class="btn-row">
+            <button id="grantLevelSelfBtn" class="rpg-btn primary">TRIGGER NOTIFICATION LOCALLY</button>
+            <button id="makeLevelCodeBtn" class="rpg-btn">GENERATE LEVEL-UP CODE</button>
+          </div>
         </div>
       </div>
 
       <!-- Forge: NPCs -->
-      <div id="forge-npc" class="rpg-box subtab-content">
-        <h3>[ CREATE NPC PROFILE ]</h3>
-        <div class="grid-2">
-          <label>NPC Name <input type="text" id="npcName" placeholder="Bram Ironfoot" /></label>
-          <label>Species <input type="text" id="npcSpecies" placeholder="Dwarf / Elf / Goblin" /></label>
-          <label>Role / Title <input type="text" id="npcRole" placeholder="Blacksmith / Tavern Keeper" /></label>
-          <label>Attitude
-            <select id="npcAttitude">
-              <option value="Friendly">Friendly</option>
-              <option value="Neutral">Neutral</option>
-              <option value="Suspicious">Suspicious</option>
-              <option value="Hostile">Hostile</option>
-            </select>
-          </label>
+      <div id="forge-npc" class="rpg-box subtab-content collapsible">
+        <div class="box-header">
+          <h3>[ CREATE NPC PROFILE ]</h3>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-        <label>Upload Portrait (Optional - auto-resized)
-          <input type="file" id="npcImageInput" accept="image/*" />
-        </label>
-        <img id="npcPreview" class="portrait-preview" style="display:none;" alt="NPC Preview" />
-        <label>Notes / What the party knows
-          <textarea id="npcNotes" rows="3" placeholder="Missing his prized hammer. Owes money to the thieves' guild..."></textarea>
-        </label>
-        <div class="btn-row">
-          <button id="addNpcSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
-          <button id="makeNpcCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        <div class="box-body">
+          <div class="grid-2">
+            <label>NPC Name <input type="text" id="npcName" placeholder="Bram Ironfoot" /></label>
+            <label>Species <input type="text" id="npcSpecies" placeholder="Dwarf / Elf / Goblin" /></label>
+            <label>Role / Title <input type="text" id="npcRole" placeholder="Blacksmith / Tavern Keeper" /></label>
+            <label>Attitude
+              <select id="npcAttitude">
+                <option value="Friendly">Friendly</option>
+                <option value="Neutral">Neutral</option>
+                <option value="Suspicious">Suspicious</option>
+                <option value="Hostile">Hostile</option>
+              </select>
+            </label>
+          </div>
+          <label>Upload Portrait (Optional - auto-resized)
+            <input type="file" id="npcImageInput" accept="image/*" />
+          </label>
+          <img id="npcPreview" class="portrait-preview" style="display:none;" alt="NPC Preview" />
+          <label>Notes / What the party knows
+            <textarea id="npcNotes" rows="3" placeholder="Missing his prized hammer. Owes money to the thieves' guild..."></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addNpcSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
+            <button id="makeNpcCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+          </div>
         </div>
       </div>
 
       <!-- Forge: Locations -->
-      <div id="forge-loc" class="rpg-box subtab-content">
-        <h3>[ CREATE LOCATION CARD ]</h3>
-        <div class="grid-2">
-          <label>Location Name <input type="text" id="locName" placeholder="The Rusty Anchor Inn" /></label>
-          <label>Region / Type <input type="text" id="locRegion" placeholder="Port Town / Dungeon / Forest" /></label>
+      <div id="forge-loc" class="rpg-box subtab-content collapsible">
+        <div class="box-header">
+          <h3>[ CREATE LOCATION CARD ]</h3>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-        <label>Upload Scene / Map Image (Optional)
-          <input type="file" id="locImageInput" accept="image/*" />
-        </label>
-        <img id="locPreview" class="portrait-preview" style="display:none;" alt="Location Preview" />
-        <label>Description / Rumors
-          <textarea id="locNotes" rows="3" placeholder="Smells of salt and spiced rum. Secret door behind the bar..."></textarea>
-        </label>
-        <div class="btn-row">
-          <button id="addLocSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
-          <button id="makeLocCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        <div class="box-body">
+          <div class="grid-2">
+            <label>Location Name <input type="text" id="locName" placeholder="The Rusty Anchor Inn" /></label>
+            <label>Region / Type <input type="text" id="locRegion" placeholder="Port Town / Dungeon / Forest" /></label>
+          </div>
+          <label>Upload Scene / Map Image (Optional)
+            <input type="file" id="locImageInput" accept="image/*" />
+          </label>
+          <img id="locPreview" class="portrait-preview" style="display:none;" alt="Location Preview" />
+          <label>Description / Rumors
+            <textarea id="locNotes" rows="3" placeholder="Smells of salt and spiced rum. Secret door behind the bar..."></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addLocSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
+            <button id="makeLocCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+          </div>
         </div>
       </div>
 
       <!-- Forge: Table Notes -->
-      <div id="forge-note" class="rpg-box subtab-content">
-        <h3>[ PASS A TABLE NOTE / HANDOUT ]</h3>
-        <div class="grid-2">
-          <label>Note Title <input type="text" id="noteTitle" placeholder="Letter Found on the Bandit" /></label>
-          <label>Category
-            <select id="noteCategory">
-              <option value="Quest Clue">Quest Clue</option>
-              <option value="Lore / Rumor">Lore / Rumor</option>
-              <option value="Secret Note">Secret Note (Private)</option>
-              <option value="House Rule">House Rule</option>
-            </select>
-          </label>
+      <div id="forge-note" class="rpg-box subtab-content collapsible">
+        <div class="box-header">
+          <h3>[ PASS A TABLE NOTE / HANDOUT ]</h3>
+          <button class="collapse-btn" type="button">[-]</button>
         </div>
-        <label>Message
-          <textarea id="noteBody" rows="4" placeholder="Meet at the old bridge at midnight. Come alone..."></textarea>
-        </label>
-        <div class="btn-row">
-          <button id="addNoteSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
-          <button id="makeNoteCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        <div class="box-body">
+          <div class="grid-2">
+            <label>Note Title <input type="text" id="noteTitle" placeholder="Letter Found on the Bandit" /></label>
+            <label>Category
+              <select id="noteCategory">
+                <option value="Quest Clue">Quest Clue</option>
+                <option value="Lore / Rumor">Lore / Rumor</option>
+                <option value="Secret Note">Secret Note (Private)</option>
+                <option value="House Rule">House Rule</option>
+              </select>
+            </label>
+          </div>
+          <label>Message
+            <textarea id="noteBody" rows="4" placeholder="Meet at the old bridge at midnight. Come alone..."></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addNoteSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
+            <button id="makeNoteCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+          </div>
         </div>
       </div>
 
@@ -377,19 +464,29 @@
 
     <!-- ==================== SHARE / IMPORT TAB ==================== -->
     <section id="share" class="tab-content">
-      <div class="rpg-box">
-        <h2>[ EXPORT CHARACTER SHEET ]</h2>
-        <p class="hint">Generate a text code for this hero to back it up or send to your DM.</p>
-        <button id="exportCharBtn" class="rpg-btn primary">EXPORT HERO CODE</button>
-        <textarea id="exportCharOutput" rows="4" readonly placeholder="Your hero code will appear here..."></textarea>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ EXPORT CHARACTER SHEET ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">Generate a text code for this hero to back it up or send to your DM.</p>
+          <button id="exportCharBtn" class="rpg-btn primary">EXPORT HERO CODE</button>
+          <textarea id="exportCharOutput" rows="4" readonly placeholder="Your hero code will appear here..."></textarea>
+        </div>
       </div>
 
-      <div class="rpg-box">
-        <h2>[ IMPORT FROM DM OR PLAYER ]</h2>
-        <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, Level-Up Permission, NPC, Location, Note, or Hero):</p>
-        <textarea id="importInput" rows="4" placeholder="Paste 8BL:... code here"></textarea>
-        <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
-        <span id="importStatus" class="status-msg"></span>
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ IMPORT FROM DM OR PLAYER ]</h2>
+          <button class="collapse-btn" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, Level-Up Permission, NPC, Location, Note, or Hero):</p>
+          <textarea id="importInput" rows="4" placeholder="Paste 8BL:... code here"></textarea>
+          <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
+          <span id="importStatus" class="status-msg"></span>
+        </div>
       </div>
     </section>
   </main>
