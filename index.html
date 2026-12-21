@@ -11,7 +11,15 @@
   <header class="rpg-box header">
     <h1>8-BIT LEDGER</h1>
     <p class="subtitle">D&amp;D 2024 Party &amp; DM Vault</p>
-    <nav class="tabs">
+    <div class="roster-bar no-print">
+      <label class="roster-label">Active Roster
+        <select id="rosterSelect"></select>
+      </label>
+      <button id="rosterNewSlotBtn" class="rpg-btn mini primary" type="button">+ SLOT</button>
+      <button id="rosterDuplicateBtn" class="rpg-btn mini" type="button">DUPLICATE</button>
+      <button id="printSheetBtn" class="rpg-btn mini accent" type="button">PRINT SHEET</button>
+    </div>
+    <nav class="tabs no-print">
       <button class="tab-btn active" data-tab="sheet">Hero Sheet</button>
       <button class="tab-btn" data-tab="spellbook">Spellbook</button>
       <button class="tab-btn" data-tab="journal">Party Journal</button>
@@ -21,7 +29,7 @@
   </header>
 
   <!-- LEVEL UP NOTIFICATION BANNER -->
-  <div id="levelUpBanner" class="levelup-banner" style="display:none;">
+  <div id="levelUpBanner" class="levelup-banner no-print" style="display:none;">
     <button id="openLevelUpBtn" class="levelup-banner-btn">★ LEVEL UP AVAILABLE! CLICK TO BEGIN ★</button>
   </div>
 
@@ -29,7 +37,7 @@
     <!-- ==================== HERO SHEET TAB ==================== -->
     <section id="sheet" class="tab-content active">
       <!-- Character Creator (auto-hides once required fields are complete) -->
-      <div id="creatorBox" class="rpg-box collapsible">
+      <div id="creatorBox" class="rpg-box collapsible no-print">
         <div class="box-header">
           <h2>[ CHARACTER CREATOR ]</h2>
           <button class="collapse-btn" type="button">[-]</button>
@@ -129,7 +137,7 @@
             <h2 id="profileTitle">[ HERO PROFILE ]</h2>
             <p id="profileSubtitle" class="hint" style="margin:4px 0 0;"></p>
           </div>
-          <button id="reopenCreatorBtn" class="rpg-btn mini" type="button">EDIT CREATOR</button>
+          <button id="reopenCreatorBtn" class="rpg-btn mini no-print" type="button">EDIT CREATOR</button>
         </div>
         <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
       </div>
@@ -137,16 +145,45 @@
       <div class="rpg-box collapsible">
         <div class="box-header">
           <h2>[ VITALS, RESTS &amp; 2024 EXHAUSTION ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
+          <button class="collapse-btn no-print" type="button">[-]</button>
         </div>
         <div class="box-body">
-          <div class="grid-4">
+          <div class="grid-5">
             <label>HP Current <input type="number" id="hpCurrent" value="12" /></label>
             <label>HP Max <input type="number" id="hpMax" value="12" /></label>
+            <label>Temp HP <input type="number" id="hpTemp" value="0" min="0" /></label>
             <label>Armor Class <input type="number" id="ac" value="14" /></label>
             <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
           </div>
-          <div class="btn-row">
+
+          <div class="vitals-subrow">
+            <div class="hit-dice-box">
+              <span>Hit Dice (<strong id="hitDieType">d8</strong>):</span>
+              <div class="counter-controls">
+                <button id="hitDiceDecBtn" class="rpg-btn mini" type="button">-</button>
+                <strong id="hitDiceDisplay">1 / 1</strong>
+                <button id="hitDiceIncBtn" class="rpg-btn mini" type="button">+</button>
+              </div>
+            </div>
+            <div class="death-saves-box">
+              <span>Death Saves:</span>
+              <span class="save-group">
+                Succ
+                <input type="checkbox" class="ds-succ" />
+                <input type="checkbox" class="ds-succ" />
+                <input type="checkbox" class="ds-succ" />
+              </span>
+              <span class="save-group">
+                Fail
+                <input type="checkbox" class="ds-fail" />
+                <input type="checkbox" class="ds-fail" />
+                <input type="checkbox" class="ds-fail" />
+              </span>
+              <button id="clearDeathSavesBtn" class="rpg-btn mini" type="button">CLR</button>
+            </div>
+          </div>
+
+          <div class="btn-row no-print">
             <button id="shortRestBtn" class="rpg-btn accent" type="button">SHORT REST (+Hit Die)</button>
             <button id="sheetLongRestBtn" class="rpg-btn primary" type="button">LONG REST (FULL HP &amp; SLOTS)</button>
           </div>
@@ -168,7 +205,7 @@
       <div class="rpg-box collapsible">
         <div class="box-header">
           <h2>[ ABILITY SCORES &amp; PROFICIENCY ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
+          <button class="collapse-btn no-print" type="button">[-]</button>
         </div>
         <div class="box-body">
           <p class="hint">10 is average. Proficiency Bonus: <strong id="profBonusDisplay">+2</strong></p>
@@ -185,8 +222,42 @@
 
       <div class="rpg-box collapsible">
         <div class="box-header">
+          <h2>[ SAVING THROWS &amp; SKILLS ]</h2>
+          <button class="collapse-btn no-print" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <p class="hint">Click any row to roll a d20 check. Click <strong>P</strong> for Proficiency, <strong>E</strong> for Expertise (skills).</p>
+          <div id="savesStrip" class="saves-grid"></div>
+          <div id="skillsList" class="skills-grid"></div>
+        </div>
+      </div>
+
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ CLASS RESOURCES &amp; CHARGES ]</h2>
+          <button class="collapse-btn no-print" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div class="grid-3 no-print">
+            <label>Resource Name <input type="text" id="resName" placeholder="Rage / Sorcery Points" /></label>
+            <label>Max Charges <input type="number" id="resMax" value="2" min="1" max="99" /></label>
+            <label>Reset On
+              <select id="resReset">
+                <option value="long">Long Rest</option>
+                <option value="short">Short Rest</option>
+                <option value="manual">Manual Only</option>
+              </select>
+            </label>
+          </div>
+          <button id="addResourceBtn" class="rpg-btn primary no-print" type="button">ADD RESOURCE</button>
+          <div id="resourcesList" class="card-grid" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="rpg-box collapsible">
+        <div class="box-header">
           <h2>[ FEATURES, SPECIES &amp; SUBCLASS PERKS ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
+          <button class="collapse-btn no-print" type="button">[-]</button>
         </div>
         <div class="box-body">
           <p class="hint">Click any feature to read what it does and roll a check.</p>
@@ -196,11 +267,18 @@
 
       <div class="rpg-box collapsible">
         <div class="box-header">
-          <h2>[ INVENTORY &amp; WEAPON MASTERY ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
+          <h2>[ INVENTORY, COINAGE &amp; WEAPON MASTERY ]</h2>
+          <button class="collapse-btn no-print" type="button">[-]</button>
         </div>
         <div class="box-body">
           <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
+          <div class="grid-5 coins-grid">
+            <label>CP <input type="number" id="coinCp" value="0" min="0" /></label>
+            <label>SP <input type="number" id="coinSp" value="0" min="0" /></label>
+            <label>EP <input type="number" id="coinEp" value="0" min="0" /></label>
+            <label>GP <input type="number" id="coinGp" value="10" min="0" /></label>
+            <label>PP <input type="number" id="coinPp" value="0" min="0" /></label>
+          </div>
           <div class="attunement-row">
             <span>Attunement Slots:</span>
             <label><input type="checkbox" id="attune1" /> Slot 1</label>
@@ -211,7 +289,7 @@
         </div>
       </div>
 
-      <div class="btn-row">
+      <div class="btn-row no-print">
         <button id="saveSheetBtn" class="rpg-btn primary">SAVE HERO LOCALLY</button>
         <button id="downloadBackupBtn" class="rpg-btn">DOWNLOAD SAVE FILE (.JSON)</button>
         <label class="rpg-btn" style="cursor:pointer; display:inline-block;">
@@ -220,24 +298,28 @@
         </label>
         <button id="newCharacterBtn" class="rpg-btn danger" type="button">NEW CHARACTER</button>
       </div>
-      <span id="saveStatus" class="status-msg"></span>
+      <span id="saveStatus" class="status-msg no-print"></span>
     </section>
 
     <!-- ==================== SPELLBOOK TAB ==================== -->
     <section id="spellbook" class="tab-content">
       <div class="rpg-box collapsible">
         <div class="box-header">
-          <h2>[ SPELL SLOTS &amp; REST ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
+          <h2>[ SPELL SLOTS, CONCENTRATION &amp; REST ]</h2>
+          <button class="collapse-btn no-print" type="button">[-]</button>
         </div>
         <div class="box-body">
+          <div id="concentrationBanner" class="concentration-bar">
+            <span>Concentration: <strong id="activeConcentrationText">None</strong></span>
+            <button id="clearConcentrationBtn" class="rpg-btn mini no-print" type="button">DROP</button>
+          </div>
           <p class="hint">Click <strong>CAST</strong> on a spell below to spend a slot, or click any box to toggle it manually.</p>
           <div id="spellSlotsContainer" class="slots-grid"></div>
-          <button id="longRestBtn" class="rpg-btn primary">LONG REST (REFILL ALL SLOTS &amp; HP)</button>
+          <button id="longRestBtn" class="rpg-btn primary no-print">LONG REST (REFILL ALL SLOTS &amp; HP)</button>
         </div>
       </div>
 
-      <div class="rpg-box collapsible">
+      <div class="rpg-box collapsible no-print">
         <div class="box-header">
           <h2>[ ADD A SPELL ]</h2>
           <button class="collapse-btn" type="button">[-]</button>
@@ -254,6 +336,7 @@
                 <option value="Cure Wounds">Cure Wounds (Lvl 1)</option>
                 <option value="Shield">Shield (Lvl 1)</option>
                 <option value="Healing Word">Healing Word (Lvl 1)</option>
+                <option value="Bless">Bless (Lvl 1, Conc.)</option>
                 <option value="Misty Step">Misty Step (Lvl 2)</option>
                 <option value="Fireball">Fireball (Lvl 3)</option>
               </select>
@@ -267,6 +350,9 @@
             <label>Damage / Heal Dice (Optional) <input type="text" id="spellDice" placeholder="e.g. 3d4+3 or 1d8" /></label>
             <label>Simple Description <input type="text" id="spellDesc" placeholder="3 glowing darts hit automatically." /></label>
           </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="spellConcentration" /> Requires Concentration
+          </label>
           <button id="addSpellBtn" class="rpg-btn primary">ADD TO SPELLBOOK</button>
         </div>
       </div>
@@ -274,7 +360,7 @@
       <div class="rpg-box collapsible">
         <div class="box-header">
           <h2>[ KNOWN SPELLS ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
+          <button class="collapse-btn no-print" type="button">[-]</button>
         </div>
         <div class="box-body">
           <div id="spellList" class="card-grid"></div>
@@ -285,38 +371,23 @@
     <!-- ==================== PARTY JOURNAL TAB ==================== -->
     <section id="journal" class="tab-content">
       <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ NPCs MET ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <div id="npcJournalList" class="card-grid"></div>
-        </div>
+        <div class="box-header"><h2>[ NPCs MET ]</h2><button class="collapse-btn no-print" type="button">[-]</button></div>
+        <div class="box-body"><div id="npcJournalList" class="card-grid"></div></div>
       </div>
 
       <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ LOCATIONS DISCOVERED ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <div id="locationJournalList" class="card-grid"></div>
-        </div>
+        <div class="box-header"><h2>[ LOCATIONS DISCOVERED ]</h2><button class="collapse-btn no-print" type="button">[-]</button></div>
+        <div class="box-body"><div id="locationJournalList" class="card-grid"></div></div>
       </div>
 
       <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ TABLE NOTES &amp; HANDOUTS ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <div id="noteJournalList" class="card-grid"></div>
-        </div>
+        <div class="box-header"><h2>[ TABLE NOTES &amp; HANDOUTS ]</h2><button class="collapse-btn no-print" type="button">[-]</button></div>
+        <div class="box-body"><div id="noteJournalList" class="card-grid"></div></div>
       </div>
     </section>
 
     <!-- ==================== DM FORGE TAB ==================== -->
-    <section id="dm" class="tab-content">
+    <section id="dm" class="tab-content no-print">
       <div class="rpg-box subnav-box">
         <h2>[ DM FORGE - PASS ACROSS THE TABLE ]</h2>
         <div class="tabs">
@@ -344,15 +415,9 @@
             </label>
             <label>Weapon Mastery (2024)
               <select id="itemMastery">
-                <option value="None">None</option>
-                <option value="Cleave">Cleave</option>
-                <option value="Graze">Graze</option>
-                <option value="Nick">Nick</option>
-                <option value="Push">Push</option>
-                <option value="Sap">Sap</option>
-                <option value="Slow">Slow</option>
-                <option value="Topple">Topple</option>
-                <option value="Vex">Vex</option>
+                <option value="None">None</option><option value="Cleave">Cleave</option><option value="Graze">Graze</option>
+                <option value="Nick">Nick</option><option value="Push">Push</option><option value="Sap">Sap</option>
+                <option value="Slow">Slow</option><option value="Topple">Topple</option><option value="Vex">Vex</option>
               </select>
             </label>
             <label>Damage / AC / Bonus <input type="text" id="itemStat" placeholder="2d6 Slashing, +1" /></label>
@@ -386,10 +451,8 @@
             <label>Role / Title <input type="text" id="npcRole" placeholder="Blacksmith / Tavern Keeper" /></label>
             <label>Attitude
               <select id="npcAttitude">
-                <option value="Friendly">Friendly</option>
-                <option value="Neutral">Neutral</option>
-                <option value="Suspicious">Suspicious</option>
-                <option value="Hostile">Hostile</option>
+                <option value="Friendly">Friendly</option><option value="Neutral">Neutral</option>
+                <option value="Suspicious">Suspicious</option><option value="Hostile">Hostile</option>
               </select>
             </label>
           </div>
@@ -427,10 +490,8 @@
             <label>Note Title <input type="text" id="noteTitle" placeholder="Letter Found on the Bandit" /></label>
             <label>Category
               <select id="noteCategory">
-                <option value="Quest Clue">Quest Clue</option>
-                <option value="Lore / Rumor">Lore / Rumor</option>
-                <option value="Secret Note">Secret Note (Private)</option>
-                <option value="House Rule">House Rule</option>
+                <option value="Quest Clue">Quest Clue</option><option value="Lore / Rumor">Lore / Rumor</option>
+                <option value="Secret Note">Secret Note (Private)</option><option value="House Rule">House Rule</option>
               </select>
             </label>
           </div>
@@ -451,7 +512,7 @@
     </section>
 
     <!-- ==================== SHARE / IMPORT TAB ==================== -->
-    <section id="share" class="tab-content">
+    <section id="share" class="tab-content no-print">
       <div class="rpg-box collapsible">
         <div class="box-header"><h2>[ EXPORT CHARACTER SHEET ]</h2><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
@@ -474,7 +535,7 @@
   </main>
 
   <!-- ==================== LEVEL UP FLOWCHART MODAL ==================== -->
-  <div id="levelUpModal" class="modal-overlay" style="display:none;">
+  <div id="levelUpModal" class="modal-overlay no-print" style="display:none;">
     <div class="rpg-box modal-box">
       <div class="card-header">
         <h2>[ ★ LEVEL UP FLOWCHART ★ ]</h2>
@@ -484,8 +545,8 @@
     </div>
   </div>
 
-  <!-- ==================== ITEM / FEATURE ACTION & DICE ROLLER MODAL ==================== -->
-  <div id="itemModal" class="modal-overlay" style="display:none;">
+  <!-- ==================== ITEM / FEATURE / ROLL MODAL ==================== -->
+  <div id="itemModal" class="modal-overlay no-print" style="display:none;">
     <div class="rpg-box modal-box">
       <div class="card-header">
         <h2 id="itemModalTitle">[ ITEM ]</h2>
