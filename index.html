@@ -13,11 +13,17 @@
     <p class="subtitle">D&amp;D 2024 Party &amp; DM Vault</p>
     <nav class="tabs">
       <button class="tab-btn active" data-tab="sheet">Hero Sheet</button>
+      <button class="tab-btn" data-tab="spellbook">Spellbook</button>
       <button class="tab-btn" data-tab="journal">Party Journal</button>
       <button class="tab-btn" data-tab="dm">DM Forge</button>
       <button class="tab-btn" data-tab="share">Share / Import</button>
     </nav>
   </header>
+
+  <!-- LEVEL UP NOTIFICATION BANNER -->
+  <div id="levelUpBanner" class="levelup-banner" style="display:none;">
+    <button id="openLevelUpBtn" class="levelup-banner-btn">★ LEVEL UP AVAILABLE! CLICK TO BEGIN ★</button>
+  </div>
 
   <main>
     <!-- ==================== HERO SHEET TAB ==================== -->
@@ -44,7 +50,7 @@
               <option value="Tiefling">Tiefling</option>
             </select>
           </label>
-          <label>Class
+          <label>Primary Class
             <select id="charClass">
               <option value="">-- Choose Class --</option>
               <option value="Barbarian">Barbarian</option>
@@ -61,7 +67,7 @@
               <option value="Wizard">Wizard</option>
             </select>
           </label>
-          <label>Level
+          <label>Total Level
             <input type="number" id="charLevel" value="1" min="1" max="20" />
           </label>
           <label>Background
@@ -90,7 +96,7 @@
           </label>
         </div>
 
-        <!-- Beginner Info Boxes -->
+        <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
         <div id="classInfoBox" class="info-callout" style="display:none;"></div>
         <div id="speciesInfoBox" class="info-callout" style="display:none;"></div>
 
@@ -122,8 +128,8 @@
       </div>
 
       <div class="rpg-box">
-        <h2>[ ABILITY SCORES ]</h2>
-        <p class="hint">10 is average. Higher numbers give a bigger bonus (+) to rolls!</p>
+        <h2>[ ABILITY SCORES &amp; PROFICIENCY ]</h2>
+        <p class="hint">10 is average. Proficiency Bonus: <strong id="profBonusDisplay">+2</strong></p>
         <div class="grid-6 stats-grid">
           <label>STR <input type="number" id="str" value="15" /><span class="mod" id="strMod">+2</span></label>
           <label>DEX <input type="number" id="dex" value="12" /><span class="mod" id="dexMod">+1</span></label>
@@ -135,7 +141,13 @@
       </div>
 
       <div class="rpg-box">
+        <h2>[ FEATURES &amp; LEVEL-UP PERKS ]</h2>
+        <ul id="featuresList" class="item-list"></ul>
+      </div>
+
+      <div class="rpg-box">
         <h2>[ INVENTORY &amp; WEAPON MASTERY ]</h2>
+        <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
         <div class="attunement-row">
           <span>Attunement Slots:</span>
           <label><input type="checkbox" id="attune1" /> Slot 1</label>
@@ -154,6 +166,50 @@
         </label>
       </div>
       <span id="saveStatus" class="status-msg"></span>
+    </section>
+
+    <!-- ==================== SPELLBOOK TAB ==================== -->
+    <section id="spellbook" class="tab-content">
+      <div class="rpg-box">
+        <h2>[ SPELL SLOTS &amp; REST ]</h2>
+        <p class="hint">Click <strong>CAST</strong> on a spell below to automatically spend a slot, or click any box to toggle it manually.</p>
+        <div id="spellSlotsContainer" class="slots-grid"></div>
+        <button id="longRestBtn" class="rpg-btn primary">LONG REST (REFILL ALL SLOTS &amp; HP)</button>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ ADD A SPELL ]</h2>
+        <div class="grid-3">
+          <label>Quick Preset (Optional)
+            <select id="spellPreset">
+              <option value="">-- Pick a Common Spell --</option>
+              <option value="Fire Bolt">Fire Bolt (Cantrip)</option>
+              <option value="Sacred Flame">Sacred Flame (Cantrip)</option>
+              <option value="Eldritch Blast">Eldritch Blast (Cantrip)</option>
+              <option value="Magic Missile">Magic Missile (Lvl 1)</option>
+              <option value="Cure Wounds">Cure Wounds (Lvl 1)</option>
+              <option value="Shield">Shield (Lvl 1)</option>
+              <option value="Healing Word">Healing Word (Lvl 1)</option>
+              <option value="Fireball">Fireball (Lvl 3)</option>
+              <option value="Misty Step">Misty Step (Lvl 2)</option>
+            </select>
+          </label>
+          <label>Spell Name <input type="text" id="spellName" placeholder="Magic Missile" /></label>
+          <label>Spell Level (0 = Cantrip)
+            <input type="number" id="spellLevel" value="1" min="0" max="9" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Damage / Heal Dice (Optional) <input type="text" id="spellDice" placeholder="e.g. 3d4+3 or 1d8" /></label>
+          <label>Simple Description <input type="text" id="spellDesc" placeholder="3 glowing darts hit automatically." /></label>
+        </div>
+        <button id="addSpellBtn" class="rpg-btn primary">ADD TO SPELLBOOK</button>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ KNOWN SPELLS ]</h2>
+        <div id="spellList" class="card-grid"></div>
+      </div>
     </section>
 
     <!-- ==================== PARTY JOURNAL TAB ==================== -->
@@ -180,6 +236,7 @@
         <h2>[ DM FORGE - PASS ACROSS THE TABLE ]</h2>
         <div class="tabs">
           <button class="subtab-btn active" data-subtab="forge-item">Items</button>
+          <button class="subtab-btn" data-subtab="forge-levelup">Level Up</button>
           <button class="subtab-btn" data-subtab="forge-npc">NPC Profiles</button>
           <button class="subtab-btn" data-subtab="forge-loc">Locations</button>
           <button class="subtab-btn" data-subtab="forge-note">Table Notes</button>
@@ -224,6 +281,19 @@
         </div>
       </div>
 
+      <!-- Forge: Level Up Permission -->
+      <div id="forge-levelup" class="rpg-box subtab-content">
+        <h3>[ GRANT LEVEL-UP PERMISSION ]</h3>
+        <p class="hint">Send a Level-Up Token to your players! When they import it (or click Test Locally), a glowing notification pops up at the top of their screen.</p>
+        <label>Optional DM Note for the Milestone
+          <input type="text" id="levelUpNote" placeholder="You defeated the Goblin Boss!" />
+        </label>
+        <div class="btn-row">
+          <button id="grantLevelSelfBtn" class="rpg-btn primary">TRIGGER NOTIFICATION LOCALLY</button>
+          <button id="makeLevelCodeBtn" class="rpg-btn">GENERATE LEVEL-UP CODE</button>
+        </div>
+      </div>
+
       <!-- Forge: NPCs -->
       <div id="forge-npc" class="rpg-box subtab-content">
         <h3>[ CREATE NPC PROFILE ]</h3>
@@ -240,7 +310,7 @@
             </select>
           </label>
         </div>
-        <label>Upload Portrait (Optional - auto-resized for sharing)
+        <label>Upload Portrait (Optional - auto-resized)
           <input type="file" id="npcImageInput" accept="image/*" />
         </label>
         <img id="npcPreview" class="portrait-preview" style="display:none;" alt="NPC Preview" />
@@ -273,7 +343,7 @@
         </div>
       </div>
 
-      <!-- Forge: Table Notes / Handouts -->
+      <!-- Forge: Table Notes -->
       <div id="forge-note" class="rpg-box subtab-content">
         <h3>[ PASS A TABLE NOTE / HANDOUT ]</h3>
         <div class="grid-2">
@@ -316,13 +386,41 @@
 
       <div class="rpg-box">
         <h2>[ IMPORT FROM DM OR PLAYER ]</h2>
-        <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, NPC, Location, Table Note, or Character Sheet):</p>
+        <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, Level-Up Permission, NPC, Location, Note, or Hero):</p>
         <textarea id="importInput" rows="4" placeholder="Paste 8BL:... code here"></textarea>
         <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
         <span id="importStatus" class="status-msg"></span>
       </div>
     </section>
   </main>
+
+  <!-- ==================== LEVEL UP FLOWCHART MODAL ==================== -->
+  <div id="levelUpModal" class="modal-overlay" style="display:none;">
+    <div class="rpg-box modal-box">
+      <div class="card-header">
+        <h2>[ ★ LEVEL UP FLOWCHART ★ ]</h2>
+        <button id="closeLevelUpModal" class="rpg-btn danger">X</button>
+      </div>
+      <div id="levelUpFlowBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ITEM ACTION & DICE ROLLER MODAL ==================== -->
+  <div id="itemModal" class="modal-overlay" style="display:none;">
+    <div class="rpg-box modal-box">
+      <div class="card-header">
+        <h2 id="itemModalTitle">[ ITEM ]</h2>
+        <button id="closeItemModal" class="rpg-btn danger">X</button>
+      </div>
+      <p id="itemModalDetails" class="hint"></p>
+      <div id="itemModalActions" class="btn-row"></div>
+      <div id="diceRollArea" class="dice-box" style="display:none;">
+        <div id="diceAnimation" class="dice-face">🎲</div>
+        <div id="diceResultText" class="dice-result"></div>
+        <div id="diceBreakdown" class="hint"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
