@@ -164,7 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sp) {
       speciesLocked = true;
       updateSpeciesLockUI();
-      // Remove previous species tags, then add new ones
       features = features.filter(f => !f.startsWith('[Species:'));
       (SPECIES_FEATURES[sp] || []).forEach(trait => {
         features.push(`[Species: ${sp}] ${trait}`);
@@ -196,10 +195,10 @@ document.addEventListener('DOMContentLoaded', () => {
     cb.addEventListener('change', () => { updateExhaustion(); saveHero(false); });
   });
 
-  // Rest Buttons
-  $('shortRestBtn')?.addEventListener('click', performShortRest);
-  $('sheetLongRestBtn')?.addEventListener('click', performLongRest);
-  $('longRestBtn')?.addEventListener('click', performLongRest);
+  // Rest Buttons (with visual feedback)
+  $('shortRestBtn')?.addEventListener('click', () => performShortRest($('shortRestBtn')));
+  $('sheetLongRestBtn')?.addEventListener('click', () => performLongRest($('sheetLongRestBtn')));
+  $('longRestBtn')?.addEventListener('click', () => performLongRest($('longRestBtn')));
 
   // Spell Presets
   $('spellPreset')?.addEventListener('change', () => {
@@ -298,8 +297,38 @@ document.addEventListener('DOMContentLoaded', () => {
   renderJournal();
 });
 
-// ==================== REST LOGIC ====================
-function performShortRest() {
+// ==================== REST LOGIC & VISUALS ====================
+function triggerRestVisual(btn, type, toastText) {
+  if (btn) {
+    btn.classList.remove('rest-pressed');
+    void btn.offsetWidth;
+    btn.classList.add('rest-pressed');
+    setTimeout(() => btn.classList.remove('rest-pressed'), 400);
+  }
+
+  const vitalsBox = $('hpCurrent')?.closest('.rpg-box');
+  if (vitalsBox) {
+    const flashClass = type === 'long' ? 'vitals-flash-long' : 'vitals-flash-short';
+    vitalsBox.classList.remove('vitals-flash-short', 'vitals-flash-long');
+    void vitalsBox.offsetWidth;
+    vitalsBox.classList.add(flashClass);
+    setTimeout(() => vitalsBox.classList.remove(flashClass), 1150);
+  }
+
+  let toast = $('restToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'restToast';
+    toast.className = 'rest-toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = toastText;
+  toast.className = `rest-toast ${type} show`;
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function performShortRest(btn) {
   const cls = $('charClass')?.value || 'Fighter';
   const sides = HIT_DICE_SIDES[cls] || 8;
   const roll = Math.floor(Math.random() * sides) + 1;
@@ -315,13 +344,13 @@ function performShortRest() {
     extra = ' Warlock spell slots restored!';
   }
   saveHero(false);
+  triggerRestVisual(btn, 'short', `SHORT REST: +${heal} HP`);
   showMessage(`Short Rest: Rolled 1d${sides} (${roll}) + CON = +${heal} HP!${extra}`);
 }
 
-function performLongRest() {
+function performLongRest(btn) {
   Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0);
   if ($('hpCurrent') && $('hpMax')) $('hpCurrent').value = $('hpMax').value;
-  // 2024 Exhaustion: Long Rest reduces Exhaustion by 1 level
   const checkedBoxes = Array.from(document.querySelectorAll('#exhaustionBoxes input:checked'));
   if (checkedBoxes.length > 0) {
     checkedBoxes[checkedBoxes.length - 1].checked = false;
@@ -329,6 +358,7 @@ function performLongRest() {
   }
   renderSpellSlots();
   saveHero(false);
+  triggerRestVisual(btn, 'long', 'LONG REST: FULL HP & SLOTS');
   showMessage('Long Rest complete! Full HP, all Spell Slots restored, -1 Exhaustion.');
 }
 
