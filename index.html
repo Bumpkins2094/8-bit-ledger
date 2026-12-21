@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-Bit Ledger | D&D 2024</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="rpg-box header">
+    <h1>8-BIT LEDGER</h1>
+    <p class="subtitle">D&amp;D 2024 Party &amp; DM Vault</p>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="sheet">Hero Sheet</button>
+      <button class="tab-btn" data-tab="dm">DM Forge</button>
+      <button class="tab-btn" data-tab="share">Share / Import</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CHARACTER SHEET TAB -->
+    <section id="sheet" class="tab-content active">
+      <div class="rpg-box">
+        <h2>[ CHARACTER PROFILE ]</h2>
+        <div class="grid-3">
+          <label>Name <input type="text" id="charName" placeholder="Aldric" /></label>
+          <label>Species (2024) <input type="text" id="charSpecies" placeholder="Elf / Dwarf / Human" /></label>
+          <label>Class &amp; Level <input type="text" id="charClass" placeholder="Fighter 3" /></label>
+          <label>Background <input type="text" id="charBg" placeholder="Soldier" /></label>
+          <label>Origin Feat <input type="text" id="charOriginFeat" placeholder="Savage Attacker" /></label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="charInspiration" /> Heroic Inspiration
+          </label>
+        </div>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ VITALS &amp; 2024 EXHAUSTION ]</h2>
+        <div class="grid-4">
+          <label>HP Current <input type="number" id="hpCurrent" value="28" /></label>
+          <label>HP Max <input type="number" id="hpMax" value="28" /></label>
+          <label>Armor Class <input type="number" id="ac" value="16" /></label>
+          <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
+        </div>
+        <div class="exhaustion-row">
+          <span>2024 Exhaustion (-2 d20 Tests, -5 ft Speed per lvl):</span>
+          <div id="exhaustionBoxes" class="inline-checks">
+            <label><input type="checkbox" data-ex="1" />1</label>
+            <label><input type="checkbox" data-ex="2" />2</label>
+            <label><input type="checkbox" data-ex="3" />3</label>
+            <label><input type="checkbox" data-ex="4" />4</label>
+            <label><input type="checkbox" data-ex="5" />5</label>
+            <label><input type="checkbox" data-ex="6" />6 (Death)</label>
+          </div>
+          <span id="exhaustionPenalty" class="penalty-text">Penalty: None</span>
+        </div>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ ABILITY SCORES ]</h2>
+        <div class="grid-6 stats-grid">
+          <label>STR <input type="number" id="str" value="16" /><span class="mod" id="strMod">+3</span></label>
+          <label>DEX <input type="number" id="dex" value="12" /><span class="mod" id="dexMod">+1</span></label>
+          <label>CON <input type="number" id="con" value="14" /><span class="mod" id="conMod">+2</span></label>
+          <label>INT <input type="number" id="int" value="10" /><span class="mod" id="intMod">+0</span></label>
+          <label>WIS <input type="number" id="wis" value="11" /><span class="mod" id="wisMod">+0</span></label>
+          <label>CHA <input type="number" id="cha" value="8" /><span class="mod" id="chaMod">-1</span></label>
+        </div>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ INVENTORY &amp; WEAPON MASTERY ]</h2>
+        <div class="attunement-row">
+          <span>Attunement Slots:</span>
+          <label><input type="checkbox" id="attune1" /> Slot 1</label>
+          <label><input type="checkbox" id="attune2" /> Slot 2</label>
+          <label><input type="checkbox" id="attune3" /> Slot 3</label>
+        </div>
+        <ul id="inventoryList" class="item-list"></ul>
+      </div>
+
+      <button id="saveSheetBtn" class="rpg-btn primary">SAVE HERO LOCALLY</button>
+      <span id="saveStatus" class="status-msg"></span>
+    </section>
+
+    <!-- DM FORGE TAB -->
+    <section id="dm" class="tab-content">
+      <div class="rpg-box">
+        <h2>[ DM ITEM FORGE ]</h2>
+        <p class="hint">Create items to add to your hero or generate a share code to send to a player.</p>
+        <div class="grid-2">
+          <label>Item Name <input type="text" id="itemName" placeholder="Sunforged Greatsword" /></label>
+          <label>Type
+            <select id="itemType">
+              <option value="Weapon">Weapon</option>
+              <option value="Armor">Armor</option>
+              <option value="Magic Item">Magic Item</option>
+              <option value="Consumable">Consumable</option>
+              <option value="Gear">Gear</option>
+            </select>
+          </label>
+          <label>Weapon Mastery (2024)
+            <select id="itemMastery">
+              <option value="None">None</option>
+              <option value="Cleave">Cleave</option>
+              <option value="Graze">Graze</option>
+              <option value="Nick">Nick</option>
+              <option value="Push">Push</option>
+              <option value="Sap">Sap</option>
+              <option value="Slow">Slow</option>
+              <option value="Topple">Topple</option>
+              <option value="Vex">Vex</option>
+            </select>
+          </label>
+          <label>Damage / AC / Bonus <input type="text" id="itemStat" placeholder="2d6 Slashing, +1" /></label>
+        </div>
+        <label>Description / Notes
+          <textarea id="itemDesc" rows="2" placeholder="Glows faintly when goblins are near..."></textarea>
+        </label>
+        <div class="btn-row">
+          <button id="addItemSelfBtn" class="rpg-btn primary">ADD TO MY SHEET</button>
+          <button id="makeItemCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
+        </div>
+      </div>
+
+      <div class="rpg-box" id="itemCodeBox" style="display:none;">
+        <h3>[ COPY &amp; SEND TO PLAYER ]</h3>
+        <textarea id="generatedItemCode" rows="3" readonly></textarea>
+        <button id="copyItemCodeBtn" class="rpg-btn">COPY CODE</button>
+      </div>
+    </section>
+
+    <!-- SHARE / IMPORT TAB -->
+    <section id="share" class="tab-content">
+      <div class="rpg-box">
+        <h2>[ EXPORT CHARACTER SHEET ]</h2>
+        <p class="hint">Generate a text code for this entire character to back it up or send to your DM/players.</p>
+        <button id="exportCharBtn" class="rpg-btn primary">EXPORT HERO CODE</button>
+        <textarea id="exportCharOutput" rows="4" readonly placeholder="Your hero code will appear here..."></textarea>
+      </div>
+
+      <div class="rpg-box">
+        <h2>[ IMPORT ITEM OR CHARACTER ]</h2>
+        <p class="hint">Paste a code from your DM (an item or a full character profile) below:</p>
+        <textarea id="importInput" rows="4" placeholder="Paste 8BL code here..."></textarea>
+        <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
+        <span id="importStatus" class="status-msg"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
