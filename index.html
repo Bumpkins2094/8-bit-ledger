@@ -148,7 +148,16 @@
       <button id="saveSheetBtn" class="rpg-btn primary">SAVE HERO LOCALLY</button>
       <span id="saveStatus" class="status-msg"></span>
     </section>
-
+<!-- Inside the Hero Sheet tab, right at the bottom -->
+<div class="btn-row">
+  <button id="saveSheetBtn" class="rpg-btn primary">SAVE HERO LOCALLY</button>
+  <button id="downloadBackupBtn" class="rpg-btn">DOWNLOAD SAVE FILE (.JSON)</button>
+  <label class="rpg-btn" style="cursor:pointer; display:inline-block;">
+    LOAD SAVE FILE
+    <input type="file" id="loadBackupInput" accept=".json" style="display:none;" />
+  </label>
+</div>
+<span id="saveStatus" class="status-msg"></span>
     <!-- ==================== PARTY JOURNAL TAB ==================== -->
     <section id="journal" class="tab-content">
       <div class="rpg-box">
