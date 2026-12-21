@@ -1,5 +1,5 @@
-const STORAGE_HERO = 'eightBitLedger_hero_v5';
-const STORAGE_JOURNAL = 'eightBitLedger_journal_v5';
+const STORAGE_HERO = 'eightBitLedger_hero_v6';
+const STORAGE_JOURNAL = 'eightBitLedger_journal_v6';
 
 const CLASS_DESCRIPTIONS = {
   Barbarian: 'A fierce warrior powered by Rage. Soaks up damage and hits hard in melee.',
@@ -30,6 +30,7 @@ const HIT_DICE_AVG = {
 
 const FULL_CASTERS = ['Bard', 'Cleric', 'Druid', 'Sorcerer', 'Wizard'];
 const HALF_CASTERS = ['Paladin', 'Ranger'];
+const PACT_CASTERS = ['Warlock'];
 
 const SPECIES_DESCRIPTIONS = {
   Aasimar: 'Touched by celestial magic; can reveal glowing wings or radiant power.',
@@ -70,6 +71,64 @@ const CLASS_STARTER_FEATURES = {
   Sorcerer: ['Innately Sorcerous', 'Spellcasting'],
   Warlock: ['Pact Magic', 'Eldritch Invocations'],
   Wizard: ['Ritual Adept', 'Spellcasting']
+};
+
+const FEATURE_DESCRIPTIONS = {
+  'Celestial Resistance': 'Resistance to Necrotic and Radiant damage so radiant/undead attacks hurt half as much.',
+  'Darkvision (60 ft)': 'See in dim light within 60 ft as if it were bright light, and in darkness as dim light.',
+  'Darkvision (120 ft)': 'Extended low-light vision up to 120 ft in dim light and darkness.',
+  'Healing Hands': 'Touch a creature to heal dice equal to your Proficiency Bonus (1/Long Rest).',
+  'Light Bearer Cantrip': 'Cast the Light cantrip at will to brighten an object or torch.',
+  'Celestial Revelation': 'At Level 3+, manifest radiant wings, inner radiance, or necrotic shroud once per Long Rest.',
+  'Draconic Ancestry': 'Chooses your dragon damage type and fuels your Breath Weapon and resistance.',
+  'Breath Weapon': 'Exhale destructive energy in a cone or line (DEX/CON save for half damage).',
+  'Draconic Flight': 'Sprout spectral dragon wings for brief bursts of flight.',
+  'Dwarven Resilience': 'Resistance to Poison damage and advantage on saves against being poisoned.',
+  'Dwarven Toughness': 'Your HP maximum increases by 1 and rises by 1 every time you gain a level.',
+  'Stonecunning': 'Gain Tremorsense out to 60 ft while touching stone surfaces.',
+  'Elven Lineage Magic': 'Grants a starting cantrip and unlocks extra spells as you level up.',
+  'Fey Ancestry': 'Advantage on saving throws to avoid or end the Charmed condition.',
+  'Keen Senses': 'Proficiency in Insight, Perception, or Survival.',
+  'Trance': 'Finish a Long Rest in 4 hours of meditative trance instead of sleeping.',
+  'Gnomish Cunning': 'Advantage on Intelligence, Wisdom, and Charisma saving throws.',
+  'Gnomish Lineage Magic': 'Grants innate arcane cantrips and leveled spells.',
+  'Giant Ancestry Boon': 'Pick a giant-themed power (such as knock-prone strikes, frost chill, or fire bursts).',
+  'Large Form': 'Grow to Large size for 10 minutes, boosting grappling and reach.',
+  'Powerful Build': 'Count as one size larger when determining carrying capacity and grappling.',
+  'Brave': 'Advantage on saving throws to avoid or end the Frightened condition.',
+  'Halfling Nimbleness': 'Move through the space of any creature at least one size larger than you.',
+  'Luck': 'Reroll a d20 test when you roll a 1 on the die.',
+  'Naturally Stealthy': 'Hide even when only obscured by a creature at least one size larger.',
+  'Resourceful': 'Gain Heroic Inspiration whenever you finish a Long Rest.',
+  'Skillful': 'Gain proficiency in one additional skill of your choice.',
+  'Versatile': 'Gain one additional Origin Feat at character creation.',
+  'Adrenaline Rush': 'Take the Dash action as a Bonus Action and gain Temporary HP equal to your Proficiency Bonus.',
+  'Relentless Endurance': 'When reduced to 0 HP without dying outright, drop to 1 HP instead (1/Long Rest).',
+  'Fiendish Legacy': 'Grants fiendish resistance and innate spellcasting.',
+  'Otherworldly Presence': 'Know Thaumaturgy and channel eerie infernal presence.',
+  'Rage': 'Bonus Action: gain bonus melee damage, Advantage on STR checks/saves, and resistance to Bludgeoning, Piercing, and Slashing damage.',
+  'Unarmored Defense': 'While wearing no armor, your AC equals 10 + DEX mod + CON mod (or WIS mod for Monk).',
+  'Bardic Inspiration': 'Bonus Action: give an ally a bonus die to add to a d20 test.',
+  'Spellcasting': 'Prepare and cast spells using your class spell slots and spellcasting ability.',
+  'Divine Order': 'Choose Protector (heavy armor & martial weapons) or Thaumaturge (extra cantrip & Arcana/Religion).',
+  'Druidic': 'Know the secret language of druids and always have Speak with Animals/nature themes ready.',
+  'Primal Order': 'Choose Magician (extra cantrip & Nature/Arcana) or Warden (medium armor & martial weapons).',
+  'Fighting Style': 'Pick a specialized combat bonus (like Defense +1 AC or Dueling +2 damage).',
+  'Second Wind': 'Bonus Action: regain HP equal to 1d10 + Fighter level.',
+  'Weapon Mastery': 'Use special mastery properties (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex) on qualifying weapons.',
+  'Martial Arts': 'Use DEX for Unarmored Strikes and unarmed/monk weapon bonus action attacks.',
+  'Lay on Hands': 'Draw from a healing pool to restore HP or cure conditions.',
+  'Favored Enemy': 'Always have Hunter\'s Mark prepared with free casts.',
+  'Expertise': 'Double your Proficiency Bonus on two chosen skill or tool proficiencies.',
+  'Sneak Attack': 'Deal extra Sneak Attack damage once per turn when you have Advantage or an ally adjacent to the target.',
+  'Thieves\' Cantrip': 'Understand secret codes, cant messages, and hidden rogue glyphs.',
+  'Innately Sorcerous': 'Cast innate sorcerer cantrips and bend spells with Sorcery Points.',
+  'Pact Magic': 'Cast spells that recharge quickly on rests and customize with Invocations.',
+  'Eldritch Invocations': 'Modular warlock upgrades for senses, mobility, cantrips, or extra attacks.',
+  'Ritual Adept': 'Cast ritual spells from your spellbook without spending a spell slot.',
+  'Extra Attack': 'Attack twice—instead of once—whenever you take the Attack action on your turn.',
+  'Ability Score Improvement': 'Increase one ability score by 2, two scores by 1 (max 20), or take a General Feat.',
+  'Epic Boon Feat': 'High-level 2024 capstone feat granting major survivability, mobility, or spell perks.'
 };
 
 const SUBCLASSES_2024 = {
@@ -196,7 +255,9 @@ document.addEventListener('DOMContentLoaded', () => {
       locks.charClass = true;
       features = features.filter(f => !f.startsWith('[Class:'));
       (CLASS_STARTER_FEATURES[cls] || []).forEach(trait => features.push(`[Class: ${cls}] ${trait}`));
+      applyLevel1Spellcasting(cls);
       renderFeatures();
+      renderSpellSlots();
     }
     syncCreatorState(); saveHero(false);
   });
@@ -302,6 +363,17 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) { journal = { npcs: [], locations: [], notes: [] }; }
   renderJournal();
 });
+
+function applyLevel1Spellcasting(cls) {
+  if (FULL_CASTERS.includes(cls)) {
+    spellSlots['1'] = { max: Math.max(spellSlots['1']?.max || 0, 2), used: 0 };
+  } else if (PACT_CASTERS.includes(cls)) {
+    spellSlots['1'] = { max: Math.max(spellSlots['1']?.max || 0, 1), used: 0 };
+  } else if (HALF_CASTERS.includes(cls)) {
+    // 2024 Paladin & Ranger get Spellcasting at Level 1 (slots unlock/scale as class levels rise)
+    if (!spellSlots['1']) spellSlots['1'] = { max: 0, used: 0 };
+  }
+}
 
 function syncCreatorState() {
   const nameVal = $('charName')?.value.trim() || '';
@@ -442,6 +514,10 @@ function updateSlotsForClassLevel(cls, newClassLvl) {
     const slotLvl = Math.min(5, Math.ceil(newClassLvl / 4)); const key = String(slotLvl);
     if (!spellSlots[key]) spellSlots[key] = { max: 0, used: 0 };
     spellSlots[key].max = Math.min(4, spellSlots[key].max + 1);
+  } else if (PACT_CASTERS.includes(cls)) {
+    const key = '1';
+    if (!spellSlots[key]) spellSlots[key] = { max: 1, used: 0 };
+    else spellSlots[key].max = Math.min(4, Math.max(spellSlots[key].max, newClassLvl >= 2 ? 2 : 1));
   }
 }
 function openLevelUpFlow() {
@@ -462,7 +538,7 @@ function showLevelUpPreview(targetClass, isMulti) {
   const newClassLvl = currentClsCount + 1; const newTotalLvl = (parseInt($('charLevel').value, 10) || 1) + 1;
   const hpGain = Math.max(1, (HIT_DICE_AVG[targetClass] || 5) + getMod('con'));
   const perks = getLevelPerks(targetClass, newClassLvl);
-  const isCaster = FULL_CASTERS.includes(targetClass) || HALF_CASTERS.includes(targetClass);
+  const isCaster = FULL_CASTERS.includes(targetClass) || HALF_CASTERS.includes(targetClass) || PACT_CASTERS.includes(targetClass);
   const needsSubclass = newClassLvl === 3 && !subclasses[targetClass];
   let subclassHtml = '';
   if (needsSubclass && SUBCLASSES_2024[targetClass]) {
@@ -487,6 +563,61 @@ function showLevelUpPreview(targetClass, isMulti) {
     updateMods(); updateProfileSummary(); renderFeatures(); renderSpellSlots(); saveHero(false);
     showMessage(`Level Up complete! Welcome to Level ${newTotalLvl}.`);
   });
+}
+
+// ==================== FEATURE EXPLANATION POPUP ====================
+function getFeatureExplanation(featureText) {
+  const subclassMatch = featureText.match(/^\[Subclass:\s*([^\]]+)\]\s*(.+)$/);
+  if (subclassMatch) {
+    return {
+      title: subclassMatch[1].toUpperCase(),
+      detail: `Subclass Feature — ${subclassMatch[2]}`
+    };
+  }
+
+  const clean = featureText.replace(/^\[[^\]]+\]\s*/, '').trim();
+  const title = clean.split('(')[0].trim();
+
+  const matchedKey = Object.keys(FEATURE_DESCRIPTIONS).find(key =>
+    clean.toLowerCase().includes(key.toLowerCase())
+  );
+
+  if (matchedKey) {
+    return {
+      title: title.toUpperCase(),
+      detail: `${clean} — ${FEATURE_DESCRIPTIONS[matchedKey]}`
+    };
+  }
+
+  if (clean.includes('Origin Feat:')) {
+    return {
+      title: title.toUpperCase(),
+      detail: `${clean} — A D&D 2024 starting feat granted by your Background.`
+    };
+  }
+
+  return {
+    title: title.toUpperCase(),
+    detail: `${clean} — Class or milestone progression perk added automatically on level up.`
+  };
+}
+
+function openFeaturePopup(featureText) {
+  const info = getFeatureExplanation(featureText);
+  $('itemModalTitle').textContent = `[ ${info.title} ]`;
+  $('itemModalDetails').textContent = info.detail;
+  $('diceRollArea').style.display = 'none';
+
+  const actions = $('itemModalActions');
+  actions.innerHTML = '';
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'rpg-btn primary';
+  checkBtn.textContent = 'ROLL d20 CHECK';
+  checkBtn.addEventListener('click', () => animateDiceRoll(1, 20, getProfBonus(), `${info.title} (+Prof)`));
+  actions.appendChild(checkBtn);
+
+  $('itemModal').style.display = 'flex';
 }
 
 // ==================== ITEM POPUP & DICE ROLLER ====================
@@ -545,7 +676,8 @@ function renderFeatures() {
   list.innerHTML = features.length ? '' : '<li class="hint">Pick a Species, Class, Background, or Level Up to add features here!</li>';
   features.forEach((f, idx) => {
     const li = document.createElement('li'); li.className = 'item-card';
-    li.innerHTML = `<span>${f}</span><button class="rpg-btn danger">X</button>`;
+    li.innerHTML = `<span>${f} <span class="item-meta">[Click for info]</span></span><button class="rpg-btn danger">X</button>`;
+    li.addEventListener('click', () => openFeaturePopup(f));
     li.querySelector('button').addEventListener('click', e => { e.stopPropagation(); features.splice(idx, 1); renderFeatures(); saveHero(false); });
     list.appendChild(li);
   });
@@ -553,7 +685,7 @@ function renderFeatures() {
 function renderSpellSlots() {
   const container = $('spellSlotsContainer'); if (!container) return;
   const keys = Object.keys(spellSlots).sort((a, b) => Number(a) - Number(b));
-  if (!keys.length) { container.innerHTML = '<p class="hint">No spell slots yet. Level up a spellcaster to unlock slots!</p>'; return; }
+  if (!keys.length) { container.innerHTML = '<p class="hint">No spell slots yet. Pick a spellcasting class or level up to unlock slots!</p>'; return; }
   container.innerHTML = '';
   keys.forEach(lvl => {
     const slot = spellSlots[lvl]; const row = document.createElement('div'); row.className = 'slot-row'; row.innerHTML = `<strong>Level ${lvl} Slots</strong>`;
