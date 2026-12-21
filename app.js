@@ -146,7 +146,7 @@ let classLevels = {};
 let subclasses = {};
 let resources = [];
 let saveProfs = { str: false, dex: false, con: false, int: false, wis: false, cha: false };
-let skillModes = {}; // skillName -> 'none' | 'prof' | 'exp'
+let skillModes = {};
 let hitDiceRemaining = 1;
 let activeConcentration = '';
 let locks = { name: false, species: false, charClass: false, bg: false };
@@ -183,7 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active'); $(btn.dataset.tab)?.classList.add('active');
+      btn.classList.add('active');
+      const target = $(btn.dataset.tab);
+      target?.classList.add('active');
+      document.body.dataset.activeTheme = btn.dataset.theme || 'sheet';
     });
   });
 
