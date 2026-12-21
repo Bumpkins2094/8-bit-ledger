@@ -1,5 +1,5 @@
-const STORAGE_HERO = 'eightBitLedger_hero_v3';
-const STORAGE_JOURNAL = 'eightBitLedger_journal_v3';
+const STORAGE_HERO = 'eightBitLedger_hero_v4';
+const STORAGE_JOURNAL = 'eightBitLedger_journal_v4';
 
 const CLASS_DESCRIPTIONS = {
   Barbarian: 'A fierce warrior powered by Rage. Soaks up damage and hits hard in melee.',
@@ -14,6 +14,12 @@ const CLASS_DESCRIPTIONS = {
   Sorcerer: 'A spellcaster born with innate magic who bends spells with Metamagic.',
   Warlock: 'A mage with a mysterious pact for rechargeable spells and invocations.',
   Wizard: 'A scholarly master of arcane spells with the largest spellbook.'
+};
+
+const HIT_DICE_SIDES = {
+  Barbarian: 12, Fighter: 10, Paladin: 10, Ranger: 10,
+  Bard: 8, Cleric: 8, Druid: 8, Monk: 8, Rogue: 8, Warlock: 8,
+  Sorcerer: 6, Wizard: 6
 };
 
 const HIT_DICE_AVG = {
@@ -36,6 +42,34 @@ const SPECIES_DESCRIPTIONS = {
   Human: 'Adaptable; starts with Heroic Inspiration and an extra Origin Feat.',
   Orc: 'Determined and resilient; can dash toward danger and bounce back from 0 HP.',
   Tiefling: 'Fiendish legacy granting innate spells and elemental resistance.'
+};
+
+const SPECIES_FEATURES = {
+  Aasimar: ['Celestial Resistance (Necrotic & Radiant)', 'Darkvision (60 ft)', 'Healing Hands (d4s = Prof Bonus)', 'Light Bearer Cantrip', 'Celestial Revelation (Lvl 3+)'],
+  Dragonborn: ['Draconic Ancestry & Energy Resistance', 'Breath Weapon (Cone/Line)', 'Darkvision (60 ft)', 'Draconic Flight (Lvl 5+)'],
+  Dwarf: ['Darkvision (120 ft)', 'Dwarven Resilience (Poison Resist)', 'Dwarven Toughness (+1 Max HP/Lvl)', 'Stonecunning (Tremorsense)'],
+  Elf: ['Darkvision (60 ft)', 'Elven Lineage Magic', 'Fey Ancestry (Adv vs Charm)', 'Keen Senses', 'Trance (4-hr Long Rest)'],
+  Gnome: ['Darkvision (60 ft)', 'Gnomish Cunning (Adv on INT/WIS/CHA saves)', 'Gnomish Lineage Magic'],
+  Goliath: ['Giant Ancestry Boon', 'Large Form (Lvl 5+)', 'Powerful Build (Carry/Grapple)'],
+  Halfling: ['Brave (Adv vs Frightened)', 'Halfling Nimbleness', 'Luck (Reroll natural 1s)', 'Naturally Stealthy'],
+  Human: ['Resourceful (Heroic Inspiration after Long Rest)', 'Skillful (+1 Skill)', 'Versatile (+1 Origin Feat)'],
+  Orc: ['Adrenaline Rush (Bonus Action Dash + Temp HP)', 'Darkvision (120 ft)', 'Relentless Endurance (Drop to 1 HP instead of 0)'],
+  Tiefling: ['Darkvision (60 ft)', 'Fiendish Legacy (Resistance & Spells)', 'Otherworldly Presence (Thaumaturgy)']
+};
+
+const SUBCLASSES_2024 = {
+  Barbarian: { 'Path of the Berserker': 'Frenzy (extra damage while Reckless)', 'Path of the Wild Heart': 'Animal Speaker & Rage aspect powers', 'Path of the World Tree': 'Vitality of the Tree temp HP', 'Path of the Zealot': 'Divine Fury radiant/necrotic strikes' },
+  Bard: { 'College of Dance': 'Dazzling Footwork unarmored AC & Agile Strikes', 'College of Glamour': 'Beguiling Magic & Mantle of Inspiration', 'College of Lore': 'Bonus Proficiencies & Cutting Words', 'College of Valor': 'Combat Inspiration & Martial training' },
+  Cleric: { 'Life Domain': 'Disciple of Life boosted healing', 'Light Domain': 'Warding Flare disadvantage on attackers', 'Trickery Domain': 'Invoke Duplicity illusory double', 'War Domain': 'War Priest bonus action attacks' },
+  Druid: { 'Circle of the Land': 'Land\'s Aid & bonus terrain spells', 'Circle of the Moon': 'Circle Forms stronger Wild Shape', 'Circle of the Sea': 'Wrath of the Sea stormy aura', 'Circle of the Stars': 'Star Map & Starry Form' },
+  Fighter: { 'Battle Master': 'Combat Superiority maneuvers & d8 dice', 'Champion': 'Improved Critical (19-20) & Remarkable Athlete', 'Eldritch Knight': 'Weapon Bond & Wizard Spellcasting', 'Psi Warrior': 'Psionic Energy dice powers' },
+  Monk: { 'Warrior of Mercy': 'Hand of Healing & Hand of Harm', 'Warrior of Shadow': 'Shadow Arts & Darkness', 'Warrior of the Elements': 'Elemental Attunement reach strikes', 'Warrior of the Open Hand': 'Open Hand Technique push/topple' },
+  Paladin: { 'Oath of Devotion': 'Sacred Weapon bonus to attack rolls', 'Oath of Glory': 'Peerless Athlete & Inspiring Smite', 'Oath of the Ancients': 'Nature\'s Wrath restraining vines', 'Oath of Vengeance': 'Vow of Enmity advantage on attacks' },
+  Ranger: { 'Beast Master': 'Primal Companion animal ally', 'Fey Wanderer': 'Dreadful Strikes psychic damage', 'Gloom Stalker': 'Dread Ambusher initiative & burst', 'Hunter': 'Hunter\'s Prey (Colossus Slayer)' },
+  Rogue: { 'Arcane Trickster': 'Mage Hand Legerdemain & Wizard Spells', 'Assassin': 'Assassinate advantage & bonus damage', 'Soulknife': 'Psionic Power & Psychic Blades', 'Thief': 'Fast Hands & Second-Story Work' },
+  Sorcerer: { 'Aberrant Sorcery': 'Telepathic Speech & Psionic Spells', 'Clockwork Sorcery': 'Restore Balance negate advantage', 'Draconic Sorcery': 'Draconic Resilience AC & bonus HP', 'Wild Magic Sorcery': 'Wild Magic Surge & Tides of Chaos' },
+  Warlock: { 'Archfey Patron': 'Steps of the Fey teleportation', 'Celestial Patron': 'Healing Light bonus action heal', 'Fiend Patron': 'Dark One\'s Blessing temp HP', 'Great Old One Patron': 'Awakened Mind telepathy' },
+  Wizard: { 'Abjurer': 'Arcane Ward damage-absorbing shield', 'Diviner': 'Portent pre-rolled d20 dice', 'Evoker': 'Sculpt Spells protect allies', 'Illusionist': 'Improved Illusions' }
 };
 
 const BG_ORIGIN_FEATS = {
@@ -61,8 +95,10 @@ const SPELL_PRESETS = {
 let inventory = [];
 let features = [];
 let classLevels = {};
+let subclasses = {};
+let speciesLocked = false;
 let spells = [];
-let spellSlots = {}; // { "1": { max: 2, used: 0 }, ... }
+let spellSlots = {};
 let levelUpPending = false;
 let levelUpNote = '';
 let journal = { npcs: [], locations: [], notes: [] };
@@ -87,11 +123,21 @@ function showMessage(text, isError = false) {
   if (status) {
     status.textContent = text;
     status.style.color = isError ? '#ef476f' : '#06d6a0';
-    setTimeout(() => { status.textContent = ''; }, 3000);
+    setTimeout(() => { status.textContent = ''; }, 3500);
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Collapsible Sections
+  document.querySelectorAll('.collapse-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = btn.closest('.collapsible');
+      if (!box) return;
+      box.classList.toggle('collapsed');
+      btn.textContent = box.classList.contains('collapsed') ? '[+]' : '[-]';
+    });
+  });
+
   // Main Tabs
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -112,9 +158,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Dropdowns
+  // Species Lock & Auto-Features
+  $('charSpecies')?.addEventListener('change', () => {
+    const sp = $('charSpecies').value;
+    if (sp) {
+      speciesLocked = true;
+      updateSpeciesLockUI();
+      // Remove previous species tags, then add new ones
+      features = features.filter(f => !f.startsWith('[Species:'));
+      (SPECIES_FEATURES[sp] || []).forEach(trait => {
+        features.push(`[Species: ${sp}] ${trait}`);
+      });
+      renderFeatures();
+      showMessage(`${sp} locked in & traits added!`);
+    }
+    updateDropdownInfo();
+    saveHero(false);
+  });
+
+  $('unlockSpeciesBtn')?.addEventListener('click', () => {
+    speciesLocked = false;
+    updateSpeciesLockUI();
+    showMessage('Species unlocked. Pick a new species to update traits.');
+  });
+
+  // Class & Level & Background
   $('charClass')?.addEventListener('change', () => { updateDropdownInfo(); saveHero(false); });
-  $('charSpecies')?.addEventListener('change', () => { updateDropdownInfo(); saveHero(false); });
   $('charLevel')?.addEventListener('input', () => { updateMods(); saveHero(false); });
   $('charBg')?.addEventListener('change', () => {
     const bg = $('charBg').value;
@@ -126,6 +195,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('#exhaustionBoxes input').forEach(cb => {
     cb.addEventListener('change', () => { updateExhaustion(); saveHero(false); });
   });
+
+  // Rest Buttons
+  $('shortRestBtn')?.addEventListener('click', performShortRest);
+  $('sheetLongRestBtn')?.addEventListener('click', performLongRest);
+  $('longRestBtn')?.addEventListener('click', performLongRest);
 
   // Spell Presets
   $('spellPreset')?.addEventListener('change', () => {
@@ -146,21 +220,11 @@ document.addEventListener('DOMContentLoaded', () => {
       dice: $('spellDice').value.trim(),
       desc: $('spellDesc').value.trim()
     });
-    $('spellName').value = '';
-    $('spellDice').value = '';
-    $('spellDesc').value = '';
-    renderSpells();
-    saveHero(false);
-  });
-  $('longRestBtn')?.addEventListener('click', () => {
-    Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0);
-    if ($('hpCurrent') && $('hpMax')) $('hpCurrent').value = $('hpMax').value;
-    renderSpellSlots();
-    saveHero(false);
-    showMessage('Long Rest complete! HP and Spell Slots restored.');
+    $('spellName').value = ''; $('spellDice').value = ''; $('spellDesc').value = '';
+    renderSpells(); saveHero(false);
   });
 
-  // Level Up Banner & Modal
+  // Level Up & Modals
   $('openLevelUpBtn')?.addEventListener('click', openLevelUpFlow);
   $('closeLevelUpModal')?.addEventListener('click', () => $('levelUpModal').style.display = 'none');
   $('closeItemModal')?.addEventListener('click', () => $('itemModal').style.display = 'none');
@@ -176,8 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Forge Buttons
   $('addItemSelfBtn')?.addEventListener('click', () => {
-    inventory.push(getFormItem());
-    renderInventory(); saveHero(false);
+    inventory.push(getFormItem()); renderInventory(); saveHero(false);
     showMessage('Item added to Hero Sheet!');
   });
   $('makeItemCodeBtn')?.addEventListener('click', () => showShareCode('item', getFormItem()));
@@ -235,7 +298,49 @@ document.addEventListener('DOMContentLoaded', () => {
   renderJournal();
 });
 
-// ==================== LEVEL UP FLOWCHART LOGIC ====================
+// ==================== REST LOGIC ====================
+function performShortRest() {
+  const cls = $('charClass')?.value || 'Fighter';
+  const sides = HIT_DICE_SIDES[cls] || 8;
+  const roll = Math.floor(Math.random() * sides) + 1;
+  const heal = Math.max(1, roll + getMod('con'));
+  const cur = parseInt($('hpCurrent').value, 10) || 0;
+  const max = parseInt($('hpMax').value, 10) || 12;
+  $('hpCurrent').value = Math.min(max, cur + heal);
+
+  let extra = '';
+  if (cls === 'Warlock' || classLevels.Warlock) {
+    Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0);
+    renderSpellSlots();
+    extra = ' Warlock spell slots restored!';
+  }
+  saveHero(false);
+  showMessage(`Short Rest: Rolled 1d${sides} (${roll}) + CON = +${heal} HP!${extra}`);
+}
+
+function performLongRest() {
+  Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0);
+  if ($('hpCurrent') && $('hpMax')) $('hpCurrent').value = $('hpMax').value;
+  // 2024 Exhaustion: Long Rest reduces Exhaustion by 1 level
+  const checkedBoxes = Array.from(document.querySelectorAll('#exhaustionBoxes input:checked'));
+  if (checkedBoxes.length > 0) {
+    checkedBoxes[checkedBoxes.length - 1].checked = false;
+    updateExhaustion();
+  }
+  renderSpellSlots();
+  saveHero(false);
+  showMessage('Long Rest complete! Full HP, all Spell Slots restored, -1 Exhaustion.');
+}
+
+function updateSpeciesLockUI() {
+  const sel = $('charSpecies');
+  const btn = $('unlockSpeciesBtn');
+  if (!sel || !btn) return;
+  sel.disabled = speciesLocked && !!sel.value;
+  btn.style.display = sel.disabled ? 'inline-block' : 'none';
+}
+
+// ==================== LEVEL UP FLOWCHART & SUBCLASS ====================
 function triggerLevelUp(note) {
   levelUpPending = true;
   levelUpNote = note || '';
@@ -292,8 +397,7 @@ function openLevelUpFlow() {
 
   $('flowSameClassBtn').addEventListener('click', () => showLevelUpPreview(currentClass, false));
   $('flowMultiClassBtn').addEventListener('click', () => {
-    const options = Object.keys(CLASS_DESCRIPTIONS)
-      .map(c => `<option value="${c}">${c}</option>`).join('');
+    const options = Object.keys(CLASS_DESCRIPTIONS).map(c => `<option value="${c}">${c}</option>`).join('');
     $('flowStep2').innerHTML = `
       <div class="flow-node">
         <strong>STEP 2: Pick a class to Multiclass into</strong>
@@ -302,9 +406,7 @@ function openLevelUpFlow() {
       </div>
       <div id="flowStep3"></div>
     `;
-    $('previewMultiBtn').addEventListener('click', () => {
-      showLevelUpPreview($('multiClassSelect').value, true);
-    });
+    $('previewMultiBtn').addEventListener('click', () => showLevelUpPreview($('multiClassSelect').value, true));
   });
 }
 
@@ -315,6 +417,20 @@ function showLevelUpPreview(targetClass, isMulti) {
   const hpGain = Math.max(1, (HIT_DICE_AVG[targetClass] || 5) + getMod('con'));
   const perks = getLevelPerks(targetClass, newClassLvl);
   const isCaster = FULL_CASTERS.includes(targetClass) || HALF_CASTERS.includes(targetClass);
+  const needsSubclass = newClassLvl === 3 && !subclasses[targetClass];
+
+  let subclassHtml = '';
+  if (needsSubclass && SUBCLASSES_2024[targetClass]) {
+    const subOpts = Object.keys(SUBCLASSES_2024[targetClass])
+      .map(sc => `<option value="${sc}">${sc}</option>`).join('');
+    subclassHtml = `
+      <div class="flow-node" style="border-color: var(--green);">
+        <strong>★ CHOOSE YOUR ${targetClass.toUpperCase()} SUBCLASS:</strong>
+        <select id="subclassSelect" style="width:100%;">${subOpts}</select>
+        <p id="subclassDescPreview" class="hint" style="margin-top:6px;"></p>
+      </div>
+    `;
+  }
 
   const container = isMulti ? $('flowStep3') : $('flowStep2');
   container.innerHTML = `
@@ -325,9 +441,19 @@ function showLevelUpPreview(targetClass, isMulti) {
         ${perks.map(p => `<li>${p}</li>`).join('')}
         ${isCaster ? `<li><strong>Spellcasting:</strong> +1 Spell Slot unlocked!</li>` : ''}
       </ul>
+      ${subclassHtml}
       <button id="confirmLevelUpBtn" class="rpg-btn primary">APPLY TO CHARACTER SHEET</button>
     </div>
   `;
+
+  if (needsSubclass && $('subclassSelect')) {
+    const updateSubDesc = () => {
+      const picked = $('subclassSelect').value;
+      $('subclassDescPreview').textContent = SUBCLASSES_2024[targetClass][picked] || '';
+    };
+    $('subclassSelect').addEventListener('change', updateSubDesc);
+    updateSubDesc();
+  }
 
   $('confirmLevelUpBtn').addEventListener('click', () => {
     const prevPrimary = $('charClass').value || 'Fighter';
@@ -339,18 +465,20 @@ function showLevelUpPreview(targetClass, isMulti) {
     $('hpMax').value = (parseInt($('hpMax').value, 10) || 0) + hpGain;
     $('hpCurrent').value = (parseInt($('hpCurrent').value, 10) || 0) + hpGain;
     perks.forEach(p => features.push(`[${targetClass} ${newClassLvl}] ${p}`));
+
+    if (needsSubclass && $('subclassSelect')) {
+      const pickedSub = $('subclassSelect').value;
+      subclasses[targetClass] = pickedSub;
+      features.push(`[Subclass: ${pickedSub}] ${SUBCLASSES_2024[targetClass][pickedSub]}`);
+    }
+
     updateSlotsForClassLevel(targetClass, newClassLvl);
 
-    levelUpPending = false;
-    levelUpNote = '';
+    levelUpPending = false; levelUpNote = '';
     $('levelUpBanner').style.display = 'none';
     $('levelUpModal').style.display = 'none';
 
-    updateMods();
-    renderClassSummary();
-    renderFeatures();
-    renderSpellSlots();
-    saveHero(false);
+    updateMods(); renderClassSummary(); renderFeatures(); renderSpellSlots(); saveHero(false);
     showMessage(`Level Up complete! Welcome to Level ${newTotalLvl}.`);
   });
 }
@@ -390,13 +518,10 @@ function openItemPopup(item, idx) {
     useBtn.textContent = 'USE / CONSUME';
     useBtn.addEventListener('click', () => {
       const parsed = parseDiceString(item.stat);
-      if (parsed) {
-        animateDiceRoll(parsed.count, parsed.sides, parsed.bonus, `Using ${item.name}`);
-      } else {
-        inventory.splice(idx, 1);
-        renderInventory(); saveHero(false);
-        $('itemModal').style.display = 'none';
-        showMessage(`Used ${item.name}!`);
+      if (parsed) animateDiceRoll(parsed.count, parsed.sides, parsed.bonus, `Using ${item.name}`);
+      else {
+        inventory.splice(idx, 1); renderInventory(); saveHero(false);
+        $('itemModal').style.display = 'none'; showMessage(`Used ${item.name}!`);
       }
     });
     actions.appendChild(useBtn);
@@ -415,18 +540,11 @@ function parseDiceString(str) {
   if (!str) return null;
   const match = str.match(/(\d+)d(\d+)(?:\s*\+\s*(\d+))?/i);
   if (!match) return null;
-  return {
-    count: parseInt(match[1], 10),
-    sides: parseInt(match[2], 10),
-    bonus: match[3] ? parseInt(match[3], 10) : 0
-  };
+  return { count: parseInt(match[1], 10), sides: parseInt(match[2], 10), bonus: match[3] ? parseInt(match[3], 10) : 0 };
 }
 
 function animateDiceRoll(count, sides, modifier, label) {
-  const area = $('diceRollArea');
-  const anim = $('diceAnimation');
-  const resText = $('diceResultText');
-  const breakdown = $('diceBreakdown');
+  const area = $('diceRollArea'), anim = $('diceAnimation'), resText = $('diceResultText'), breakdown = $('diceBreakdown');
   area.style.display = 'block';
   anim.classList.add('rolling');
   resText.textContent = 'ROLLING...';
@@ -434,19 +552,13 @@ function animateDiceRoll(count, sides, modifier, label) {
 
   let ticks = 0;
   const interval = setInterval(() => {
-    const fake = Math.floor(Math.random() * sides) + 1;
-    anim.textContent = `[ ${fake} ]`;
+    anim.textContent = `[ ${Math.floor(Math.random() * sides) + 1} ]`;
     ticks++;
     if (ticks >= 8) {
       clearInterval(interval);
       anim.classList.remove('rolling');
-      const rolls = [];
-      let sum = 0;
-      for (let i = 0; i < count; i++) {
-        const r = Math.floor(Math.random() * sides) + 1;
-        rolls.push(r);
-        sum += r;
-      }
+      const rolls = []; let sum = 0;
+      for (let i = 0; i < count; i++) { const r = Math.floor(Math.random() * sides) + 1; rolls.push(r); sum += r; }
       const total = sum + modifier;
       anim.textContent = sides === 20 && rolls[0] === 20 ? '★ 20 ★' : `[ ${sum} ]`;
       resText.textContent = `TOTAL: ${total}`;
@@ -462,14 +574,14 @@ function renderClassSummary() {
   if (!bar) return;
   const keys = Object.keys(classLevels);
   if (keys.length === 0) { bar.style.display = 'none'; return; }
-  bar.textContent = 'Classes: ' + keys.map(k => `${k} ${classLevels[k]}`).join(' / ');
+  bar.textContent = 'Classes: ' + keys.map(k => `${k} ${classLevels[k]}${subclasses[k] ? ` (${subclasses[k]})` : ''}`).join(' / ');
   bar.style.display = 'block';
 }
 
 function renderFeatures() {
   const list = $('featuresList');
   if (!list) return;
-  list.innerHTML = features.length ? '' : '<li class="hint">No level-up perks yet. Features are added automatically when you level up!</li>';
+  list.innerHTML = features.length ? '' : '<li class="hint">Pick a Species or Level Up to automatically add features here!</li>';
   features.forEach((f, idx) => {
     const li = document.createElement('li');
     li.className = 'item-card';
@@ -486,10 +598,7 @@ function renderSpellSlots() {
   const container = $('spellSlotsContainer');
   if (!container) return;
   const keys = Object.keys(spellSlots).sort((a, b) => Number(a) - Number(b));
-  if (keys.length === 0) {
-    container.innerHTML = '<p class="hint">No spell slots yet. Level up a spellcasting class or add one below!</p>';
-    return;
-  }
+  if (keys.length === 0) { container.innerHTML = '<p class="hint">No spell slots yet. Level up a spellcaster to unlock slots!</p>'; return; }
   container.innerHTML = '';
   keys.forEach(lvl => {
     const slot = spellSlots[lvl];
@@ -501,10 +610,8 @@ function renderSpellSlots() {
     for (let i = 0; i < slot.max; i++) {
       const pip = document.createElement('div');
       pip.className = 'slot-pip' + (i < slot.used ? ' used' : '');
-      pip.title = i < slot.used ? 'Used (click to restore)' : 'Available (click to use)';
       pip.addEventListener('click', () => {
-        if (i < slot.used) slot.used--;
-        else slot.used++;
+        if (i < slot.used) slot.used--; else slot.used++;
         renderSpellSlots(); saveHero(false);
       });
       pips.appendChild(pip);
@@ -527,18 +634,12 @@ function renderSpells() {
       <p>${sp.desc || ''}</p>
       <button class="rpg-btn primary cast-btn">CAST SPELL</button>
     `;
-    div.querySelector('.danger').addEventListener('click', () => {
-      spells.splice(idx, 1); renderSpells(); saveHero(false);
-    });
+    div.querySelector('.danger').addEventListener('click', () => { spells.splice(idx, 1); renderSpells(); saveHero(false); });
     div.querySelector('.cast-btn').addEventListener('click', () => {
       if (sp.level > 0) {
         const key = String(sp.level);
-        if (!spellSlots[key] || spellSlots[key].used >= spellSlots[key].max) {
-          showMessage(`No Level ${sp.level} spell slots left!`, true);
-          return;
-        }
-        spellSlots[key].used++;
-        renderSpellSlots(); saveHero(false);
+        if (!spellSlots[key] || spellSlots[key].used >= spellSlots[key].max) { showMessage(`No Level ${sp.level} spell slots left!`, true); return; }
+        spellSlots[key].used++; renderSpellSlots(); saveHero(false);
       }
       const parsed = parseDiceString(sp.dice);
       if (parsed) {
@@ -547,9 +648,7 @@ function renderSpells() {
         $('itemModalActions').innerHTML = '';
         $('itemModal').style.display = 'flex';
         animateDiceRoll(parsed.count, parsed.sides, parsed.bonus, sp.name);
-      } else {
-        showMessage(`Cast ${sp.name}!`);
-      }
+      } else showMessage(`Cast ${sp.name}!`);
     });
     list.appendChild(div);
   });
@@ -559,26 +658,17 @@ function renderInventory() {
   const list = $('inventoryList');
   if (!list) return;
   list.innerHTML = '';
-  if (inventory.length === 0) {
-    list.innerHTML = '<li class="hint">Inventory empty. Add items in DM Forge or import a code!</li>';
-    return;
-  }
+  if (inventory.length === 0) { list.innerHTML = '<li class="hint">Inventory empty. Add items in DM Forge or import a code!</li>'; return; }
   inventory.forEach((item, idx) => {
     const li = document.createElement('li');
     li.className = 'item-card';
     const masteryTag = item.mastery && item.mastery !== 'None' ? ` | Mastery: ${item.mastery}` : '';
     li.innerHTML = `
-      <div>
-        <strong>${item.name}</strong> <span class="item-meta">[${item.type}${masteryTag}]</span>
-        <div>${item.stat || ''} ${item.desc ? '— ' + item.desc : ''}</div>
-      </div>
+      <div><strong>${item.name}</strong> <span class="item-meta">[${item.type}${masteryTag}]</span><div>${item.stat || ''} ${item.desc ? '— ' + item.desc : ''}</div></div>
       <button class="rpg-btn danger">X</button>
     `;
     li.addEventListener('click', () => openItemPopup(item, idx));
-    li.querySelector('button').addEventListener('click', e => {
-      e.stopPropagation();
-      inventory.splice(idx, 1); renderInventory(); saveHero(false);
-    });
+    li.querySelector('button').addEventListener('click', e => { e.stopPropagation(); inventory.splice(idx, 1); renderInventory(); saveHero(false); });
     list.appendChild(li);
   });
 }
@@ -597,9 +687,7 @@ function renderJournal() {
         ${npc.image ? `<img src="${npc.image}" alt="${npc.name}" />` : ''}
         <p>${npc.notes || ''}</p>
       `;
-      div.querySelector('button').addEventListener('click', () => {
-        journal.npcs.splice(idx, 1); saveJournal(); renderJournal();
-      });
+      div.querySelector('button').addEventListener('click', () => { journal.npcs.splice(idx, 1); saveJournal(); renderJournal(); });
       npcList.appendChild(div);
     });
   }
@@ -615,9 +703,7 @@ function renderJournal() {
         ${loc.image ? `<img src="${loc.image}" alt="${loc.name}" />` : ''}
         <p>${loc.notes || ''}</p>
       `;
-      div.querySelector('button').addEventListener('click', () => {
-        journal.locations.splice(idx, 1); saveJournal(); renderJournal();
-      });
+      div.querySelector('button').addEventListener('click', () => { journal.locations.splice(idx, 1); saveJournal(); renderJournal(); });
       locList.appendChild(div);
     });
   }
@@ -632,9 +718,7 @@ function renderJournal() {
         <div><span class="badge">${note.category}</span></div>
         <p>${note.body || ''}</p>
       `;
-      div.querySelector('button').addEventListener('click', () => {
-        journal.notes.splice(idx, 1); saveJournal(); renderJournal();
-      });
+      div.querySelector('button').addEventListener('click', () => { journal.notes.splice(idx, 1); saveJournal(); renderJournal(); });
       noteList.appendChild(div);
     });
   }
@@ -645,27 +729,19 @@ function updateDropdownInfo() {
   const cls = $('charClass')?.value || '';
   const classBox = $('classInfoBox');
   if (classBox) {
-    if (CLASS_DESCRIPTIONS[cls]) {
-      classBox.innerHTML = `<strong>${cls}:</strong> ${CLASS_DESCRIPTIONS[cls]}`;
-      classBox.style.display = 'block';
-    } else classBox.style.display = 'none';
+    if (CLASS_DESCRIPTIONS[cls]) { classBox.innerHTML = `<strong>${cls}:</strong> ${CLASS_DESCRIPTIONS[cls]}`; classBox.style.display = 'block'; }
+    else classBox.style.display = 'none';
   }
   const sp = $('charSpecies')?.value || '';
   const spBox = $('speciesInfoBox');
   if (spBox) {
-    if (SPECIES_DESCRIPTIONS[sp]) {
-      spBox.innerHTML = `<strong>${sp}:</strong> ${SPECIES_DESCRIPTIONS[sp]}`;
-      spBox.style.display = 'block';
-    } else spBox.style.display = 'none';
+    if (SPECIES_DESCRIPTIONS[sp]) { spBox.innerHTML = `<strong>${sp}:</strong> ${SPECIES_DESCRIPTIONS[sp]}`; spBox.style.display = 'block'; }
+    else spBox.style.display = 'none';
   }
 }
 
 function updateMods() {
-  stats.forEach(s => {
-    if (!$(s + 'Mod')) return;
-    const mod = getMod(s);
-    $(s + 'Mod').textContent = (mod >= 0 ? '+' : '') + mod;
-  });
+  stats.forEach(s => { if ($(s + 'Mod')) { const m = getMod(s); $(s + 'Mod').textContent = (m >= 0 ? '+' : '') + m; } });
   if ($('profBonusDisplay')) $('profBonusDisplay').textContent = '+' + getProfBonus();
 }
 
@@ -679,25 +755,20 @@ function updateExhaustion() {
 }
 
 function handleImg(e, previewId, cb) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxDim = 180;
-      let { width, height } = img;
+      const maxDim = 180; let { width, height } = img;
       if (width > maxDim || height > maxDim) {
         if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
         else { width = Math.round((width * maxDim) / height); height = maxDim; }
       }
-      const canvas = document.createElement('canvas');
-      canvas.width = width; canvas.height = height;
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
       canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-      const url = canvas.toDataURL('image/jpeg', 0.65);
-      cb(url);
-      const prev = $(previewId);
-      if (prev) { prev.src = url; prev.style.display = 'block'; }
+      const url = canvas.toDataURL('image/jpeg', 0.65); cb(url);
+      const prev = $(previewId); if (prev) { prev.src = url; prev.style.display = 'block'; }
     };
     img.src = ev.target.result;
   };
@@ -706,21 +777,15 @@ function handleImg(e, previewId, cb) {
 
 function getHeroData() {
   const hero = {
-    name: $('charName')?.value || '',
-    species: $('charSpecies')?.value || '',
-    charClass: $('charClass')?.value || '',
-    level: $('charLevel')?.value || 1,
-    bg: $('charBg')?.value || '',
-    originFeat: $('charOriginFeat')?.value || '',
+    name: $('charName')?.value || '', species: $('charSpecies')?.value || '', speciesLocked,
+    charClass: $('charClass')?.value || '', level: $('charLevel')?.value || 1,
+    bg: $('charBg')?.value || '', originFeat: $('charOriginFeat')?.value || '',
     inspiration: !!$('charInspiration')?.checked,
-    hpCurrent: $('hpCurrent')?.value ?? 12,
-    hpMax: $('hpMax')?.value ?? 12,
-    ac: $('ac')?.value ?? 14,
-    speed: $('speed')?.value ?? 30,
+    hpCurrent: $('hpCurrent')?.value ?? 12, hpMax: $('hpMax')?.value ?? 12,
+    ac: $('ac')?.value ?? 14, speed: $('speed')?.value ?? 30,
     exhaustion: document.querySelectorAll('#exhaustionBoxes input:checked').length,
     attunement: [!!$('attune1')?.checked, !!$('attune2')?.checked, !!$('attune3')?.checked],
-    stats: {},
-    inventory, features, classLevels, spells, spellSlots, levelUpPending, levelUpNote
+    stats: {}, inventory, features, classLevels, subclasses, spells, spellSlots, levelUpPending, levelUpNote
   };
   stats.forEach(s => hero.stats[s] = $(s)?.value ?? 10);
   return hero;
@@ -730,6 +795,7 @@ function loadHeroData(hero) {
   if (!hero) return;
   if ($('charName')) $('charName').value = hero.name || '';
   if ($('charSpecies')) $('charSpecies').value = hero.species || '';
+  speciesLocked = !!hero.speciesLocked && !!hero.species;
   if ($('charClass')) $('charClass').value = hero.charClass || '';
   if ($('charLevel')) $('charLevel').value = hero.level || 1;
   if ($('charBg')) $('charBg').value = hero.bg || '';
@@ -749,21 +815,20 @@ function loadHeroData(hero) {
   inventory = Array.isArray(hero.inventory) ? hero.inventory : [];
   features = Array.isArray(hero.features) ? hero.features : [];
   classLevels = hero.classLevels || {};
+  subclasses = hero.subclasses || {};
   spells = Array.isArray(hero.spells) ? hero.spells : [];
   spellSlots = hero.spellSlots || {};
   levelUpPending = !!hero.levelUpPending;
   levelUpNote = hero.levelUpNote || '';
   if ($('levelUpBanner')) $('levelUpBanner').style.display = levelUpPending ? 'block' : 'none';
 
-  updateDropdownInfo(); updateMods(); updateExhaustion();
+  updateSpeciesLockUI(); updateDropdownInfo(); updateMods(); updateExhaustion();
   renderClassSummary(); renderFeatures(); renderInventory(); renderSpellSlots(); renderSpells();
 }
 
 function saveHero(notify = true) {
-  try {
-    localStorage.setItem(STORAGE_HERO, JSON.stringify(getHeroData()));
-    if (notify) showMessage('Saved locally on this browser!');
-  } catch (e) { if (notify) showMessage('Could not save locally.', true); }
+  try { localStorage.setItem(STORAGE_HERO, JSON.stringify(getHeroData())); if (notify) showMessage('Saved locally on this browser!'); }
+  catch (e) { if (notify) showMessage('Could not save locally.', true); }
 }
 function saveJournal() {
   try { localStorage.setItem(STORAGE_JOURNAL, JSON.stringify(journal)); }
@@ -774,15 +839,12 @@ function downloadBackup() {
   const payload = { hero: getHeroData(), journal };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
+  const a = document.createElement('a'); a.href = url;
   a.download = `${(getHeroData().name || 'hero').toLowerCase().replace(/\s+/g, '-')}-8bl.json`;
-  a.click(); URL.revokeObjectURL(url);
-  showMessage('Save file downloaded!');
+  a.click(); URL.revokeObjectURL(url); showMessage('Save file downloaded!');
 }
 function loadBackupFile(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
     try {
@@ -795,12 +857,9 @@ function loadBackupFile(e) {
   reader.readAsText(file);
 }
 
-function encodePayload(kind, data) {
-  return '8BL:' + btoa(unescape(encodeURIComponent(JSON.stringify({ kind, data }))));
-}
+function encodePayload(kind, data) { return '8BL:' + btoa(unescape(encodeURIComponent(JSON.stringify({ kind, data })))); }
 function decodePayload(code) {
-  const clean = code.trim();
-  if (!clean.startsWith('8BL:')) throw new Error('Code must start with 8BL:');
+  const clean = code.trim(); if (!clean.startsWith('8BL:')) throw new Error('Code must start with 8BL:');
   return JSON.parse(decodeURIComponent(escape(atob(clean.slice(4)))));
 }
 function showShareCode(kind, data) {
@@ -809,68 +868,22 @@ function showShareCode(kind, data) {
   $('forgeCodeBox').scrollIntoView({ behavior: 'smooth' });
 }
 
-function getFormItem() {
-  return {
-    name: $('itemName')?.value.trim() || 'Unnamed Item',
-    type: $('itemType')?.value || 'Gear',
-    mastery: $('itemMastery')?.value || 'None',
-    stat: $('itemStat')?.value.trim() || '',
-    desc: $('itemDesc')?.value.trim() || ''
-  };
-}
-function getFormNpc() {
-  return {
-    name: $('npcName')?.value.trim() || 'Unnamed NPC',
-    species: $('npcSpecies')?.value.trim() || '',
-    role: $('npcRole')?.value.trim() || '',
-    attitude: $('npcAttitude')?.value || 'Neutral',
-    notes: $('npcNotes')?.value.trim() || '',
-    image: pendingNpcImg
-  };
-}
-function getFormLoc() {
-  return {
-    name: $('locName')?.value.trim() || 'Unnamed Location',
-    region: $('locRegion')?.value.trim() || '',
-    notes: $('locNotes')?.value.trim() || '',
-    image: pendingLocImg
-  };
-}
-function getFormNote() {
-  return {
-    title: $('noteTitle')?.value.trim() || 'Untitled Note',
-    category: $('noteCategory')?.value || 'Quest Clue',
-    body: $('noteBody')?.value.trim() || ''
-  };
-}
+function getFormItem() { return { name: $('itemName')?.value.trim() || 'Unnamed Item', type: $('itemType')?.value || 'Gear', mastery: $('itemMastery')?.value || 'None', stat: $('itemStat')?.value.trim() || '', desc: $('itemDesc')?.value.trim() || '' }; }
+function getFormNpc() { return { name: $('npcName')?.value.trim() || 'Unnamed NPC', species: $('npcSpecies')?.value.trim() || '', role: $('npcRole')?.value.trim() || '', attitude: $('npcAttitude')?.value || 'Neutral', notes: $('npcNotes')?.value.trim() || '', image: pendingNpcImg }; }
+function getFormLoc() { return { name: $('locName')?.value.trim() || 'Unnamed Location', region: $('locRegion')?.value.trim() || '', notes: $('locNotes')?.value.trim() || '', image: pendingLocImg }; }
+function getFormNote() { return { title: $('noteTitle')?.value.trim() || 'Untitled Note', category: $('noteCategory')?.value || 'Quest Clue', body: $('noteBody')?.value.trim() || '' }; }
 
 function handleImport() {
   const status = $('importStatus');
   try {
     const payload = decodePayload($('importInput').value);
-    if (payload.kind === 'item') {
-      inventory.push(payload.data); renderInventory(); saveHero(false);
-      status.textContent = `Imported item: ${payload.data.name}!`;
-    } else if (payload.kind === 'levelup') {
-      triggerLevelUp(payload.data.note);
-      status.textContent = '★ Level-Up Permission received! Check the top banner!';
-    } else if (payload.kind === 'npc') {
-      journal.npcs.push(payload.data); saveJournal(); renderJournal();
-      status.textContent = `Imported NPC: ${payload.data.name}!`;
-    } else if (payload.kind === 'location') {
-      journal.locations.push(payload.data); saveJournal(); renderJournal();
-      status.textContent = `Imported Location: ${payload.data.name}!`;
-    } else if (payload.kind === 'note') {
-      journal.notes.push(payload.data); saveJournal(); renderJournal();
-      status.textContent = `Imported Table Note: ${payload.data.title}!`;
-    } else if (payload.kind === 'character') {
-      loadHeroData(payload.data); saveHero(false);
-      status.textContent = `Imported hero: ${payload.data.name || 'Unnamed'}!`;
-    } else {
-      throw new Error('Unknown code type.');
-    }
+    if (payload.kind === 'item') { inventory.push(payload.data); renderInventory(); saveHero(false); status.textContent = `Imported item: ${payload.data.name}!`; }
+    else if (payload.kind === 'levelup') { triggerLevelUp(payload.data.note); status.textContent = '★ Level-Up Permission received! Check the top banner!'; }
+    else if (payload.kind === 'npc') { journal.npcs.push(payload.data); saveJournal(); renderJournal(); status.textContent = `Imported NPC: ${payload.data.name}!`; }
+    else if (payload.kind === 'location') { journal.locations.push(payload.data); saveJournal(); renderJournal(); status.textContent = `Imported Location: ${payload.data.name}!`; }
+    else if (payload.kind === 'note') { journal.notes.push(payload.data); saveJournal(); renderJournal(); status.textContent = `Imported Table Note: ${payload.data.title}!`; }
+    else if (payload.kind === 'character') { loadHeroData(payload.data); saveHero(false); status.textContent = `Imported hero: ${payload.data.name || 'Unnamed'}!`; }
+    else throw new Error('Unknown code type.');
     $('importInput').value = '';
-  } catch (err) {
-    status.textContent = 'Invalid code. Make sure you copied the whole 8BL:... text.';
-  }
+  } catch (err) { status.textContent = 'Invalid code. Make sure you copied the whole 8BL:... text.'; }
 }
