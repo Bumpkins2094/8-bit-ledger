@@ -28,16 +28,20 @@
   <main>
     <!-- ==================== HERO SHEET TAB ==================== -->
     <section id="sheet" class="tab-content active">
-      <div class="rpg-box collapsible">
+      <!-- Character Creator (auto-hides once required fields are complete) -->
+      <div id="creatorBox" class="rpg-box collapsible">
         <div class="box-header">
-          <h2>[ CHARACTER CREATOR &amp; PROFILE ]</h2>
+          <h2>[ CHARACTER CREATOR ]</h2>
           <button class="collapse-btn" type="button">[-]</button>
         </div>
         <div class="box-body">
-          <p class="hint">New to D&amp;D? Pick a Species, Class, and Background below to see what they do!</p>
+          <p class="hint">Pick <strong>Hero Name</strong>, <strong>Species</strong>, <strong>Class</strong>, and <strong>Background</strong> to lock them in and open your Hero Profile.</p>
           <div class="grid-3">
             <label>Hero Name
-              <input type="text" id="charName" placeholder="Aldric" />
+              <div class="inline-lock">
+                <input type="text" id="charName" placeholder="Aldric" />
+                <button id="unlockNameBtn" class="rpg-btn mini" type="button" style="display:none;" title="Unlock Name">🔓</button>
+              </div>
             </label>
             <label>Species (Race)
               <div class="inline-lock">
@@ -58,52 +62,57 @@
               </div>
             </label>
             <label>Primary Class
-              <select id="charClass">
-                <option value="">-- Choose Class --</option>
-                <option value="Barbarian">Barbarian</option>
-                <option value="Bard">Bard</option>
-                <option value="Cleric">Cleric</option>
-                <option value="Druid">Druid</option>
-                <option value="Fighter">Fighter</option>
-                <option value="Monk">Monk</option>
-                <option value="Paladin">Paladin</option>
-                <option value="Ranger">Ranger</option>
-                <option value="Rogue">Rogue</option>
-                <option value="Sorcerer">Sorcerer</option>
-                <option value="Warlock">Warlock</option>
-                <option value="Wizard">Wizard</option>
-              </select>
+              <div class="inline-lock">
+                <select id="charClass">
+                  <option value="">-- Choose Class --</option>
+                  <option value="Barbarian">Barbarian</option>
+                  <option value="Bard">Bard</option>
+                  <option value="Cleric">Cleric</option>
+                  <option value="Druid">Druid</option>
+                  <option value="Fighter">Fighter</option>
+                  <option value="Monk">Monk</option>
+                  <option value="Paladin">Paladin</option>
+                  <option value="Ranger">Ranger</option>
+                  <option value="Rogue">Rogue</option>
+                  <option value="Sorcerer">Sorcerer</option>
+                  <option value="Warlock">Warlock</option>
+                  <option value="Wizard">Wizard</option>
+                </select>
+                <button id="unlockClassBtn" class="rpg-btn mini" type="button" style="display:none;" title="Unlock Class">🔓</button>
+              </div>
             </label>
             <label>Total Level
               <input type="number" id="charLevel" value="1" min="1" max="20" />
             </label>
             <label>Background
-              <select id="charBg">
-                <option value="">-- Choose Background --</option>
-                <option value="Acolyte">Acolyte</option>
-                <option value="Artisan">Artisan</option>
-                <option value="Charlatan">Charlatan</option>
-                <option value="Criminal">Criminal</option>
-                <option value="Entertainer">Entertainer</option>
-                <option value="Farmer">Farmer</option>
-                <option value="Guard">Guard</option>
-                <option value="Guide">Guide</option>
-                <option value="Hermit">Hermit</option>
-                <option value="Merchant">Merchant</option>
-                <option value="Noble">Noble</option>
-                <option value="Sage">Sage</option>
-                <option value="Sailor">Sailor</option>
-                <option value="Scribe">Scribe</option>
-                <option value="Soldier">Soldier</option>
-                <option value="Wayfarer">Wayfarer</option>
-              </select>
+              <div class="inline-lock">
+                <select id="charBg">
+                  <option value="">-- Choose Background --</option>
+                  <option value="Acolyte">Acolyte</option>
+                  <option value="Artisan">Artisan</option>
+                  <option value="Charlatan">Charlatan</option>
+                  <option value="Criminal">Criminal</option>
+                  <option value="Entertainer">Entertainer</option>
+                  <option value="Farmer">Farmer</option>
+                  <option value="Guard">Guard</option>
+                  <option value="Guide">Guide</option>
+                  <option value="Hermit">Hermit</option>
+                  <option value="Merchant">Merchant</option>
+                  <option value="Noble">Noble</option>
+                  <option value="Sage">Sage</option>
+                  <option value="Sailor">Sailor</option>
+                  <option value="Scribe">Scribe</option>
+                  <option value="Soldier">Soldier</option>
+                  <option value="Wayfarer">Wayfarer</option>
+                </select>
+                <button id="unlockBgBtn" class="rpg-btn mini" type="button" style="display:none;" title="Unlock Background">🔓</button>
+              </div>
             </label>
             <label>Origin Feat
               <input type="text" id="charOriginFeat" placeholder="Auto-filled by Background" />
             </label>
           </div>
 
-          <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
           <div id="classInfoBox" class="info-callout" style="display:none;"></div>
           <div id="speciesInfoBox" class="info-callout" style="display:none;"></div>
 
@@ -111,6 +120,18 @@
             <input type="checkbox" id="charInspiration" /> Heroic Inspiration (Reroll any die!)
           </label>
         </div>
+      </div>
+
+      <!-- Hero Profile Summary (shown once creator is complete) -->
+      <div id="profileSummaryBox" class="rpg-box profile-banner" style="display:none;">
+        <div class="box-header">
+          <div>
+            <h2 id="profileTitle">[ HERO PROFILE ]</h2>
+            <p id="profileSubtitle" class="hint" style="margin:4px 0 0;"></p>
+          </div>
+          <button id="reopenCreatorBtn" class="rpg-btn mini" type="button">EDIT CREATOR</button>
+        </div>
+        <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
       </div>
 
       <div class="rpg-box collapsible">
@@ -196,6 +217,7 @@
           LOAD SAVE FILE
           <input type="file" id="loadBackupInput" accept=".json" style="display:none;" />
         </label>
+        <button id="newCharacterBtn" class="rpg-btn danger" type="button">NEW CHARACTER</button>
       </div>
       <span id="saveStatus" class="status-msg"></span>
     </section>
@@ -305,12 +327,8 @@
         </div>
       </div>
 
-      <!-- Forge: Items -->
       <div id="forge-item" class="rpg-box subtab-content active collapsible">
-        <div class="box-header">
-          <h3>[ CREATE ITEM ]</h3>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h3>[ CREATE ITEM ]</h3><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <div class="grid-2">
             <label>Item Name <input type="text" id="itemName" placeholder="Sunforged Greatsword" /></label>
@@ -338,9 +356,7 @@
             </label>
             <label>Damage / AC / Bonus <input type="text" id="itemStat" placeholder="2d6 Slashing, +1" /></label>
           </div>
-          <label>Description / Notes
-            <textarea id="itemDesc" rows="2" placeholder="Glows faintly when goblins are near..."></textarea>
-          </label>
+          <label>Description / Notes <textarea id="itemDesc" rows="2" placeholder="Glows faintly when goblins are near..."></textarea></label>
           <div class="btn-row">
             <button id="addItemSelfBtn" class="rpg-btn primary">ADD TO HERO SHEET</button>
             <button id="makeItemCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
@@ -348,17 +364,11 @@
         </div>
       </div>
 
-      <!-- Forge: Level Up Permission -->
       <div id="forge-levelup" class="rpg-box subtab-content collapsible">
-        <div class="box-header">
-          <h3>[ GRANT LEVEL-UP PERMISSION ]</h3>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h3>[ GRANT LEVEL-UP PERMISSION ]</h3><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <p class="hint">Send a Level-Up Token to your players! A glowing notification pops up at the top of their screen.</p>
-          <label>Optional DM Note for the Milestone
-            <input type="text" id="levelUpNote" placeholder="You defeated the Goblin Boss!" />
-          </label>
+          <label>Optional DM Note for the Milestone <input type="text" id="levelUpNote" placeholder="You defeated the Goblin Boss!" /></label>
           <div class="btn-row">
             <button id="grantLevelSelfBtn" class="rpg-btn primary">TRIGGER NOTIFICATION LOCALLY</button>
             <button id="makeLevelCodeBtn" class="rpg-btn">GENERATE LEVEL-UP CODE</button>
@@ -366,12 +376,8 @@
         </div>
       </div>
 
-      <!-- Forge: NPCs -->
       <div id="forge-npc" class="rpg-box subtab-content collapsible">
-        <div class="box-header">
-          <h3>[ CREATE NPC PROFILE ]</h3>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h3>[ CREATE NPC PROFILE ]</h3><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <div class="grid-2">
             <label>NPC Name <input type="text" id="npcName" placeholder="Bram Ironfoot" /></label>
@@ -386,13 +392,9 @@
               </select>
             </label>
           </div>
-          <label>Upload Portrait (Optional - auto-resized)
-            <input type="file" id="npcImageInput" accept="image/*" />
-          </label>
+          <label>Upload Portrait (Optional - auto-resized) <input type="file" id="npcImageInput" accept="image/*" /></label>
           <img id="npcPreview" class="portrait-preview" style="display:none;" alt="NPC Preview" />
-          <label>Notes / What the party knows
-            <textarea id="npcNotes" rows="3" placeholder="Missing his prized hammer. Owes money to the thieves' guild..."></textarea>
-          </label>
+          <label>Notes / What the party knows <textarea id="npcNotes" rows="3" placeholder="Missing his prized hammer..."></textarea></label>
           <div class="btn-row">
             <button id="addNpcSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
             <button id="makeNpcCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
@@ -400,24 +402,16 @@
         </div>
       </div>
 
-      <!-- Forge: Locations -->
       <div id="forge-loc" class="rpg-box subtab-content collapsible">
-        <div class="box-header">
-          <h3>[ CREATE LOCATION CARD ]</h3>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h3>[ CREATE LOCATION CARD ]</h3><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <div class="grid-2">
             <label>Location Name <input type="text" id="locName" placeholder="The Rusty Anchor Inn" /></label>
             <label>Region / Type <input type="text" id="locRegion" placeholder="Port Town / Dungeon / Forest" /></label>
           </div>
-          <label>Upload Scene / Map Image (Optional)
-            <input type="file" id="locImageInput" accept="image/*" />
-          </label>
+          <label>Upload Scene / Map Image (Optional) <input type="file" id="locImageInput" accept="image/*" /></label>
           <img id="locPreview" class="portrait-preview" style="display:none;" alt="Location Preview" />
-          <label>Description / Rumors
-            <textarea id="locNotes" rows="3" placeholder="Smells of salt and spiced rum. Secret door behind the bar..."></textarea>
-          </label>
+          <label>Description / Rumors <textarea id="locNotes" rows="3" placeholder="Smells of salt and spiced rum..."></textarea></label>
           <div class="btn-row">
             <button id="addLocSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
             <button id="makeLocCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
@@ -425,12 +419,8 @@
         </div>
       </div>
 
-      <!-- Forge: Table Notes -->
       <div id="forge-note" class="rpg-box subtab-content collapsible">
-        <div class="box-header">
-          <h3>[ PASS A TABLE NOTE / HANDOUT ]</h3>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h3>[ PASS A TABLE NOTE / HANDOUT ]</h3><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <div class="grid-2">
             <label>Note Title <input type="text" id="noteTitle" placeholder="Letter Found on the Bandit" /></label>
@@ -443,9 +433,7 @@
               </select>
             </label>
           </div>
-          <label>Message
-            <textarea id="noteBody" rows="4" placeholder="Meet at the old bridge at midnight. Come alone..."></textarea>
-          </label>
+          <label>Message <textarea id="noteBody" rows="4" placeholder="Meet at the old bridge at midnight..."></textarea></label>
           <div class="btn-row">
             <button id="addNoteSelfBtn" class="rpg-btn primary">ADD TO PARTY JOURNAL</button>
             <button id="makeNoteCodeBtn" class="rpg-btn">GENERATE SHARE CODE</button>
@@ -453,7 +441,6 @@
         </div>
       </div>
 
-      <!-- Shared Output Box -->
       <div class="rpg-box" id="forgeCodeBox" style="display:none;">
         <h3>[ COPY &amp; SEND TO PLAYER ]</h3>
         <p class="hint">Paste this code in Discord or text so your players can import it.</p>
@@ -465,10 +452,7 @@
     <!-- ==================== SHARE / IMPORT TAB ==================== -->
     <section id="share" class="tab-content">
       <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ EXPORT CHARACTER SHEET ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h2>[ EXPORT CHARACTER SHEET ]</h2><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <p class="hint">Generate a text code for this hero to back it up or send to your DM.</p>
           <button id="exportCharBtn" class="rpg-btn primary">EXPORT HERO CODE</button>
@@ -477,10 +461,7 @@
       </div>
 
       <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ IMPORT FROM DM OR PLAYER ]</h2>
-          <button class="collapse-btn" type="button">[-]</button>
-        </div>
+        <div class="box-header"><h2>[ IMPORT FROM DM OR PLAYER ]</h2><button class="collapse-btn" type="button">[-]</button></div>
         <div class="box-body">
           <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, Level-Up Permission, NPC, Location, Note, or Hero):</p>
           <textarea id="importInput" rows="4" placeholder="Paste 8BL:... code here"></textarea>
