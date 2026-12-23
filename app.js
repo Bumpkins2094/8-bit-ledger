@@ -1,6 +1,7 @@
-const STORAGE_ROSTER = 'eightBitLedger_roster_v7';
-const STORAGE_ACTIVE_ID = 'eightBitLedger_activeId_v7';
-const STORAGE_JOURNAL = 'eightBitLedger_journal_v7';
+const STORAGE_ROSTER = 'eightBitLedger_roster_v8';
+const STORAGE_ACTIVE_ID = 'eightBitLedger_activeId_v8';
+const STORAGE_JOURNAL = 'eightBitLedger_journal_v8';
+const DM_PASSCODE = 'DMFORGE';
 
 const CLASS_DESCRIPTIONS = {
   Barbarian: 'A fierce warrior powered by Rage. Soaks up damage and hits hard in melee.',
@@ -17,15 +18,16 @@ const CLASS_DESCRIPTIONS = {
   Wizard: 'A scholarly master of arcane spells with the largest spellbook.'
 };
 
-const HIT_DICE_SIDES = {
-  Barbarian: 12, Fighter: 10, Paladin: 10, Ranger: 10,
-  Bard: 8, Cleric: 8, Druid: 8, Monk: 8, Rogue: 8, Warlock: 8,
-  Sorcerer: 6, Wizard: 6
-};
+const HIT_DICE_SIDES = { Barbarian: 12, Fighter: 10, Paladin: 10, Ranger: 10, Bard: 8, Cleric: 8, Druid: 8, Monk: 8, Rogue: 8, Warlock: 8, Sorcerer: 6, Wizard: 6 };
 const HIT_DICE_AVG = { Barbarian: 7, Fighter: 6, Paladin: 6, Ranger: 6, Bard: 5, Cleric: 5, Druid: 5, Monk: 5, Rogue: 5, Warlock: 5, Sorcerer: 4, Wizard: 4 };
-const FULL_CASTERS = ['Bard', 'Cleric', 'Druid', 'Sorcerer', 'Wizard'];
-const HALF_CASTERS = ['Paladin', 'Ranger'];
-const PACT_CASTERS = ['Warlock'];
+
+// 2024 PHB: Bard, Cleric, Druid, Sorcerer, Wizard, Paladin, and Ranger have Level-1 Spellcasting; Warlock uses Pact Magic.
+const PHB_2024_FULL_CASTERS = ['Bard', 'Cleric', 'Druid', 'Sorcerer', 'Wizard', 'Paladin', 'Ranger'];
+const PHB_2024_PACT_CASTERS = ['Warlock'];
+const SUBCLASS_SPELLCASTERS = {
+  Fighter: ['Eldritch Knight'],
+  Rogue: ['Arcane Trickster']
+};
 
 const CLASS_STARTER_RESOURCES = {
   Barbarian: [{ name: 'Rage', max: 2, current: 2, reset: 'long' }],
@@ -87,20 +89,43 @@ const CLASS_STARTER_FEATURES = {
   Wizard: ['Ritual Adept', 'Spellcasting']
 };
 
-const FEATURE_DESCRIPTIONS = {
-  'Celestial Resistance': 'Resistance to Necrotic and Radiant damage.',
-  'Darkvision (60 ft)': 'See in dim light within 60 ft as bright light, and darkness as dim light.',
-  'Darkvision (120 ft)': 'Extended low-light vision up to 120 ft.',
-  'Healing Hands': 'Touch a creature to heal dice equal to Proficiency Bonus (1/Long Rest).',
-  'Rage': 'Bonus Action: bonus melee damage, Advantage on STR checks/saves, and physical resistance.',
-  'Unarmored Defense': 'AC equals 10 + DEX mod + CON mod (or WIS mod for Monk) without armor.',
-  'Bardic Inspiration': 'Bonus Action: grant an ally a bonus die for d20 tests.',
-  'Spellcasting': 'Prepare and cast spells using your class spell slots.',
-  'Second Wind': 'Bonus Action: regain HP equal to 1d10 + Fighter level.',
-  'Weapon Mastery': 'Apply 2024 mastery properties (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex).',
-  'Extra Attack': 'Attack twice whenever you take the Attack action.',
-  'Ability Score Improvement': 'Increase one ability score by 2, two by 1 (max 20), or take a General Feat.',
-  'Epic Boon Feat': 'High-level 2024 capstone feat.'
+const PHB_FEATURE_EXPLANATIONS = {
+  'Celestial Resistance': 'PHB Species Trait: You have Resistance to Necrotic damage and Radiant damage.',
+  'Darkvision (60 ft)': 'PHB Species Trait: Within 60 feet, Dim Light counts as Bright Light and Darkness counts as Dim Light.',
+  'Darkvision (120 ft)': 'PHB Species Trait: Extended Darkvision out to 120 feet.',
+  'Healing Hands': 'PHB Species Trait: As a Magic action, touch a creature and roll d4s equal to your Proficiency Bonus to restore HP (1/Long Rest).',
+  'Light Bearer Cantrip': 'PHB Species Trait: You know the Light cantrip and cast it using your chosen spellcasting ability.',
+  'Celestial Revelation': 'PHB Species Trait (Level 3+): Transform once per Long Rest (Heavenly Wings, Inner Radiance, or Necrotic Shroud).',
+  'Draconic Ancestry': 'PHB Species Trait: Choose a dragon type to set your Breath Weapon shape/damage and Resistance.',
+  'Breath Weapon': 'PHB Species Trait: Exhale destructive energy in a cone or line (DEX/CON save for half damage).',
+  'Dwarven Resilience': 'PHB Species Trait: Resistance to Poison damage and Advantage on saves to avoid/end Poisoned.',
+  'Dwarven Toughness': 'PHB Species Trait: Your HP maximum increases by 1 and rises by 1 whenever you gain a level.',
+  'Stonecunning': 'PHB Species Trait: Gain Tremorsense out to 60 feet while touching stone.',
+  'Fey Ancestry': 'PHB Species Trait: Advantage on saving throws to avoid or end the Charmed condition.',
+  'Trance': 'PHB Species Trait: You do not need to sleep; a Long Rest takes 4 hours of meditative trance.',
+  'Gnomish Cunning': 'PHB Species Trait: Advantage on Intelligence, Wisdom, and Charisma saving throws.',
+  'Giant Ancestry Boon': 'PHB Species Trait: Pick a giant boon (Cloud, Fire, Frost, Hill, Stone, or Storm).',
+  'Powerful Build': 'PHB Species Trait: Count as one size larger when determining carrying capacity and Grappling.',
+  'Brave': 'PHB Species Trait: Advantage on saving throws to avoid or end the Frightened condition.',
+  'Luck': 'PHB Species Trait: If you roll a 1 on a d20 Test, you can reroll the die and must use the new roll.',
+  'Resourceful': 'PHB Species Trait: Gain Heroic Inspiration whenever you finish a Long Rest.',
+  'Adrenaline Rush': 'PHB Species Trait: Take the Dash action as a Bonus Action and gain Temp HP equal to Proficiency Bonus.',
+  'Relentless Endurance': 'PHB Species Trait: When reduced to 0 HP (not killed outright), drop to 1 HP instead (1/Long Rest).',
+  'Rage': 'PHB Class Feature: Bonus Action to gain bonus melee damage, Advantage on STR checks/saves, and Resistance to Bludgeoning, Piercing, and Slashing damage.',
+  'Unarmored Defense': 'PHB Class Feature: While wearing no armor, AC equals 10 + DEX mod + CON mod (or WIS mod for Monk).',
+  'Bardic Inspiration': 'PHB Class Feature: Bonus Action to grant an ally a Bardic Inspiration die to add to a d20 Test.',
+  'Spellcasting': 'PHB Class Feature: Prepare and cast spells using spell slots and your class Spellcasting Ability; regain expended slots on a Long Rest.',
+  'Divine Order': 'PHB Class Feature: Choose Protector (Heavy armor & Martial weapons) or Thaumaturge (extra cantrip & Arcana/Religion bonus).',
+  'Primal Order': 'PHB Class Feature: Choose Magician (extra cantrip & Nature/Arcana bonus) or Warden (Medium armor & Martial weapons).',
+  'Fighting Style': 'PHB Class Feature: Gain a specialized combat option (such as Defense +1 AC or Dueling +2 damage).',
+  'Second Wind': 'PHB Class Feature: Bonus Action to regain HP equal to 1d10 + Fighter level.',
+  'Weapon Mastery': 'PHB Class Feature: Use Mastery properties (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex) on chosen weapons.',
+  'Martial Arts': 'PHB Class Feature: Use DEX for Unarmored Strikes and Monk weapons, plus Bonus Action unarmed strikes.',
+  'Lay on Hands': 'PHB Class Feature: Draw from a healing pool (5 × Paladin level) to restore HP or spend 5 HP to cure Poisoned.',
+  'Pact Magic': 'PHB Class Feature: Cast Warlock spells with Pact slots that recharge on a Short or Long Rest.',
+  'Eldritch Invocations': 'PHB Class Feature: Modular invocations granting senses, mobility, cantrips, or extra attacks.',
+  'Sneak Attack': 'PHB Class Feature: Once per turn, deal extra damage with a Finesse or Ranged weapon when you have Advantage or an ally is adjacent.',
+  'Extra Attack': 'PHB Class Feature: Attack twice—instead of once—whenever you take the Attack action.'
 };
 
 const SUBCLASSES_2024 = {
@@ -147,8 +172,11 @@ let subclasses = {};
 let resources = [];
 let saveProfs = { str: false, dex: false, con: false, int: false, wis: false, cha: false };
 let skillModes = {};
+let openAbilities = { str: false, dex: false, con: false, int: false, wis: false, cha: false };
+let openFeatureGroups = { species: true, background: true, class: true, subclass: true };
 let hitDiceRemaining = 1;
 let activeConcentration = '';
+let dmUnlocked = false;
 let locks = { name: false, species: false, charClass: false, bg: false };
 let creatorOverrideOpen = false;
 let spells = [];
@@ -165,6 +193,50 @@ const stats = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 function getMod(stat) { return Math.floor(((parseInt($(stat)?.value, 10) || 10) - 10) / 2); }
 function getProfBonus() { return Math.ceil((parseInt($('charLevel')?.value, 10) || 1) / 4) + 1; }
 function getExhaustionPenalty() { return document.querySelectorAll('#exhaustionBoxes input:checked').length * 2; }
+
+function isCreatorComplete() {
+  return !!(
+    $('charName')?.value.trim() &&
+    $('charSpecies')?.value &&
+    $('charClass')?.value &&
+    $('charBg')?.value
+  );
+}
+
+function hasMagicAccess() {
+  const classesToCheck = new Set([
+    ...Object.keys(classLevels),
+    ...($('charClass')?.value ? [$('charClass').value] : [])
+  ]);
+  for (const cls of classesToCheck) {
+    if (PHB_2024_FULL_CASTERS.includes(cls) || PHB_2024_PACT_CASTERS.includes(cls)) return true;
+    const sub = subclasses[cls];
+    if (sub && (SUBCLASS_SPELLCASTERS[cls] || []).includes(sub)) return true;
+  }
+  return features.some(f => /spellcasting|pact magic/i.test(f));
+}
+
+function syncTabVisibility() {
+  const complete = isCreatorComplete();
+  const magic = hasMagicAccess();
+  document.querySelectorAll('.gated-tab').forEach(btn => {
+    const tab = btn.dataset.tab;
+    if (!complete) {
+      btn.style.display = 'none';
+    } else if (tab === 'spellbook') {
+      btn.style.display = magic ? 'inline-block' : 'none';
+    } else {
+      btn.style.display = 'inline-block';
+    }
+  });
+  if ($('creatorGateHint')) {
+    $('creatorGateHint').style.display = complete ? 'none' : 'block';
+  }
+  const activeBtn = document.querySelector('.tab-btn.active');
+  if (activeBtn && activeBtn.style.display === 'none') {
+    document.querySelector('.tab-btn[data-tab="sheet"]')?.click();
+  }
+}
 
 function showMessage(text, isError = false) {
   const status = $('saveStatus');
@@ -187,6 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = $(btn.dataset.tab);
       target?.classList.add('active');
       document.body.dataset.activeTheme = btn.dataset.theme || 'sheet';
+      if (btn.dataset.tab === 'dm') syncDmLockGate();
     });
   });
 
@@ -196,6 +269,23 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.subtab-content').forEach(c => c.classList.remove('active'));
       btn.classList.add('active'); $(btn.dataset.subtab)?.classList.add('active');
     });
+  });
+
+  // DM Forge Passcode Gate
+  $('unlockDmForgeBtn')?.addEventListener('click', () => {
+    const val = ($('dmPasscodeInput')?.value || '').trim();
+    if (val === DM_PASSCODE) {
+      dmUnlocked = true;
+      if ($('dmLockError')) $('dmLockError').style.display = 'none';
+      if ($('dmPasscodeInput')) $('dmPasscodeInput').value = '';
+      syncDmLockGate();
+    } else if ($('dmLockError')) {
+      $('dmLockError').style.display = 'block';
+    }
+  });
+  $('lockDmForgeBtn')?.addEventListener('click', () => {
+    dmUnlocked = false;
+    syncDmLockGate();
   });
 
   // Roster & Print
@@ -212,25 +302,30 @@ document.addEventListener('DOMContentLoaded', () => {
     activeHeroId = id;
     localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
     loadHeroData(roster[id]);
-    renderRosterSelect();
-    saveRosterStorage();
+    renderRosterSelect(); saveRosterStorage();
     showMessage('Created new roster slot!');
   });
   $('rosterDuplicateBtn')?.addEventListener('click', () => {
     saveRosterCurrent();
     const id = 'hero-' + Date.now();
     const copy = JSON.parse(JSON.stringify(getHeroData()));
-    copy.id = id;
-    copy.name = (copy.name || 'Hero') + ' (Copy)';
-    roster[id] = copy;
-    activeHeroId = id;
+    copy.id = id; copy.name = (copy.name || 'Hero') + ' (Copy)';
+    roster[id] = copy; activeHeroId = id;
     localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
-    loadHeroData(copy);
-    renderRosterSelect();
-    saveRosterStorage();
+    loadHeroData(copy); renderRosterSelect(); saveRosterStorage();
     showMessage('Duplicated hero into new slot!');
   });
+  $('rosterDeleteBtn')?.addEventListener('click', deleteActiveSlot);
   $('printSheetBtn')?.addEventListener('click', () => window.print());
+
+  // Ability Accordion Expand/Collapse All
+  $('toggleAllAbilitiesBtn')?.addEventListener('click', () => {
+    const anyClosed = stats.some(s => !openAbilities[s]);
+    stats.forEach(s => { openAbilities[s] = anyClosed; });
+    $('toggleAllAbilitiesBtn').textContent = anyClosed ? 'COLLAPSE ALL' : 'EXPAND ALL';
+    renderAbilityAccordions();
+    saveHero(false);
+  });
 
   // Creator Field Locking + Auto-Features
   $('charName')?.addEventListener('change', () => { if ($('charName').value.trim()) locks.name = true; syncCreatorState(); saveHero(false); });
@@ -283,7 +378,6 @@ document.addEventListener('DOMContentLoaded', () => {
     hitDiceRemaining = Math.min(lvl, Math.max(hitDiceRemaining, lvl));
     updateMods(); updateHitDiceUI(); updateProfileSummary(); saveHero(false);
   });
-  stats.forEach(s => $(s)?.addEventListener('input', () => { updateMods(); renderSavesAndSkills(); saveHero(false); }));
   document.querySelectorAll('#exhaustionBoxes input').forEach(cb => cb.addEventListener('change', () => { updateExhaustion(); saveHero(false); }));
 
   // Hit Dice & Death Saves
@@ -328,11 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('addSpellBtn')?.addEventListener('click', () => {
     const name = $('spellName').value.trim(); if (!name) return;
-    spells.push({
-      name, level: parseInt($('spellLevel').value, 10) || 0,
-      dice: $('spellDice').value.trim(), desc: $('spellDesc').value.trim(),
-      conc: !!$('spellConcentration')?.checked
-    });
+    spells.push({ name, level: parseInt($('spellLevel').value, 10) || 0, dice: $('spellDice').value.trim(), desc: $('spellDesc').value.trim(), conc: !!$('spellConcentration')?.checked });
     $('spellName').value = ''; $('spellDice').value = ''; $('spellDesc').value = '';
     if ($('spellConcentration')) $('spellConcentration').checked = false;
     renderSpells(); saveHero(false);
@@ -380,13 +470,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!roster[activeHeroId]) roster[activeHeroId] = makeBlankHero(activeHeroId);
   renderRosterSelect();
   loadHeroData(roster[activeHeroId]);
+  syncDmLockGate();
 
   try { const savedJournal = localStorage.getItem(STORAGE_JOURNAL); if (savedJournal) journal = JSON.parse(savedJournal); } catch (e) { journal = { npcs: [], locations: [], notes: [] }; }
   renderJournal();
 });
 
+function syncDmLockGate() {
+  if ($('dmLockGate')) $('dmLockGate').style.display = dmUnlocked ? 'none' : 'block';
+  if ($('dmForgeContent')) $('dmForgeContent').style.display = dmUnlocked ? 'block' : 'none';
+}
+
 function makeBlankHero(id) {
-  return { id, name: '', species: '', charClass: '', level: 1, bg: '', originFeat: '', inspiration: false, hpCurrent: 12, hpMax: 12, hpTemp: 0, ac: 14, speed: 30, hitDiceRemaining: 1, coins: { cp: 0, sp: 0, ep: 0, gp: 10, pp: 0 }, deathSaves: { succ: [false, false, false], fail: [false, false, false] }, activeConcentration: '', exhaustion: 0, attunement: [false, false, false], stats: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }, saveProfs: { str: false, dex: false, con: false, int: false, wis: false, cha: false }, skillModes: {}, resources: [], locks: { name: false, species: false, charClass: false, bg: false }, inventory: [], features: [], classLevels: {}, subclasses: {}, spells: [], spellSlots: {}, levelUpPending: false, levelUpNote: '' };
+  return { id, name: '', species: '', charClass: '', level: 1, bg: '', originFeat: '', inspiration: false, hpCurrent: 12, hpMax: 12, hpTemp: 0, ac: 14, speed: 30, hitDiceRemaining: 1, coins: { cp: 0, sp: 0, ep: 0, gp: 10, pp: 0 }, deathSaves: { succ: [false, false, false], fail: [false, false, false] }, activeConcentration: '', exhaustion: 0, attunement: [false, false, false], stats: { str: 15, dex: 12, con: 14, int: 10, wis: 11, cha: 8 }, saveProfs: { str: false, dex: false, con: false, int: false, wis: false, cha: false }, skillModes: {}, openAbilities: { str: false, dex: false, con: false, int: false, wis: false, cha: false }, openFeatureGroups: { species: true, background: true, class: true, subclass: true }, resources: [], locks: { name: false, species: false, charClass: false, bg: false }, inventory: [], features: [], classLevels: {}, subclasses: {}, spells: [], spellSlots: {}, levelUpPending: false, levelUpNote: '' };
 }
 
 function renderRosterSelect() {
@@ -402,12 +498,27 @@ function renderRosterSelect() {
   });
 }
 
+function deleteActiveSlot() {
+  const heroName = roster[activeHeroId]?.name || 'this hero slot';
+  if (!confirm(`Delete "${heroName}" from your roster?`)) return;
+  delete roster[activeHeroId];
+  const remainingIds = Object.keys(roster);
+  if (remainingIds.length === 0) {
+    activeHeroId = 'hero-' + Date.now();
+    roster[activeHeroId] = makeBlankHero(activeHeroId);
+  } else {
+    activeHeroId = remainingIds[0];
+  }
+  localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
+  saveRosterStorage();
+  renderRosterSelect();
+  loadHeroData(roster[activeHeroId]);
+  showMessage('Character slot deleted.');
+}
+
 function saveRosterCurrent() { roster[activeHeroId] = getHeroData(); saveRosterStorage(); }
 function saveRosterStorage() { try { localStorage.setItem(STORAGE_ROSTER, JSON.stringify(roster)); } catch (e) {} }
-
-function clearDeathSaves() {
-  document.querySelectorAll('.ds-succ, .ds-fail').forEach(cb => cb.checked = false);
-}
+function clearDeathSaves() { document.querySelectorAll('.ds-succ, .ds-fail').forEach(cb => cb.checked = false); }
 
 function updateHitDiceUI() {
   const cls = $('charClass')?.value || 'Fighter';
@@ -417,39 +528,70 @@ function updateHitDiceUI() {
   if ($('hitDiceDisplay')) $('hitDiceDisplay').textContent = `${hitDiceRemaining} / ${max}`;
 }
 
-function renderSavesAndSkills() {
+function renderAbilityAccordions() {
+  const grid = $('abilityAccordionGrid'); if (!grid) return;
+  const currentScores = {};
+  stats.forEach(s => { currentScores[s] = $(s) ? $(s).value : 10; });
+
   const prof = getProfBonus();
-  const savesEl = $('savesStrip');
-  if (savesEl) {
-    savesEl.innerHTML = '';
-    stats.forEach(s => {
-      const bonus = getMod(s) + (saveProfs[s] ? prof : 0) - getExhaustionPenalty();
-      const div = document.createElement('div');
-      div.className = 'skill-row';
-      div.innerHTML = `<span class="skill-roll">${s.toUpperCase()} Save: <strong>${bonus >= 0 ? '+' : ''}${bonus}</strong></span><button class="mini-toggle ${saveProfs[s] ? 'active' : ''}" type="button">P</button>`;
-      div.querySelector('.skill-roll').addEventListener('click', () => openQuickRoll(`${s.toUpperCase()} Saving Throw`, bonus));
-      div.querySelector('.mini-toggle').addEventListener('click', () => { saveProfs[s] = !saveProfs[s]; renderSavesAndSkills(); saveHero(false); });
-      savesEl.appendChild(div);
-    });
-  }
-  const skillsEl = $('skillsList');
-  if (skillsEl) {
-    skillsEl.innerHTML = '';
-    SKILLS_2024.forEach(([name, stat]) => {
+  const pen = getExhaustionPenalty();
+  grid.innerHTML = '';
+
+  stats.forEach(s => {
+    const mod = getMod(s) - pen;
+    const saveBonus = getMod(s) + (saveProfs[s] ? prof : 0) - pen;
+    const card = document.createElement('div');
+    card.className = 'ability-card' + (openAbilities[s] ? ' open' : '');
+
+    const skillsForStat = SKILLS_2024.filter(([, st]) => st === s);
+    const skillsHtml = skillsForStat.map(([name]) => {
       const mode = skillModes[name] || 'none';
-      const bonus = getMod(stat) + (mode === 'prof' ? prof : mode === 'exp' ? prof * 2 : 0) - getExhaustionPenalty();
-      const div = document.createElement('div');
-      div.className = 'skill-row';
-      div.innerHTML = `<span class="skill-roll">${name} <span class="hint">(${stat.toUpperCase()})</span>: <strong>${bonus >= 0 ? '+' : ''}${bonus}</strong></span><div class="skill-toggles"><button class="mini-toggle ${mode === 'prof' || mode === 'exp' ? 'active' : ''}" data-m="prof" type="button">P</button><button class="mini-toggle exp ${mode === 'exp' ? 'active' : ''}" data-m="exp" type="button">E</button></div>`;
-      div.querySelector('.skill-roll').addEventListener('click', () => openQuickRoll(`${name} Check`, bonus));
-      div.querySelectorAll('.mini-toggle').forEach(btn => btn.addEventListener('click', () => {
-        const target = btn.dataset.m;
-        skillModes[name] = skillModes[name] === target ? 'none' : target;
-        renderSavesAndSkills(); saveHero(false);
-      }));
-      skillsEl.appendChild(div);
+      const bonus = getMod(s) + (mode === 'prof' ? prof : mode === 'exp' ? prof * 2 : 0) - pen;
+      return `<div class="skill-row" data-skill="${name}"><span class="skill-roll">${name}: <strong>${bonus >= 0 ? '+' : ''}${bonus}</strong></span><div class="skill-toggles"><button class="mini-toggle ${mode === 'prof' || mode === 'exp' ? 'active' : ''}" data-m="prof" type="button">P</button><button class="mini-toggle exp ${mode === 'exp' ? 'active' : ''}" data-m="exp" type="button">E</button></div></div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="ability-card-top">
+        <div class="ability-score-wrap">
+          <label style="margin-bottom:0;">${s.toUpperCase()}<input type="number" id="${s}" value="${currentScores[s]}" /></label>
+          <span class="mod" id="${s}Mod">${mod >= 0 ? '+' : ''}${mod}</span>
+        </div>
+        <button class="collapse-btn ability-toggle" type="button">${openAbilities[s] ? '[-]' : '[+]'}</button>
+      </div>
+      <div class="ability-drawer">
+        <div class="skill-row save-row"><span class="skill-roll">${s.toUpperCase()} Saving Throw: <strong>${saveBonus >= 0 ? '+' : ''}${saveBonus}</strong></span><button class="mini-toggle ${saveProfs[s] ? 'active' : ''}" type="button">P</button></div>
+        ${skillsHtml}
+      </div>
+    `;
+
+    card.querySelector(`#${s}`)?.addEventListener('input', () => { renderAbilityAccordions(); saveHero(false); });
+    card.querySelector('.ability-toggle')?.addEventListener('click', () => {
+      openAbilities[s] = !openAbilities[s];
+      renderAbilityAccordions();
+      saveHero(false);
     });
-  }
+    card.querySelector('.save-row .skill-roll')?.addEventListener('click', () => openQuickRoll(`${s.toUpperCase()} Saving Throw`, saveBonus));
+    card.querySelector('.save-row .mini-toggle')?.addEventListener('click', () => {
+      saveProfs[s] = !saveProfs[s];
+      renderAbilityAccordions();
+      saveHero(false);
+    });
+
+    card.querySelectorAll('.skill-row[data-skill]').forEach(row => {
+      const skillName = row.dataset.skill;
+      const mode = skillModes[skillName] || 'none';
+      const bonus = getMod(s) + (mode === 'prof' ? prof : mode === 'exp' ? prof * 2 : 0) - pen;
+      row.querySelector('.skill-roll')?.addEventListener('click', () => openQuickRoll(`${skillName} Check`, bonus));
+      row.querySelectorAll('.mini-toggle').forEach(btn => btn.addEventListener('click', () => {
+        const target = btn.dataset.m;
+        skillModes[skillName] = skillModes[skillName] === target ? 'none' : target;
+        renderAbilityAccordions();
+        saveHero(false);
+      }));
+    });
+
+    grid.appendChild(card);
+  });
 }
 
 function openQuickRoll(label, mod) {
@@ -481,9 +623,8 @@ function renderConcentration() {
 }
 
 function applyLevel1Spellcasting(cls) {
-  if (FULL_CASTERS.includes(cls)) spellSlots['1'] = { max: Math.max(spellSlots['1']?.max || 0, 2), used: 0 };
-  else if (PACT_CASTERS.includes(cls)) spellSlots['1'] = { max: Math.max(spellSlots['1']?.max || 0, 1), used: 0 };
-  else if (HALF_CASTERS.includes(cls) && !spellSlots['1']) spellSlots['1'] = { max: 0, used: 0 };
+  if (PHB_2024_FULL_CASTERS.includes(cls)) spellSlots['1'] = { max: Math.max(spellSlots['1']?.max || 0, 2), used: 0 };
+  else if (PHB_2024_PACT_CASTERS.includes(cls)) spellSlots['1'] = { max: Math.max(spellSlots['1']?.max || 0, 1), used: 0 };
 }
 
 function syncCreatorState() {
@@ -495,7 +636,7 @@ function syncCreatorState() {
   const isComplete = !!(nameVal && speciesVal && classVal && bgVal);
   if ($('creatorBox')) $('creatorBox').style.display = isComplete && !creatorOverrideOpen ? 'none' : 'block';
   if ($('profileSummaryBox')) $('profileSummaryBox').style.display = isComplete ? 'block' : 'none';
-  updateDropdownInfo(); updateProfileSummary();
+  updateDropdownInfo(); updateProfileSummary(); syncTabVisibility();
 }
 
 function updateProfileSummary() {
@@ -539,7 +680,7 @@ function performShortRest(btn) {
     extra = ` Rolled 1d${sides} (${roll}) + CON = +${heal} HP.`;
   } else extra = ' No Hit Dice left.';
   resources.forEach(r => { if (r.reset === 'short') r.current = r.max; });
-  if (cls === 'Warlock' || classLevels.Warlock) { Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0); renderSpellSlots(); extra += ' Warlock slots restored!'; }
+  if (cls === 'Warlock' || classLevels.Warlock) { Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0); renderSpellSlots(); extra += ' Pact slots restored!'; }
   updateHitDiceUI(); renderResources(); saveHero(false);
   triggerRestVisual(btn, 'short', 'SHORT REST COMPLETE');
   showMessage(`Short Rest:${extra}`);
@@ -574,16 +715,12 @@ function getLevelPerks(cls, newClassLvl) {
   return perks;
 }
 function updateSlotsForClassLevel(cls, newClassLvl) {
-  if (FULL_CASTERS.includes(cls)) {
+  if (PHB_2024_FULL_CASTERS.includes(cls)) {
     const slotLvl = Math.min(9, Math.ceil(newClassLvl / 2)), key = String(slotLvl);
     if (!spellSlots[key]) spellSlots[key] = { max: 0, used: 0 };
     spellSlots[key].max = Math.min(4, spellSlots[key].max + 1);
     if (slotLvl === 1 && newClassLvl === 1) spellSlots['1'].max = Math.max(2, spellSlots['1'].max);
-  } else if (HALF_CASTERS.includes(cls)) {
-    const slotLvl = Math.min(5, Math.ceil(newClassLvl / 4)), key = String(slotLvl);
-    if (!spellSlots[key]) spellSlots[key] = { max: 0, used: 0 };
-    spellSlots[key].max = Math.min(4, spellSlots[key].max + 1);
-  } else if (PACT_CASTERS.includes(cls)) {
+  } else if (PHB_2024_PACT_CASTERS.includes(cls)) {
     if (!spellSlots['1']) spellSlots['1'] = { max: 1, used: 0 };
     else spellSlots['1'].max = Math.min(4, Math.max(spellSlots['1'].max, newClassLvl >= 2 ? 2 : 1));
   }
@@ -604,7 +741,6 @@ function showLevelUpPreview(targetClass, isMulti) {
   const newClassLvl = currentClsCount + 1, newTotalLvl = (parseInt($('charLevel').value, 10) || 1) + 1;
   const hpGain = Math.max(1, (HIT_DICE_AVG[targetClass] || 5) + getMod('con'));
   const perks = getLevelPerks(targetClass, newClassLvl);
-  const isCaster = FULL_CASTERS.includes(targetClass) || HALF_CASTERS.includes(targetClass) || PACT_CASTERS.includes(targetClass);
   const needsSubclass = newClassLvl === 3 && !subclasses[targetClass];
   let subclassHtml = '';
   if (needsSubclass && SUBCLASSES_2024[targetClass]) {
@@ -612,7 +748,7 @@ function showLevelUpPreview(targetClass, isMulti) {
     subclassHtml = `<div class="flow-node" style="border-color: var(--green);"><strong>★ CHOOSE YOUR ${targetClass.toUpperCase()} SUBCLASS:</strong><select id="subclassSelect" style="width:100%;">${subOpts}</select><p id="subclassDescPreview" class="hint" style="margin-top:6px;"></p></div>`;
   }
   const container = isMulti ? $('flowStep3') : $('flowStep2');
-  container.innerHTML = `<div class="flow-node"><strong>STEP ${isMulti ? 3 : 2}: Confirm ${targetClass} ${newClassLvl} (Total Lvl ${newTotalLvl})</strong><ul style="margin: 8px 0 8px 18px;"><li><strong>Max HP:</strong> +${hpGain} HP</li>${perks.map(p => `<li>${p}</li>`).join('')}${isCaster ? `<li><strong>Spellcasting:</strong> +1 Spell Slot unlocked!</li>` : ''}</ul>${subclassHtml}<button id="confirmLevelUpBtn" class="rpg-btn primary">APPLY TO CHARACTER SHEET</button></div>`;
+  container.innerHTML = `<div class="flow-node"><strong>STEP ${isMulti ? 3 : 2}: Confirm ${targetClass} ${newClassLvl} (Total Lvl ${newTotalLvl})</strong><ul style="margin: 8px 0 8px 18px;"><li><strong>Max HP:</strong> +${hpGain} HP</li>${perks.map(p => `<li>${p}</li>`).join('')}</ul>${subclassHtml}<button id="confirmLevelUpBtn" class="rpg-btn primary">APPLY TO CHARACTER SHEET</button></div>`;
   if (needsSubclass && $('subclassSelect')) {
     const updateSubDesc = () => { $('subclassDescPreview').textContent = SUBCLASSES_2024[targetClass][$('subclassSelect').value] || ''; };
     $('subclassSelect').addEventListener('change', updateSubDesc); updateSubDesc();
@@ -624,24 +760,40 @@ function showLevelUpPreview(targetClass, isMulti) {
     hitDiceRemaining = newTotalLvl;
     $('hpMax').value = (parseInt($('hpMax').value, 10) || 0) + hpGain; $('hpCurrent').value = (parseInt($('hpCurrent').value, 10) || 0) + hpGain;
     perks.forEach(p => features.push(`[${targetClass} ${newClassLvl}] ${p}`));
-    if (needsSubclass && $('subclassSelect')) { const pickedSub = $('subclassSelect').value; subclasses[targetClass] = pickedSub; features.push(`[Subclass: ${pickedSub}] ${SUBCLASSES_2024[targetClass][pickedSub]}`); }
+    if (needsSubclass && $('subclassSelect')) {
+      const pickedSub = $('subclassSelect').value;
+      subclasses[targetClass] = pickedSub;
+      features.push(`[Subclass: ${pickedSub}] ${SUBCLASSES_2024[targetClass][pickedSub]}`);
+      if ((SUBCLASS_SPELLCASTERS[targetClass] || []).includes(pickedSub) && !spellSlots['1']) {
+        spellSlots['1'] = { max: 2, used: 0 };
+      }
+    }
     updateSlotsForClassLevel(targetClass, newClassLvl);
     levelUpPending = false; levelUpNote = ''; $('levelUpBanner').style.display = 'none'; $('levelUpModal').style.display = 'none';
-    updateMods(); updateHitDiceUI(); updateProfileSummary(); renderSavesAndSkills(); renderFeatures(); renderSpellSlots(); saveHero(false);
+    updateMods(); updateHitDiceUI(); updateProfileSummary(); renderFeatures(); renderSpellSlots(); syncTabVisibility(); saveHero(false);
     showMessage(`Level Up complete! Welcome to Level ${newTotalLvl}.`);
   });
 }
 
-// ==================== FEATURE & ITEM POPUPS ====================
+// ==================== FEATURE EXPLANATIONS & GROUPING ====================
+function classifyFeature(featureText) {
+  if (/^\[Subclass:/i.test(featureText)) return 'subclass';
+  if (/^\[Species:/i.test(featureText)) return 'species';
+  if (/^\[Background:/i.test(featureText)) return 'background';
+  return 'class';
+}
+
 function getFeatureExplanation(featureText) {
   const subclassMatch = featureText.match(/^\[Subclass:\s*([^\]]+)\]\s*(.+)$/);
-  if (subclassMatch) return { title: subclassMatch[1].toUpperCase(), detail: `Subclass Feature — ${subclassMatch[2]}` };
-  const clean = featureText.replace(/^\[[^\]]+\]\s*/, '').trim(), title = clean.split('(')[0].trim();
-  const matchedKey = Object.keys(FEATURE_DESCRIPTIONS).find(key => clean.toLowerCase().includes(key.toLowerCase()));
-  if (matchedKey) return { title: title.toUpperCase(), detail: `${clean} — ${FEATURE_DESCRIPTIONS[matchedKey]}` };
-  if (clean.includes('Origin Feat:')) return { title: title.toUpperCase(), detail: `${clean} — A D&D 2024 starting feat granted by your Background.` };
-  return { title: title.toUpperCase(), detail: `${clean} — Class or milestone progression perk added automatically on level up.` };
+  if (subclassMatch) return { title: subclassMatch[1].toUpperCase(), detail: `2024 PHB Subclass Perk: ${subclassMatch[2]}` };
+  const clean = featureText.replace(/^\[[^\]]+\]\s*/, '').trim();
+  const title = clean.split('(')[0].trim();
+  const matchedKey = Object.keys(PHB_FEATURE_EXPLANATIONS).find(key => clean.toLowerCase().includes(key.toLowerCase()));
+  if (matchedKey) return { title: title.toUpperCase(), detail: `${clean} — ${PHB_FEATURE_EXPLANATIONS[matchedKey]}` };
+  if (clean.includes('Origin Feat:')) return { title: title.toUpperCase(), detail: `${clean} — 2024 PHB Background Origin Feat granted at character creation.` };
+  return { title: title.toUpperCase(), detail: `${clean} — 2024 PHB progression feature.` };
 }
+
 function openFeaturePopup(featureText) {
   const info = getFeatureExplanation(featureText);
   $('itemModalTitle').textContent = `[ ${info.title} ]`; $('itemModalDetails').textContent = info.detail; $('diceRollArea').style.display = 'none';
@@ -650,6 +802,51 @@ function openFeaturePopup(featureText) {
   checkBtn.addEventListener('click', () => animateDiceRoll(1, 20, getProfBonus() - getExhaustionPenalty(), `${info.title} (+Prof)`));
   actions.appendChild(checkBtn); $('itemModal').style.display = 'flex';
 }
+
+function renderFeatures() {
+  const container = $('featuresGroupedContainer'); if (!container) return;
+  const groups = { species: [], background: [], class: [], subclass: [] };
+  features.forEach((f, idx) => groups[classifyFeature(f)].push({ text: f, idx }));
+
+  const labels = {
+    species: 'SPECIES TRAITS',
+    background: 'BACKGROUND & ORIGIN FEAT',
+    class: 'CLASS FEATURES',
+    subclass: 'SUBCLASS PERKS'
+  };
+
+  container.innerHTML = '';
+  Object.keys(labels).forEach(key => {
+    const grp = document.createElement('div');
+    const isCollapsed = !openFeatureGroups[key];
+    grp.className = 'feature-group' + (isCollapsed ? ' collapsed' : '');
+    grp.innerHTML = `<div class="feature-group-header"><h3>[ ${labels[key]} (${groups[key].length}) ]</h3><button class="collapse-btn" type="button">${isCollapsed ? '[+]' : '[-]'}</button></div><div class="feature-group-body"><ul class="item-list"></ul></div>`;
+    grp.querySelector('.feature-group-header').addEventListener('click', () => {
+      openFeatureGroups[key] = !openFeatureGroups[key];
+      renderFeatures();
+      saveHero(false);
+    });
+    const ul = grp.querySelector('ul');
+    if (!groups[key].length) {
+      ul.innerHTML = '<li class="hint">None yet.</li>';
+    } else {
+      groups[key].forEach(entry => {
+        const li = document.createElement('li'); li.className = 'item-card';
+        li.innerHTML = `<span>${entry.text} <span class="item-meta no-print">[Click for PHB info]</span></span><button class="rpg-btn danger no-print">X</button>`;
+        li.addEventListener('click', () => openFeaturePopup(entry.text));
+        li.querySelector('button').addEventListener('click', e => {
+          e.stopPropagation();
+          features.splice(entry.idx, 1);
+          renderFeatures(); syncTabVisibility(); saveHero(false);
+        });
+        ul.appendChild(li);
+      });
+    }
+    container.appendChild(grp);
+  });
+}
+
+// ==================== ITEM POPUP & DICE ROLLER ====================
 function openItemPopup(item, idx) {
   $('itemModalTitle').textContent = `[ ${item.name.toUpperCase()} ]`;
   const mastery = item.mastery && item.mastery !== 'None' ? ` | Mastery: ${item.mastery}` : '';
@@ -699,17 +896,6 @@ function renderClassSummary() {
   if (!keys.length) { bar.style.display = 'none'; return; }
   bar.textContent = 'Classes: ' + keys.map(k => `${k} ${classLevels[k]}${subclasses[k] ? ` (${subclasses[k]})` : ''}`).join(' / ');
   bar.style.display = 'block';
-}
-function renderFeatures() {
-  const list = $('featuresList'); if (!list) return;
-  list.innerHTML = features.length ? '' : '<li class="hint">Pick a Species, Class, Background, or Level Up to add features here!</li>';
-  features.forEach((f, idx) => {
-    const li = document.createElement('li'); li.className = 'item-card';
-    li.innerHTML = `<span>${f} <span class="item-meta no-print">[Click for info]</span></span><button class="rpg-btn danger no-print">X</button>`;
-    li.addEventListener('click', () => openFeaturePopup(f));
-    li.querySelector('button').addEventListener('click', e => { e.stopPropagation(); features.splice(idx, 1); renderFeatures(); saveHero(false); });
-    list.appendChild(li);
-  });
 }
 function renderSpellSlots() {
   const container = $('spellSlotsContainer'); if (!container) return;
@@ -784,10 +970,8 @@ function updateDropdownInfo() {
   if (spBox) { if (SPECIES_DESCRIPTIONS[sp]) { spBox.innerHTML = `<strong>${sp}:</strong> ${SPECIES_DESCRIPTIONS[sp]}`; spBox.style.display = 'block'; } else spBox.style.display = 'none'; }
 }
 function updateMods() {
-  const pen = getExhaustionPenalty();
-  stats.forEach(s => { if ($(s + 'Mod')) { const m = getMod(s) - pen; $(s + 'Mod').textContent = (m >= 0 ? '+' : '') + m; } });
   if ($('profBonusDisplay')) $('profBonusDisplay').textContent = '+' + getProfBonus();
-  renderSavesAndSkills();
+  renderAbilityAccordions();
 }
 function updateExhaustion() {
   const checked = document.querySelectorAll('#exhaustionBoxes input:checked').length, penEl = $('exhaustionPenalty');
@@ -821,7 +1005,7 @@ function getHeroData() {
     deathSaves: { succ: Array.from(document.querySelectorAll('.ds-succ')).map(c => c.checked), fail: Array.from(document.querySelectorAll('.ds-fail')).map(c => c.checked) },
     activeConcentration, exhaustion: document.querySelectorAll('#exhaustionBoxes input:checked').length,
     attunement: [!!$('attune1')?.checked, !!$('attune2')?.checked, !!$('attune3')?.checked],
-    stats: {}, saveProfs, skillModes, resources, locks, inventory, features, classLevels, subclasses, spells, spellSlots, levelUpPending, levelUpNote
+    stats: {}, saveProfs, skillModes, openAbilities, openFeatureGroups, resources, locks, inventory, features, classLevels, subclasses, spells, spellSlots, levelUpPending, levelUpNote
   };
   stats.forEach(s => hero.stats[s] = $(s)?.value ?? 10);
   return hero;
@@ -853,7 +1037,10 @@ function loadHeroData(hero) {
   if (h.attunement) { if ($('attune1')) $('attune1').checked = !!h.attunement[0]; if ($('attune2')) $('attune2').checked = !!h.attunement[1]; if ($('attune3')) $('attune3').checked = !!h.attunement[2]; }
   stats.forEach(s => { if (h.stats?.[s] !== undefined && $(s)) $(s).value = h.stats[s]; });
   saveProfs = { str: false, dex: false, con: false, int: false, wis: false, cha: false, ...(h.saveProfs || {}) };
-  skillModes = h.skillModes || {}; resources = Array.isArray(h.resources) ? h.resources : [];
+  skillModes = h.skillModes || {};
+  openAbilities = { str: false, dex: false, con: false, int: false, wis: false, cha: false, ...(h.openAbilities || {}) };
+  openFeatureGroups = { species: true, background: true, class: true, subclass: true, ...(h.openFeatureGroups || {}) };
+  resources = Array.isArray(h.resources) ? h.resources : [];
   locks = h.locks || { name: !!h.name, species: !!h.species, charClass: !!h.charClass, bg: !!h.bg };
   inventory = Array.isArray(h.inventory) ? h.inventory : []; features = Array.isArray(h.features) ? h.features : [];
   classLevels = h.classLevels || {}; subclasses = h.subclasses || {};
