@@ -1,6 +1,8 @@
-const STORAGE_ROSTER = 'eightBitLedger_roster_v8';
-const STORAGE_ACTIVE_ID = 'eightBitLedger_activeId_v8';
-const STORAGE_JOURNAL = 'eightBitLedger_journal_v8';
+const STORAGE_ROSTER = 'eightBitLedger_roster_v9';
+const STORAGE_LEGACY_ROSTER = 'eightBitLedger_roster_v8';
+const STORAGE_ACTIVE_ID = 'eightBitLedger_activeId_v9';
+const STORAGE_JOURNAL = 'eightBitLedger_journal_v9';
+const STORAGE_LEGACY_JOURNAL = 'eightBitLedger_journal_v8';
 const DM_PASSCODE = 'DMFORGE';
 
 const CLASS_DESCRIPTIONS = {
@@ -21,13 +23,9 @@ const CLASS_DESCRIPTIONS = {
 const HIT_DICE_SIDES = { Barbarian: 12, Fighter: 10, Paladin: 10, Ranger: 10, Bard: 8, Cleric: 8, Druid: 8, Monk: 8, Rogue: 8, Warlock: 8, Sorcerer: 6, Wizard: 6 };
 const HIT_DICE_AVG = { Barbarian: 7, Fighter: 6, Paladin: 6, Ranger: 6, Bard: 5, Cleric: 5, Druid: 5, Monk: 5, Rogue: 5, Warlock: 5, Sorcerer: 4, Wizard: 4 };
 
-// 2024 PHB: Bard, Cleric, Druid, Sorcerer, Wizard, Paladin, and Ranger have Level-1 Spellcasting; Warlock uses Pact Magic.
 const PHB_2024_FULL_CASTERS = ['Bard', 'Cleric', 'Druid', 'Sorcerer', 'Wizard', 'Paladin', 'Ranger'];
 const PHB_2024_PACT_CASTERS = ['Warlock'];
-const SUBCLASS_SPELLCASTERS = {
-  Fighter: ['Eldritch Knight'],
-  Rogue: ['Arcane Trickster']
-};
+const SUBCLASS_SPELLCASTERS = { Fighter: ['Eldritch Knight'], Rogue: ['Arcane Trickster'] };
 
 const CLASS_STARTER_RESOURCES = {
   Barbarian: [{ name: 'Rage', max: 2, current: 2, reset: 'long' }],
@@ -94,37 +92,15 @@ const PHB_FEATURE_EXPLANATIONS = {
   'Darkvision (60 ft)': 'PHB Species Trait: Within 60 feet, Dim Light counts as Bright Light and Darkness counts as Dim Light.',
   'Darkvision (120 ft)': 'PHB Species Trait: Extended Darkvision out to 120 feet.',
   'Healing Hands': 'PHB Species Trait: As a Magic action, touch a creature and roll d4s equal to your Proficiency Bonus to restore HP (1/Long Rest).',
-  'Light Bearer Cantrip': 'PHB Species Trait: You know the Light cantrip and cast it using your chosen spellcasting ability.',
-  'Celestial Revelation': 'PHB Species Trait (Level 3+): Transform once per Long Rest (Heavenly Wings, Inner Radiance, or Necrotic Shroud).',
-  'Draconic Ancestry': 'PHB Species Trait: Choose a dragon type to set your Breath Weapon shape/damage and Resistance.',
-  'Breath Weapon': 'PHB Species Trait: Exhale destructive energy in a cone or line (DEX/CON save for half damage).',
-  'Dwarven Resilience': 'PHB Species Trait: Resistance to Poison damage and Advantage on saves to avoid/end Poisoned.',
-  'Dwarven Toughness': 'PHB Species Trait: Your HP maximum increases by 1 and rises by 1 whenever you gain a level.',
-  'Stonecunning': 'PHB Species Trait: Gain Tremorsense out to 60 feet while touching stone.',
-  'Fey Ancestry': 'PHB Species Trait: Advantage on saving throws to avoid or end the Charmed condition.',
-  'Trance': 'PHB Species Trait: You do not need to sleep; a Long Rest takes 4 hours of meditative trance.',
-  'Gnomish Cunning': 'PHB Species Trait: Advantage on Intelligence, Wisdom, and Charisma saving throws.',
-  'Giant Ancestry Boon': 'PHB Species Trait: Pick a giant boon (Cloud, Fire, Frost, Hill, Stone, or Storm).',
-  'Powerful Build': 'PHB Species Trait: Count as one size larger when determining carrying capacity and Grappling.',
-  'Brave': 'PHB Species Trait: Advantage on saving throws to avoid or end the Frightened condition.',
-  'Luck': 'PHB Species Trait: If you roll a 1 on a d20 Test, you can reroll the die and must use the new roll.',
-  'Resourceful': 'PHB Species Trait: Gain Heroic Inspiration whenever you finish a Long Rest.',
-  'Adrenaline Rush': 'PHB Species Trait: Take the Dash action as a Bonus Action and gain Temp HP equal to Proficiency Bonus.',
-  'Relentless Endurance': 'PHB Species Trait: When reduced to 0 HP (not killed outright), drop to 1 HP instead (1/Long Rest).',
   'Rage': 'PHB Class Feature: Bonus Action to gain bonus melee damage, Advantage on STR checks/saves, and Resistance to Bludgeoning, Piercing, and Slashing damage.',
   'Unarmored Defense': 'PHB Class Feature: While wearing no armor, AC equals 10 + DEX mod + CON mod (or WIS mod for Monk).',
   'Bardic Inspiration': 'PHB Class Feature: Bonus Action to grant an ally a Bardic Inspiration die to add to a d20 Test.',
   'Spellcasting': 'PHB Class Feature: Prepare and cast spells using spell slots and your class Spellcasting Ability; regain expended slots on a Long Rest.',
-  'Divine Order': 'PHB Class Feature: Choose Protector (Heavy armor & Martial weapons) or Thaumaturge (extra cantrip & Arcana/Religion bonus).',
-  'Primal Order': 'PHB Class Feature: Choose Magician (extra cantrip & Nature/Arcana bonus) or Warden (Medium armor & Martial weapons).',
-  'Fighting Style': 'PHB Class Feature: Gain a specialized combat option (such as Defense +1 AC or Dueling +2 damage).',
   'Second Wind': 'PHB Class Feature: Bonus Action to regain HP equal to 1d10 + Fighter level.',
   'Weapon Mastery': 'PHB Class Feature: Use Mastery properties (Cleave, Graze, Nick, Push, Sap, Slow, Topple, Vex) on chosen weapons.',
   'Martial Arts': 'PHB Class Feature: Use DEX for Unarmored Strikes and Monk weapons, plus Bonus Action unarmed strikes.',
   'Lay on Hands': 'PHB Class Feature: Draw from a healing pool (5 × Paladin level) to restore HP or spend 5 HP to cure Poisoned.',
   'Pact Magic': 'PHB Class Feature: Cast Warlock spells with Pact slots that recharge on a Short or Long Rest.',
-  'Eldritch Invocations': 'PHB Class Feature: Modular invocations granting senses, mobility, cantrips, or extra attacks.',
-  'Sneak Attack': 'PHB Class Feature: Once per turn, deal extra damage with a Finesse or Ranged weapon when you have Advantage or an ally is adjacent.',
   'Extra Attack': 'PHB Class Feature: Attack twice—instead of once—whenever you take the Attack action.'
 };
 
@@ -186,6 +162,7 @@ let levelUpNote = '';
 let journal = { npcs: [], locations: [], notes: [] };
 let pendingNpcImg = '';
 let pendingLocImg = '';
+let confirmTimers = {};
 
 const $ = id => document.getElementById(id);
 const stats = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -194,20 +171,48 @@ function getMod(stat) { return Math.floor(((parseInt($(stat)?.value, 10) || 10) 
 function getProfBonus() { return Math.ceil((parseInt($('charLevel')?.value, 10) || 1) / 4) + 1; }
 function getExhaustionPenalty() { return document.querySelectorAll('#exhaustionBoxes input:checked').length * 2; }
 
+function showToast(text, type = 'short') {
+  let toast = $('restToast');
+  if (!toast) { toast = document.createElement('div'); toast.id = 'restToast'; toast.className = 'rest-toast'; document.body.appendChild(toast); }
+  toast.textContent = text;
+  toast.className = `rest-toast ${type} show`;
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+}
+
+function showMessage(text, isError = false) {
+  const status = $('saveStatus');
+  if (status) { status.textContent = text; status.style.color = isError ? '#ef476f' : '#06d6a0'; setTimeout(() => { status.textContent = ''; }, 3500); }
+  showToast(text.toUpperCase(), isError ? 'short' : 'long');
+}
+
+function armInlineConfirm(key, btn, label, onConfirm) {
+  if (!btn) return;
+  if (confirmTimers[key]) {
+    clearTimeout(confirmTimers[key]);
+    delete confirmTimers[key];
+    btn.textContent = label;
+    btn.classList.remove('armed');
+    onConfirm();
+    return;
+  }
+  const orig = btn.textContent;
+  btn.textContent = 'CONFIRM?';
+  btn.classList.add('armed');
+  showToast(`CLICK ${label} AGAIN TO CONFIRM`);
+  confirmTimers[key] = setTimeout(() => {
+    delete confirmTimers[key];
+    btn.textContent = orig;
+    btn.classList.remove('armed');
+  }, 3500);
+}
+
 function isCreatorComplete() {
-  return !!(
-    $('charName')?.value.trim() &&
-    $('charSpecies')?.value &&
-    $('charClass')?.value &&
-    $('charBg')?.value
-  );
+  return !!($('charName')?.value.trim() && $('charSpecies')?.value && $('charClass')?.value && $('charBg')?.value);
 }
 
 function hasMagicAccess() {
-  const classesToCheck = new Set([
-    ...Object.keys(classLevels),
-    ...($('charClass')?.value ? [$('charClass').value] : [])
-  ]);
+  const classesToCheck = new Set([...Object.keys(classLevels), ...($('charClass')?.value ? [$('charClass').value] : [])]);
   for (const cls of classesToCheck) {
     if (PHB_2024_FULL_CASTERS.includes(cls) || PHB_2024_PACT_CASTERS.includes(cls)) return true;
     const sub = subclasses[cls];
@@ -216,36 +221,41 @@ function hasMagicAccess() {
   return features.some(f => /spellcasting|pact magic/i.test(f));
 }
 
+function syncCombatStrip() {
+  const strip = $('combatStrip');
+  const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
+  const show = isCreatorComplete() && activeTab !== 'combat' && activeTab !== 'sheet';
+  if (strip) strip.style.display = show ? 'flex' : 'none';
+  if ($('stripHp')) $('stripHp').textContent = `${$('hpCurrent')?.value ?? 12}/${$('hpMax')?.value ?? 12}`;
+  if ($('stripAc')) $('stripAc').textContent = $('ac')?.value ?? 14;
+  if ($('stripConc')) $('stripConc').textContent = activeConcentration || 'None';
+  if ($('stripInsp')) $('stripInsp').style.display = $('charInspiration')?.checked ? 'inline-block' : 'none';
+}
+
 function syncTabVisibility() {
   const complete = isCreatorComplete();
   const magic = hasMagicAccess();
-
-  if ($('heroSheetContent')) {
-    $('heroSheetContent').style.display = complete ? 'block' : 'none';
-  }
-
+  if ($('heroSheetContent')) $('heroSheetContent').style.display = complete ? 'block' : 'none';
   document.querySelectorAll('.gated-tab').forEach(btn => {
     const tab = btn.dataset.tab;
-    if (!complete) {
-      btn.style.display = 'none';
-    } else if (tab === 'spellbook') {
-      btn.style.display = magic ? 'inline-block' : 'none';
-    } else {
-      btn.style.display = 'inline-block';
-    }
+    if (!complete) btn.style.display = 'none';
+    else if (tab === 'spellbook') btn.style.display = magic ? 'inline-block' : 'none';
+    else btn.style.display = 'inline-block';
   });
-  if ($('creatorGateHint')) {
-    $('creatorGateHint').style.display = complete ? 'none' : 'block';
-  }
+  if ($('creatorGateHint')) $('creatorGateHint').style.display = complete ? 'none' : 'block';
   const activeBtn = document.querySelector('.tab-btn.active');
-  if (activeBtn && activeBtn.style.display === 'none') {
-    document.querySelector('.tab-btn[data-tab="sheet"]')?.click();
-  }
+  if (activeBtn && activeBtn.style.display === 'none') document.querySelector('.tab-btn[data-tab="sheet"]')?.click();
+  syncCombatStrip();
 }
 
-function showMessage(text, isError = false) {
-  const status = $('saveStatus');
-  if (status) { status.textContent = text; status.style.color = isError ? '#ef476f' : '#06d6a0'; setTimeout(() => { status.textContent = ''; }, 3500); }
+function syncActiveHeroUI() {
+  renderAbilityAccordions();
+  renderCombatWeapons();
+  renderResources();
+  renderConcentration();
+  renderSpellSlots();
+  updateHitDiceUI();
+  syncCombatStrip();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -261,10 +271,10 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
-      const target = $(btn.dataset.tab);
-      target?.classList.add('active');
+      $(btn.dataset.tab)?.classList.add('active');
       document.body.dataset.activeTheme = btn.dataset.theme || 'sheet';
       if (btn.dataset.tab === 'dm') syncDmLockGate();
+      syncCombatStrip();
     });
   });
 
@@ -284,43 +294,32 @@ document.addEventListener('DOMContentLoaded', () => {
       if ($('dmLockError')) $('dmLockError').style.display = 'none';
       if ($('dmPasscodeInput')) $('dmPasscodeInput').value = '';
       syncDmLockGate();
-    } else if ($('dmLockError')) {
-      $('dmLockError').style.display = 'block';
-    }
+    } else if ($('dmLockError')) $('dmLockError').style.display = 'block';
   });
-  $('lockDmForgeBtn')?.addEventListener('click', () => {
-    dmUnlocked = false;
-    syncDmLockGate();
-  });
+  $('lockDmForgeBtn')?.addEventListener('click', () => { dmUnlocked = false; syncDmLockGate(); });
 
   // Roster & Print
   $('rosterSelect')?.addEventListener('change', () => {
-    saveRosterCurrent();
-    activeHeroId = $('rosterSelect').value;
-    localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
-    loadHeroData(roster[activeHeroId]);
+    saveRosterCurrent(); activeHeroId = $('rosterSelect').value;
+    localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId); loadHeroData(roster[activeHeroId]);
   });
   $('rosterNewSlotBtn')?.addEventListener('click', () => {
-    saveRosterCurrent();
-    const id = 'hero-' + Date.now();
-    roster[id] = makeBlankHero(id);
-    activeHeroId = id;
+    saveRosterCurrent(); const id = 'hero-' + Date.now();
+    roster[id] = makeBlankHero(id); activeHeroId = id;
     localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
-    loadHeroData(roster[id]);
-    renderRosterSelect(); saveRosterStorage();
-    showMessage('Created new roster slot!');
+    loadHeroData(roster[id]); renderRosterSelect(); saveRosterStorage(); showMessage('Created new roster slot!');
   });
   $('rosterDuplicateBtn')?.addEventListener('click', () => {
-    saveRosterCurrent();
-    const id = 'hero-' + Date.now();
+    saveRosterCurrent(); const id = 'hero-' + Date.now();
     const copy = JSON.parse(JSON.stringify(getHeroData()));
     copy.id = id; copy.name = (copy.name || 'Hero') + ' (Copy)';
     roster[id] = copy; activeHeroId = id;
     localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
-    loadHeroData(copy); renderRosterSelect(); saveRosterStorage();
-    showMessage('Duplicated hero into new slot!');
+    loadHeroData(copy); renderRosterSelect(); saveRosterStorage(); showMessage('Duplicated hero into new slot!');
   });
-  $('rosterDeleteBtn')?.addEventListener('click', deleteActiveSlot);
+  $('rosterDeleteBtn')?.addEventListener('click', () => {
+    armInlineConfirm('deleteSlot', $('rosterDeleteBtn'), 'DELETE SLOT', deleteActiveSlot);
+  });
   $('printSheetBtn')?.addEventListener('click', () => window.print());
 
   // Ability Accordion Expand/Collapse All
@@ -328,42 +327,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const anyClosed = stats.some(s => !openAbilities[s]);
     stats.forEach(s => { openAbilities[s] = anyClosed; });
     $('toggleAllAbilitiesBtn').textContent = anyClosed ? 'COLLAPSE ALL' : 'EXPAND ALL';
-    renderAbilityAccordions();
-    saveHero(false);
+    renderAbilityAccordions(); saveHero(false);
   });
 
   // Creator Field Locking + Auto-Features
   $('charName')?.addEventListener('change', () => { if ($('charName').value.trim()) locks.name = true; syncCreatorState(); saveHero(false); });
   $('unlockNameBtn')?.addEventListener('click', () => { locks.name = false; creatorOverrideOpen = true; syncCreatorState(); });
-
   $('charSpecies')?.addEventListener('change', () => {
     const sp = $('charSpecies').value;
-    if (sp) {
-      locks.species = true;
-      features = features.filter(f => !f.startsWith('[Species:'));
-      (SPECIES_FEATURES[sp] || []).forEach(trait => features.push(`[Species: ${sp}] ${trait}`));
-      renderFeatures();
-    }
+    if (sp) { locks.species = true; features = features.filter(f => !f.startsWith('[Species:')); (SPECIES_FEATURES[sp] || []).forEach(t => features.push(`[Species: ${sp}] ${t}`)); renderFeatures(); }
     syncCreatorState(); saveHero(false);
   });
   $('unlockSpeciesBtn')?.addEventListener('click', () => { locks.species = false; creatorOverrideOpen = true; syncCreatorState(); });
-
   $('charClass')?.addEventListener('change', () => {
     const cls = $('charClass').value;
     if (cls) {
-      locks.charClass = true;
-      features = features.filter(f => !f.startsWith('[Class:'));
-      (CLASS_STARTER_FEATURES[cls] || []).forEach(trait => features.push(`[Class: ${cls}] ${trait}`));
+      locks.charClass = true; features = features.filter(f => !f.startsWith('[Class:'));
+      (CLASS_STARTER_FEATURES[cls] || []).forEach(t => features.push(`[Class: ${cls}] ${t}`));
       applyLevel1Spellcasting(cls);
-      if (resources.length === 0 && CLASS_STARTER_RESOURCES[cls]) {
-        resources = JSON.parse(JSON.stringify(CLASS_STARTER_RESOURCES[cls]));
-      }
-      renderFeatures(); renderSpellSlots(); renderResources(); updateHitDiceUI();
+      if (resources.length === 0 && CLASS_STARTER_RESOURCES[cls]) resources = JSON.parse(JSON.stringify(CLASS_STARTER_RESOURCES[cls]));
+      renderFeatures(); syncActiveHeroUI();
     }
     syncCreatorState(); saveHero(false);
   });
   $('unlockClassBtn')?.addEventListener('click', () => { locks.charClass = false; creatorOverrideOpen = true; syncCreatorState(); });
-
   $('charBg')?.addEventListener('change', () => {
     const bg = $('charBg').value;
     if (bg) {
@@ -377,6 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('unlockBgBtn')?.addEventListener('click', () => { locks.bg = false; creatorOverrideOpen = true; syncCreatorState(); });
   $('reopenCreatorBtn')?.addEventListener('click', () => { creatorOverrideOpen = true; syncCreatorState(); });
+  $('charInspiration')?.addEventListener('change', () => { syncCombatStrip(); saveHero(false); });
 
   $('charLevel')?.addEventListener('input', () => {
     const lvl = Math.max(1, Math.min(20, parseInt($('charLevel').value, 10) || 1));
@@ -385,38 +373,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.querySelectorAll('#exhaustionBoxes input').forEach(cb => cb.addEventListener('change', () => { updateExhaustion(); saveHero(false); }));
 
-  // Hit Dice & Death Saves
   $('hitDiceDecBtn')?.addEventListener('click', () => { hitDiceRemaining = Math.max(0, hitDiceRemaining - 1); updateHitDiceUI(); saveHero(false); });
   $('hitDiceIncBtn')?.addEventListener('click', () => { const max = parseInt($('charLevel').value, 10) || 1; hitDiceRemaining = Math.min(max, hitDiceRemaining + 1); updateHitDiceUI(); saveHero(false); });
   $('clearDeathSavesBtn')?.addEventListener('click', () => { clearDeathSaves(); saveHero(false); });
-  $('hpCurrent')?.addEventListener('input', () => { if ((parseInt($('hpCurrent').value, 10) || 0) > 0) clearDeathSaves(); saveHero(false); });
+  $('hpCurrent')?.addEventListener('input', () => { if ((parseInt($('hpCurrent').value, 10) || 0) > 0) clearDeathSaves(); syncCombatStrip(); saveHero(false); });
 
-  // Class Resources
   $('addResourceBtn')?.addEventListener('click', () => {
     const name = $('resName').value.trim(); if (!name) return;
     const max = Math.max(1, parseInt($('resMax').value, 10) || 1);
     resources.push({ name, max, current: max, reset: $('resReset').value });
-    $('resName').value = '';
-    renderResources(); saveHero(false);
+    $('resName').value = ''; renderResources(); saveHero(false);
   });
 
-  // Coins & Temp HP
   ['hpTemp', 'coinCp', 'coinSp', 'coinEp', 'coinGp', 'coinPp', 'ac', 'speed', 'hpMax', 'charOriginFeat'].forEach(id => {
-    $(id)?.addEventListener('input', () => { updateProfileSummary(); saveHero(false); });
+    $(id)?.addEventListener('input', () => { updateProfileSummary(); syncCombatStrip(); saveHero(false); });
   });
 
-  // Concentration
-  $('clearConcentrationBtn')?.addEventListener('click', () => { activeConcentration = ''; renderConcentration(); saveHero(false); });
+  $('clearConcentrationBtn')?.addEventListener('click', () => { activeConcentration = ''; renderConcentration(); syncCombatStrip(); saveHero(false); });
 
-  // Rest Buttons
-  $('shortRestBtn')?.addEventListener('click', () => performShortRest($('shortRestBtn')));
-  $('sheetLongRestBtn')?.addEventListener('click', () => performLongRest($('sheetLongRestBtn')));
-  $('longRestBtn')?.addEventListener('click', () => performLongRest($('longRestBtn')));
+  $('shortRestBtn')?.addEventListener('click', () => applyRestState('short', $('shortRestBtn')));
+  $('sheetLongRestBtn')?.addEventListener('click', () => applyRestState('long', $('sheetLongRestBtn')));
+  $('longRestBtn')?.addEventListener('click', () => applyRestState('long', $('longRestBtn')));
 
-  // New Character Reset
-  $('newCharacterBtn')?.addEventListener('click', resetNewCharacter);
+  $('newCharacterBtn')?.addEventListener('click', () => {
+    armInlineConfirm('resetHero', $('newCharacterBtn'), 'NEW CHARACTER', resetNewCharacter);
+  });
 
-  // Spell Presets
   $('spellPreset')?.addEventListener('change', () => {
     const name = $('spellPreset').value;
     if (SPELL_PRESETS[name]) {
@@ -433,22 +415,18 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSpells(); saveHero(false);
   });
 
-  // Level Up & Modals
   $('openLevelUpBtn')?.addEventListener('click', openLevelUpFlow);
   $('closeLevelUpModal')?.addEventListener('click', () => $('levelUpModal').style.display = 'none');
   $('closeItemModal')?.addEventListener('click', () => $('itemModal').style.display = 'none');
 
-  // Images
   $('npcImageInput')?.addEventListener('change', e => handleImg(e, 'npcPreview', url => pendingNpcImg = url));
   $('locImageInput')?.addEventListener('change', e => handleImg(e, 'locPreview', url => pendingLocImg = url));
 
-  // Save / Backup
   $('saveSheetBtn')?.addEventListener('click', () => saveHero(true));
   $('downloadBackupBtn')?.addEventListener('click', downloadBackup);
   $('loadBackupInput')?.addEventListener('change', loadBackupFile);
 
-  // Forge Buttons
-  $('addItemSelfBtn')?.addEventListener('click', () => { inventory.push(getFormItem()); renderInventory(); saveHero(false); showMessage('Item added to Hero Sheet!'); });
+  $('addItemSelfBtn')?.addEventListener('click', () => { inventory.push(getFormItem()); renderInventory(); renderCombatWeapons(); saveHero(false); showMessage('Item added to Hero Sheet!'); });
   $('makeItemCodeBtn')?.addEventListener('click', () => showShareCode('item', getFormItem()));
   $('grantLevelSelfBtn')?.addEventListener('click', () => { triggerLevelUp($('levelUpNote')?.value.trim() || 'Milestone reached!'); showMessage('Level-Up Notification activated!'); });
   $('makeLevelCodeBtn')?.addEventListener('click', () => showShareCode('levelup', { note: $('levelUpNote')?.value.trim() || 'You gained a level!' }));
@@ -463,21 +441,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const ta = $('generatedForgeCode'); ta.select(); ta.setSelectionRange(0, 99999);
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).catch(() => document.execCommand('copy'));
     else document.execCommand('copy');
-    alert('Code copied! Send it to your players.');
+    showToast('CODE COPIED TO CLIPBOARD', 'long');
   });
 
   $('exportCharBtn')?.addEventListener('click', () => { $('exportCharOutput').value = encodePayload('character', getHeroData()); });
   $('importBtn')?.addEventListener('click', handleImport);
 
-  // Initial Load
-  try { roster = JSON.parse(localStorage.getItem(STORAGE_ROSTER) || '{}'); } catch (e) { roster = {}; }
+  // Storage Load + v8 Migration
+  try {
+    roster = JSON.parse(localStorage.getItem(STORAGE_ROSTER) || 'null') || JSON.parse(localStorage.getItem(STORAGE_LEGACY_ROSTER) || '{}');
+  } catch (e) { roster = {}; }
   activeHeroId = localStorage.getItem(STORAGE_ACTIVE_ID) || Object.keys(roster)[0] || 'hero-1';
   if (!roster[activeHeroId]) roster[activeHeroId] = makeBlankHero(activeHeroId);
+  saveRosterStorage();
   renderRosterSelect();
   loadHeroData(roster[activeHeroId]);
   syncDmLockGate();
 
-  try { const savedJournal = localStorage.getItem(STORAGE_JOURNAL); if (savedJournal) journal = JSON.parse(savedJournal); } catch (e) { journal = { npcs: [], locations: [], notes: [] }; }
+  try {
+    const savedJournal = localStorage.getItem(STORAGE_JOURNAL) || localStorage.getItem(STORAGE_LEGACY_JOURNAL);
+    if (savedJournal) journal = JSON.parse(savedJournal);
+  } catch (e) { journal = { npcs: [], locations: [], notes: [] }; }
   renderJournal();
 });
 
@@ -504,20 +488,12 @@ function renderRosterSelect() {
 }
 
 function deleteActiveSlot() {
-  const heroName = roster[activeHeroId]?.name || 'this hero slot';
-  if (!confirm(`Delete "${heroName}" from your roster?`)) return;
   delete roster[activeHeroId];
   const remainingIds = Object.keys(roster);
-  if (remainingIds.length === 0) {
-    activeHeroId = 'hero-' + Date.now();
-    roster[activeHeroId] = makeBlankHero(activeHeroId);
-  } else {
-    activeHeroId = remainingIds[0];
-  }
+  activeHeroId = remainingIds.length === 0 ? 'hero-' + Date.now() : remainingIds[0];
+  if (!roster[activeHeroId]) roster[activeHeroId] = makeBlankHero(activeHeroId);
   localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId);
-  saveRosterStorage();
-  renderRosterSelect();
-  loadHeroData(roster[activeHeroId]);
+  saveRosterStorage(); renderRosterSelect(); loadHeroData(roster[activeHeroId]);
   showMessage('Character slot deleted.');
 }
 
@@ -535,67 +511,84 @@ function updateHitDiceUI() {
 
 function renderAbilityAccordions() {
   const grid = $('abilityAccordionGrid'); if (!grid) return;
-  const currentScores = {};
-  stats.forEach(s => { currentScores[s] = $(s) ? $(s).value : 10; });
-
   const prof = getProfBonus();
   const pen = getExhaustionPenalty();
-  grid.innerHTML = '';
+
+  if (!grid.children.length) {
+    stats.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'ability-card';
+      card.dataset.stat = s;
+      const skillsForStat = SKILLS_2024.filter(([, st]) => st === s);
+      card.innerHTML = `
+        <div class="ability-card-top">
+          <div class="ability-score-wrap">
+            <label style="margin-bottom:0;">${s.toUpperCase()}<input type="number" id="${s}" value="10" /></label>
+            <span class="mod" id="${s}Mod">+0</span>
+          </div>
+          <button class="collapse-btn ability-toggle" type="button">[+]</button>
+        </div>
+        <div class="ability-drawer">
+          <div class="skill-row save-row"><span class="skill-roll"></span><button class="mini-toggle save-toggle" type="button">P</button></div>
+          ${skillsForStat.map(([name]) => `<div class="skill-row" data-skill="${name}"><span class="skill-roll"></span><div class="skill-toggles"><button class="mini-toggle" data-m="prof" type="button">P</button><button class="mini-toggle exp" data-m="exp" type="button">E</button></div></div>`).join('')}
+        </div>
+      `;
+      card.querySelector(`#${s}`)?.addEventListener('input', () => { renderAbilityAccordions(); saveHero(false); });
+      card.querySelector('.ability-toggle')?.addEventListener('click', () => { openAbilities[s] = !openAbilities[s]; renderAbilityAccordions(); saveHero(false); });
+      card.querySelector('.save-row .mini-toggle')?.addEventListener('click', () => { saveProfs[s] = !saveProfs[s]; renderAbilityAccordions(); saveHero(false); });
+      card.querySelectorAll('.skill-row[data-skill]').forEach(row => {
+        const skillName = row.dataset.skill;
+        row.querySelectorAll('.mini-toggle').forEach(btn => btn.addEventListener('click', () => {
+          const target = btn.dataset.m;
+          skillModes[skillName] = skillModes[skillName] === target ? 'none' : target;
+          renderAbilityAccordions(); saveHero(false);
+        }));
+      });
+      grid.appendChild(card);
+    });
+  }
 
   stats.forEach(s => {
+    const card = grid.querySelector(`.ability-card[data-stat="${s}"]`); if (!card) return;
+    card.classList.toggle('open', !!openAbilities[s]);
+    const toggle = card.querySelector('.ability-toggle');
+    if (toggle) toggle.textContent = openAbilities[s] ? '[-]' : '[+]';
     const mod = getMod(s) - pen;
+    const modEl = card.querySelector(`#${s}Mod`);
+    if (modEl) modEl.textContent = (mod >= 0 ? '+' : '') + mod;
     const saveBonus = getMod(s) + (saveProfs[s] ? prof : 0) - pen;
-    const card = document.createElement('div');
-    card.className = 'ability-card' + (openAbilities[s] ? ' open' : '');
-
-    const skillsForStat = SKILLS_2024.filter(([, st]) => st === s);
-    const skillsHtml = skillsForStat.map(([name]) => {
-      const mode = skillModes[name] || 'none';
-      const bonus = getMod(s) + (mode === 'prof' ? prof : mode === 'exp' ? prof * 2 : 0) - pen;
-      return `<div class="skill-row" data-skill="${name}"><span class="skill-roll">${name}: <strong>${bonus >= 0 ? '+' : ''}${bonus}</strong></span><div class="skill-toggles"><button class="mini-toggle ${mode === 'prof' || mode === 'exp' ? 'active' : ''}" data-m="prof" type="button">P</button><button class="mini-toggle exp ${mode === 'exp' ? 'active' : ''}" data-m="exp" type="button">E</button></div></div>`;
-    }).join('');
-
-    card.innerHTML = `
-      <div class="ability-card-top">
-        <div class="ability-score-wrap">
-          <label style="margin-bottom:0;">${s.toUpperCase()}<input type="number" id="${s}" value="${currentScores[s]}" /></label>
-          <span class="mod" id="${s}Mod">${mod >= 0 ? '+' : ''}${mod}</span>
-        </div>
-        <button class="collapse-btn ability-toggle" type="button">${openAbilities[s] ? '[-]' : '[+]'}</button>
-      </div>
-      <div class="ability-drawer">
-        <div class="skill-row save-row"><span class="skill-roll">${s.toUpperCase()} Saving Throw: <strong>${saveBonus >= 0 ? '+' : ''}${saveBonus}</strong></span><button class="mini-toggle ${saveProfs[s] ? 'active' : ''}" type="button">P</button></div>
-        ${skillsHtml}
-      </div>
-    `;
-
-    card.querySelector(`#${s}`)?.addEventListener('input', () => { renderAbilityAccordions(); saveHero(false); });
-    card.querySelector('.ability-toggle')?.addEventListener('click', () => {
-      openAbilities[s] = !openAbilities[s];
-      renderAbilityAccordions();
-      saveHero(false);
-    });
-    card.querySelector('.save-row .skill-roll')?.addEventListener('click', () => openQuickRoll(`${s.toUpperCase()} Saving Throw`, saveBonus));
-    card.querySelector('.save-row .mini-toggle')?.addEventListener('click', () => {
-      saveProfs[s] = !saveProfs[s];
-      renderAbilityAccordions();
-      saveHero(false);
-    });
+    const saveRoll = card.querySelector('.save-row .skill-roll');
+    if (saveRoll) {
+      saveRoll.innerHTML = `${s.toUpperCase()} Save: <strong>${saveBonus >= 0 ? '+' : ''}${saveBonus}</strong>`;
+      saveRoll.onclick = () => openQuickRoll(`${s.toUpperCase()} Saving Throw`, saveBonus);
+    }
+    card.querySelector('.save-toggle')?.classList.toggle('active', !!saveProfs[s]);
 
     card.querySelectorAll('.skill-row[data-skill]').forEach(row => {
       const skillName = row.dataset.skill;
       const mode = skillModes[skillName] || 'none';
       const bonus = getMod(s) + (mode === 'prof' ? prof : mode === 'exp' ? prof * 2 : 0) - pen;
-      row.querySelector('.skill-roll')?.addEventListener('click', () => openQuickRoll(`${skillName} Check`, bonus));
-      row.querySelectorAll('.mini-toggle').forEach(btn => btn.addEventListener('click', () => {
-        const target = btn.dataset.m;
-        skillModes[skillName] = skillModes[skillName] === target ? 'none' : target;
-        renderAbilityAccordions();
-        saveHero(false);
-      }));
+      const rollEl = row.querySelector('.skill-roll');
+      if (rollEl) {
+        rollEl.innerHTML = `${skillName}: <strong>${bonus >= 0 ? '+' : ''}${bonus}</strong>`;
+        rollEl.onclick = () => openQuickRoll(`${skillName} Check`, bonus);
+      }
+      row.querySelector('[data-m="prof"]')?.classList.toggle('active', mode === 'prof' || mode === 'exp');
+      row.querySelector('[data-m="exp"]')?.classList.toggle('active', mode === 'exp');
     });
+  });
+}
 
-    grid.appendChild(card);
+function renderCombatWeapons() {
+  const el = $('combatWeaponsList'); if (!el) return;
+  const weapons = inventory.map((item, idx) => ({ item, idx })).filter(({ item }) => item.type === 'Weapon');
+  if (!weapons.length) { el.innerHTML = '<p class="hint">No weapons in inventory yet. Add a Weapon in DM Forge to see quick-attack cards here.</p>'; return; }
+  el.innerHTML = '';
+  weapons.forEach(({ item, idx }) => {
+    const card = document.createElement('div'); card.className = 'journal-card';
+    card.innerHTML = `<strong>${item.name}</strong><div class="item-meta">${item.stat || 'No dice'}${item.mastery && item.mastery !== 'None' ? ` • ${item.mastery}` : ''}</div><button class="rpg-btn primary" type="button">OPEN ATTACK DECK</button>`;
+    card.querySelector('button').addEventListener('click', () => openItemPopup(item, idx));
+    el.appendChild(card);
   });
 }
 
@@ -652,7 +645,6 @@ function updateProfileSummary() {
 }
 
 function resetNewCharacter() {
-  if (!confirm('Are you sure you want to start a NEW character? This will reset your active character slot and party journal to blank.')) return;
   const fresh = makeBlankHero(activeHeroId);
   roster[activeHeroId] = fresh;
   journal = { npcs: [], locations: [], notes: [] };
@@ -661,49 +653,46 @@ function resetNewCharacter() {
   showMessage('Started fresh! Character & journal reset.');
 }
 
-// ==================== REST LOGIC & VISUALS ====================
-function triggerRestVisual(btn, type, toastText) {
+// ==================== CENTRALIZED REST STATE ====================
+function applyRestState(type, btn) {
   if (btn) { btn.classList.remove('rest-pressed'); void btn.offsetWidth; btn.classList.add('rest-pressed'); setTimeout(() => btn.classList.remove('rest-pressed'), 400); }
-  const vitalsBox = $('hpCurrent')?.closest('.rpg-box');
-  if (vitalsBox) { const flashClass = type === 'long' ? 'vitals-flash-long' : 'vitals-flash-short'; vitalsBox.classList.remove('vitals-flash-short', 'vitals-flash-long'); void vitalsBox.offsetWidth; vitalsBox.classList.add(flashClass); setTimeout(() => vitalsBox.classList.remove(flashClass), 1150); }
-  let toast = $('restToast');
-  if (!toast) { toast = document.createElement('div'); toast.id = 'restToast'; toast.className = 'rest-toast'; document.body.appendChild(toast); }
-  toast.textContent = toastText; toast.className = `rest-toast ${type} show`;
-  clearTimeout(toast._hideTimer); toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-}
-
-function performShortRest(btn) {
-  const cls = $('charClass')?.value || 'Fighter', sides = HIT_DICE_SIDES[cls] || 8;
-  let extra = '';
-  if (hitDiceRemaining > 0) {
-    hitDiceRemaining--;
-    const roll = Math.floor(Math.random() * sides) + 1;
-    const heal = Math.max(1, roll + getMod('con'));
-    const cur = parseInt($('hpCurrent').value, 10) || 0, max = parseInt($('hpMax').value, 10) || 12;
-    $('hpCurrent').value = Math.min(max, cur + heal);
-    if (cur + heal > 0) clearDeathSaves();
-    extra = ` Rolled 1d${sides} (${roll}) + CON = +${heal} HP.`;
-  } else extra = ' No Hit Dice left.';
-  resources.forEach(r => { if (r.reset === 'short') r.current = r.max; });
-  if (cls === 'Warlock' || classLevels.Warlock) { Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0); renderSpellSlots(); extra += ' Pact slots restored!'; }
-  updateHitDiceUI(); renderResources(); saveHero(false);
-  triggerRestVisual(btn, 'short', 'SHORT REST COMPLETE');
-  showMessage(`Short Rest:${extra}`);
-}
-
-function performLongRest(btn) {
-  Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0);
-  if ($('hpCurrent') && $('hpMax')) $('hpCurrent').value = $('hpMax').value;
-  if ($('hpTemp')) $('hpTemp').value = 0;
-  clearDeathSaves();
-  const lvl = Math.max(1, parseInt($('charLevel').value, 10) || 1);
-  hitDiceRemaining = Math.min(lvl, hitDiceRemaining + Math.max(1, Math.floor(lvl / 2)));
-  resources.forEach(r => { if (r.reset === 'long' || r.reset === 'short') r.current = r.max; });
-  const checkedBoxes = Array.from(document.querySelectorAll('#exhaustionBoxes input:checked'));
-  if (checkedBoxes.length > 0) { checkedBoxes[checkedBoxes.length - 1].checked = false; updateExhaustion(); }
-  updateHitDiceUI(); renderResources(); renderSpellSlots(); saveHero(false);
-  triggerRestVisual(btn, 'long', 'LONG REST: FULL HP & SLOTS');
-  showMessage('Long Rest complete! Full HP, slots, Hit Dice recovered, -1 Exhaustion.');
+  const vitalsBox = $('combatVitalsBox');
+  if (vitalsBox) {
+    const cls = type === 'long' ? 'vitals-flash-long' : 'vitals-flash-short';
+    vitalsBox.classList.remove('vitals-flash-short', 'vitals-flash-long'); void vitalsBox.offsetWidth; vitalsBox.classList.add(cls);
+    setTimeout(() => vitalsBox.classList.remove(cls), 1150);
+  }
+  if (type === 'short') {
+    const cls = $('charClass')?.value || 'Fighter', sides = HIT_DICE_SIDES[cls] || 8;
+    let extra = '';
+    if (hitDiceRemaining > 0) {
+      hitDiceRemaining--;
+      const roll = Math.floor(Math.random() * sides) + 1;
+      const heal = Math.max(1, roll + getMod('con'));
+      const cur = parseInt($('hpCurrent').value, 10) || 0, max = parseInt($('hpMax').value, 10) || 12;
+      $('hpCurrent').value = Math.min(max, cur + heal);
+      if (cur + heal > 0) clearDeathSaves();
+      extra = ` Rolled 1d${sides} (${roll}) + CON = +${heal} HP.`;
+    } else extra = ' No Hit Dice left.';
+    resources.forEach(r => { if (r.reset === 'short') r.current = r.max; });
+    if (cls === 'Warlock' || classLevels.Warlock) { Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0); extra += ' Pact slots restored!'; }
+    syncActiveHeroUI(); saveHero(false);
+    showToast('SHORT REST COMPLETE', 'short');
+    showMessage(`Short Rest:${extra}`);
+  } else {
+    Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0);
+    if ($('hpCurrent') && $('hpMax')) $('hpCurrent').value = $('hpMax').value;
+    if ($('hpTemp')) $('hpTemp').value = 0;
+    clearDeathSaves();
+    const lvl = Math.max(1, parseInt($('charLevel').value, 10) || 1);
+    hitDiceRemaining = Math.min(lvl, hitDiceRemaining + Math.max(1, Math.floor(lvl / 2)));
+    resources.forEach(r => { if (r.reset === 'long' || r.reset === 'short') r.current = r.max; });
+    const checkedBoxes = Array.from(document.querySelectorAll('#exhaustionBoxes input:checked'));
+    if (checkedBoxes.length > 0) { checkedBoxes[checkedBoxes.length - 1].checked = false; updateExhaustion(); }
+    syncActiveHeroUI(); saveHero(false);
+    showToast('LONG REST: FULL HP & SLOTS', 'long');
+    showMessage('Long Rest complete! Full HP, slots, Hit Dice recovered, -1 Exhaustion.');
+  }
 }
 
 // ==================== LEVEL UP FLOWCHART & SUBCLASS ====================
@@ -766,16 +755,13 @@ function showLevelUpPreview(targetClass, isMulti) {
     $('hpMax').value = (parseInt($('hpMax').value, 10) || 0) + hpGain; $('hpCurrent').value = (parseInt($('hpCurrent').value, 10) || 0) + hpGain;
     perks.forEach(p => features.push(`[${targetClass} ${newClassLvl}] ${p}`));
     if (needsSubclass && $('subclassSelect')) {
-      const pickedSub = $('subclassSelect').value;
-      subclasses[targetClass] = pickedSub;
+      const pickedSub = $('subclassSelect').value; subclasses[targetClass] = pickedSub;
       features.push(`[Subclass: ${pickedSub}] ${SUBCLASSES_2024[targetClass][pickedSub]}`);
-      if ((SUBCLASS_SPELLCASTERS[targetClass] || []).includes(pickedSub) && !spellSlots['1']) {
-        spellSlots['1'] = { max: 2, used: 0 };
-      }
+      if ((SUBCLASS_SPELLCASTERS[targetClass] || []).includes(pickedSub) && !spellSlots['1']) spellSlots['1'] = { max: 2, used: 0 };
     }
     updateSlotsForClassLevel(targetClass, newClassLvl);
     levelUpPending = false; levelUpNote = ''; $('levelUpBanner').style.display = 'none'; $('levelUpModal').style.display = 'none';
-    updateMods(); updateHitDiceUI(); updateProfileSummary(); renderFeatures(); renderSpellSlots(); syncTabVisibility(); saveHero(false);
+    updateMods(); updateProfileSummary(); renderFeatures(); syncTabVisibility(); saveHero(false);
     showMessage(`Level Up complete! Welcome to Level ${newTotalLvl}.`);
   });
 }
@@ -787,18 +773,15 @@ function classifyFeature(featureText) {
   if (/^\[Background:/i.test(featureText)) return 'background';
   return 'class';
 }
-
 function getFeatureExplanation(featureText) {
   const subclassMatch = featureText.match(/^\[Subclass:\s*([^\]]+)\]\s*(.+)$/);
   if (subclassMatch) return { title: subclassMatch[1].toUpperCase(), detail: `2024 PHB Subclass Perk: ${subclassMatch[2]}` };
-  const clean = featureText.replace(/^\[[^\]]+\]\s*/, '').trim();
-  const title = clean.split('(')[0].trim();
+  const clean = featureText.replace(/^\[[^\]]+\]\s*/, '').trim(), title = clean.split('(')[0].trim();
   const matchedKey = Object.keys(PHB_FEATURE_EXPLANATIONS).find(key => clean.toLowerCase().includes(key.toLowerCase()));
   if (matchedKey) return { title: title.toUpperCase(), detail: `${clean} — ${PHB_FEATURE_EXPLANATIONS[matchedKey]}` };
   if (clean.includes('Origin Feat:')) return { title: title.toUpperCase(), detail: `${clean} — 2024 PHB Background Origin Feat granted at character creation.` };
   return { title: title.toUpperCase(), detail: `${clean} — 2024 PHB progression feature.` };
 }
-
 function openFeaturePopup(featureText) {
   const info = getFeatureExplanation(featureText);
   $('itemModalTitle').textContent = `[ ${info.title} ]`; $('itemModalDetails').textContent = info.detail; $('diceRollArea').style.display = 'none';
@@ -807,46 +790,26 @@ function openFeaturePopup(featureText) {
   checkBtn.addEventListener('click', () => animateDiceRoll(1, 20, getProfBonus() - getExhaustionPenalty(), `${info.title} (+Prof)`));
   actions.appendChild(checkBtn); $('itemModal').style.display = 'flex';
 }
-
 function renderFeatures() {
   const container = $('featuresGroupedContainer'); if (!container) return;
   const groups = { species: [], background: [], class: [], subclass: [] };
   features.forEach((f, idx) => groups[classifyFeature(f)].push({ text: f, idx }));
-
-  const labels = {
-    species: 'SPECIES TRAITS',
-    background: 'BACKGROUND & ORIGIN FEAT',
-    class: 'CLASS FEATURES',
-    subclass: 'SUBCLASS PERKS'
-  };
-
+  const labels = { species: 'SPECIES TRAITS', background: 'BACKGROUND & ORIGIN FEAT', class: 'CLASS FEATURES', subclass: 'SUBCLASS PERKS' };
   container.innerHTML = '';
   Object.keys(labels).forEach(key => {
-    const grp = document.createElement('div');
-    const isCollapsed = !openFeatureGroups[key];
+    const grp = document.createElement('div'); const isCollapsed = !openFeatureGroups[key];
     grp.className = 'feature-group' + (isCollapsed ? ' collapsed' : '');
     grp.innerHTML = `<div class="feature-group-header"><h3>[ ${labels[key]} (${groups[key].length}) ]</h3><button class="collapse-btn" type="button">${isCollapsed ? '[+]' : '[-]'}</button></div><div class="feature-group-body"><ul class="item-list"></ul></div>`;
-    grp.querySelector('.feature-group-header').addEventListener('click', () => {
-      openFeatureGroups[key] = !openFeatureGroups[key];
-      renderFeatures();
-      saveHero(false);
-    });
+    grp.querySelector('.feature-group-header').addEventListener('click', () => { openFeatureGroups[key] = !openFeatureGroups[key]; renderFeatures(); saveHero(false); });
     const ul = grp.querySelector('ul');
-    if (!groups[key].length) {
-      ul.innerHTML = '<li class="hint">None yet.</li>';
-    } else {
-      groups[key].forEach(entry => {
-        const li = document.createElement('li'); li.className = 'item-card';
-        li.innerHTML = `<span>${entry.text} <span class="item-meta no-print">[Click for PHB info]</span></span><button class="rpg-btn danger no-print">X</button>`;
-        li.addEventListener('click', () => openFeaturePopup(entry.text));
-        li.querySelector('button').addEventListener('click', e => {
-          e.stopPropagation();
-          features.splice(entry.idx, 1);
-          renderFeatures(); syncTabVisibility(); saveHero(false);
-        });
-        ul.appendChild(li);
-      });
-    }
+    if (!groups[key].length) ul.innerHTML = '<li class="hint">None yet.</li>';
+    else groups[key].forEach(entry => {
+      const li = document.createElement('li'); li.className = 'item-card';
+      li.innerHTML = `<span>${entry.text} <span class="item-meta no-print">[Click for PHB info]</span></span><button class="rpg-btn danger no-print">X</button>`;
+      li.addEventListener('click', () => openFeaturePopup(entry.text));
+      li.querySelector('button').addEventListener('click', e => { e.stopPropagation(); features.splice(entry.idx, 1); renderFeatures(); syncTabVisibility(); saveHero(false); });
+      ul.appendChild(li);
+    });
     container.appendChild(grp);
   });
 }
@@ -866,7 +829,7 @@ function openItemPopup(item, idx) {
     actions.append(atkBtn, dmgBtn);
   } else if (item.type === 'Consumable') {
     const useBtn = document.createElement('button'); useBtn.className = 'rpg-btn primary'; useBtn.textContent = 'USE / CONSUME';
-    useBtn.addEventListener('click', () => { const p = parseDiceString(item.stat); if (p) animateDiceRoll(p.count, p.sides, p.bonus, `Using ${item.name}`); else { inventory.splice(idx, 1); renderInventory(); saveHero(false); $('itemModal').style.display = 'none'; showMessage(`Used ${item.name}!`); } });
+    useBtn.addEventListener('click', () => { const p = parseDiceString(item.stat); if (p) animateDiceRoll(p.count, p.sides, p.bonus, `Using ${item.name}`); else { inventory.splice(idx, 1); renderInventory(); renderCombatWeapons(); saveHero(false); $('itemModal').style.display = 'none'; showMessage(`Used ${item.name}!`); } });
     actions.appendChild(useBtn);
   } else {
     const inspectBtn = document.createElement('button'); inspectBtn.className = 'rpg-btn primary'; inspectBtn.textContent = 'ROLL d20 CHECK';
@@ -929,7 +892,7 @@ function renderSpells() {
       if (sp.level > 0) { const key = String(sp.level); if (!spellSlots[key] || spellSlots[key].used >= spellSlots[key].max) { showMessage(`No Level ${sp.level} spell slots left!`, true); return; } spellSlots[key].used++; renderSpellSlots(); }
       if (sp.conc) {
         if (activeConcentration && activeConcentration !== sp.name) showMessage(`Dropped Concentration on ${activeConcentration} for ${sp.name}.`);
-        activeConcentration = sp.name; renderConcentration();
+        activeConcentration = sp.name; renderConcentration(); syncCombatStrip();
       }
       saveHero(false);
       const p = parseDiceString(sp.dice);
@@ -948,7 +911,7 @@ function renderInventory() {
     const masteryTag = item.mastery && item.mastery !== 'None' ? ` | Mastery: ${item.mastery}` : '';
     li.innerHTML = `<div><strong>${item.name}</strong> <span class="item-meta">[${item.type}${masteryTag}]</span><div>${item.stat || ''} ${item.desc ? '— ' + item.desc : ''}</div></div><button class="rpg-btn danger no-print">X</button>`;
     li.addEventListener('click', () => openItemPopup(item, idx));
-    li.querySelector('button').addEventListener('click', e => { e.stopPropagation(); inventory.splice(idx, 1); renderInventory(); saveHero(false); });
+    li.querySelector('button').addEventListener('click', e => { e.stopPropagation(); inventory.splice(idx, 1); renderInventory(); renderCombatWeapons(); saveHero(false); });
     list.appendChild(li);
   });
 }
@@ -974,10 +937,7 @@ function updateDropdownInfo() {
   const sp = $('charSpecies')?.value || '', spBox = $('speciesInfoBox');
   if (spBox) { if (SPECIES_DESCRIPTIONS[sp]) { spBox.innerHTML = `<strong>${sp}:</strong> ${SPECIES_DESCRIPTIONS[sp]}`; spBox.style.display = 'block'; } else spBox.style.display = 'none'; }
 }
-function updateMods() {
-  if ($('profBonusDisplay')) $('profBonusDisplay').textContent = '+' + getProfBonus();
-  renderAbilityAccordions();
-}
+function updateMods() { if ($('profBonusDisplay')) $('profBonusDisplay').textContent = '+' + getProfBonus(); renderAbilityAccordions(); }
 function updateExhaustion() {
   const checked = document.querySelectorAll('#exhaustionBoxes input:checked').length, penEl = $('exhaustionPenalty');
   if (penEl) penEl.textContent = checked === 0 ? 'Penalty: None' : checked >= 6 ? 'Penalty: DEAD (Exhaustion 6)' : `Penalty: -${checked * 2} d20 Tests | -${checked * 5} ft Speed`;
@@ -1052,7 +1012,7 @@ function loadHeroData(hero) {
   spells = Array.isArray(h.spells) ? h.spells : []; spellSlots = h.spellSlots || {};
   levelUpPending = !!h.levelUpPending; levelUpNote = h.levelUpNote || '';
   if ($('levelUpBanner')) $('levelUpBanner').style.display = levelUpPending ? 'block' : 'none';
-  syncCreatorState(); updateHitDiceUI(); updateExhaustion(); renderConcentration(); renderResources(); renderFeatures(); renderInventory(); renderSpellSlots(); renderSpells();
+  syncCreatorState(); updateExhaustion(); renderFeatures(); renderInventory(); renderSpells(); syncActiveHeroUI();
 }
 function saveHero(notify = true) {
   try { saveRosterCurrent(); renderRosterSelect(); if (notify) showMessage('Saved locally on this browser!'); }
@@ -1089,7 +1049,7 @@ function handleImport() {
   const status = $('importStatus');
   try {
     const payload = decodePayload($('importInput').value);
-    if (payload.kind === 'item') { inventory.push(payload.data); renderInventory(); saveHero(false); status.textContent = `Imported item: ${payload.data.name}!`; }
+    if (payload.kind === 'item') { inventory.push(payload.data); renderInventory(); renderCombatWeapons(); saveHero(false); status.textContent = `Imported item: ${payload.data.name}!`; }
     else if (payload.kind === 'levelup') { triggerLevelUp(payload.data.note); status.textContent = '★ Level-Up Permission received! Check the top banner!'; }
     else if (payload.kind === 'npc') { journal.npcs.push(payload.data); saveJournal(); renderJournal(); status.textContent = `Imported NPC: ${payload.data.name}!`; }
     else if (payload.kind === 'location') { journal.locations.push(payload.data); saveJournal(); renderJournal(); status.textContent = `Imported Location: ${payload.data.name}!`; }
