@@ -44,6 +44,19 @@ h3 { font-size: 11px; color: var(--green); margin: 0; }
 .roster-label { margin-bottom: 0; text-align: left; }
 .roster-label select { min-width: 190px; }
 
+.combat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #1b1526;
+  border: 2px solid #ff7b00;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  box-shadow: 4px 4px 0 #000;
+}
+
 .rpg-box {
   background: var(--box-bg);
   border: 4px double var(--border);
@@ -106,6 +119,7 @@ h3 { font-size: 11px; color: var(--green); margin: 0; }
 
 /* Per-tab retro zone themes */
 [data-theme="sheet"]     { --tab-accent: #ffd166; --tab-bg: #14182e; --tab-glow: rgba(255, 209, 102, 0.28); }
+[data-theme="combat"]    { --tab-accent: #ff7b00; --tab-bg: #241610; --tab-glow: rgba(255, 123, 0, 0.30); }
 [data-theme="spellbook"] { --tab-accent: #b57edc; --tab-bg: #18132b; --tab-glow: rgba(181, 126, 220, 0.30); }
 [data-theme="journal"]   { --tab-accent: #06d6a0; --tab-bg: #10211e; --tab-glow: rgba(6, 214, 160, 0.26); }
 [data-theme="dm"]        { --tab-accent: #ef476f; --tab-bg: #24121c; --tab-glow: rgba(239, 71, 111, 0.30); }
@@ -130,11 +144,15 @@ h3 { font-size: 11px; color: var(--green); margin: 0; }
   box-shadow: 4px 4px 0 #000;
 }
 
+#combat .rpg-box {
+  background-image: repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(255, 123, 0, 0.06) 24px);
+}
 #spellbook .rpg-box { background-image: radial-gradient(rgba(181, 126, 220, 0.12) 1px, transparent 0); background-size: 16px 16px; }
 #journal .rpg-box { border-style: ridge; }
 #dm .rpg-box { background-image: repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(239, 71, 111, 0.06) 12px, rgba(239, 71, 111, 0.06) 14px); }
 #share .rpg-box { border-style: dashed; }
 
+body[data-active-theme="combat"] .header    { border-color: #ff7b00; }
 body[data-active-theme="spellbook"] .header { border-color: #b57edc; }
 body[data-active-theme="journal"] .header   { border-color: #06d6a0; }
 body[data-active-theme="dm"] .header        { border-color: #ef476f; }
@@ -254,6 +272,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .rpg-btn.mini { padding: 6px 8px; margin-top: 0; font-size: 10px; }
 .rpg-btn.primary { background: var(--green); color: #0c0e1a; border-color: #fff; }
 .rpg-btn.danger { background: var(--red); color: #fff; padding: 8px 12px; }
+.rpg-btn.armed { background: #fff; color: var(--red); border-color: var(--red); }
 .item-card .rpg-btn.danger, .card-header .rpg-btn.danger { padding: 4px 8px; margin-top: 0; }
 .rpg-btn.accent { background: var(--accent); color: #0c0e1a; border-color: #fff; }
 
@@ -305,7 +324,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .rpg-box { background: #fff; border: 2px solid #000; box-shadow: none; break-inside: avoid; }
   .rpg-box.collapsed .box-body, .ability-drawer, .feature-group-body { display: block !important; }
   .tab-content { display: block !important; }
-  #journal, #spellbook { page-break-before: always; }
+  #journal, #spellbook, #combat { page-break-before: always; }
   input, select { border: 1px solid #000; background: #fff; color: #000; }
   h1, h2, h3, .mod, .item-meta, .badge { color: #000; text-shadow: none; }
 }
