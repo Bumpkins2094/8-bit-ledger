@@ -27,7 +27,7 @@
       <button class="tab-btn gated-tab" data-tab="dm" data-theme="dm" style="display:none;"><span class="tab-ico">🔒</span> DM Forge</button>
       <button class="tab-btn gated-tab" data-tab="share" data-theme="share" style="display:none;"><span class="tab-ico">⇄</span> Share / Import</button>
     </nav>
-    <p id="creatorGateHint" class="hint no-print" style="margin:8px 0 0;">Complete the Character Creator below to unlock the rest of your ledger tabs.</p>
+    <p id="creatorGateHint" class="hint no-print" style="margin:8px 0 0;">Complete the Character Creator below to unlock your Hero Sheet and ledger tabs.</p>
   </header>
 
   <!-- LEVEL UP NOTIFICATION BANNER -->
@@ -146,147 +146,150 @@
         <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
       </div>
 
-      <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ VITALS, RESTS &amp; 2024 EXHAUSTION ]</h2>
-          <button class="collapse-btn no-print" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <div class="grid-5">
-            <label>HP Current <input type="number" id="hpCurrent" value="12" /></label>
-            <label>HP Max <input type="number" id="hpMax" value="12" /></label>
-            <label>Temp HP <input type="number" id="hpTemp" value="0" min="0" /></label>
-            <label>Armor Class <input type="number" id="ac" value="14" /></label>
-            <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
-          </div>
-
-          <div class="vitals-subrow">
-            <div class="hit-dice-box">
-              <span>Hit Dice (<strong id="hitDieType">d8</strong>):</span>
-              <div class="counter-controls">
-                <button id="hitDiceDecBtn" class="rpg-btn mini" type="button">-</button>
-                <strong id="hitDiceDisplay">1 / 1</strong>
-                <button id="hitDiceIncBtn" class="rpg-btn mini" type="button">+</button>
-              </div>
-            </div>
-            <div class="death-saves-box">
-              <span>Death Saves:</span>
-              <span class="save-group">
-                Succ
-                <input type="checkbox" class="ds-succ" />
-                <input type="checkbox" class="ds-succ" />
-                <input type="checkbox" class="ds-succ" />
-              </span>
-              <span class="save-group">
-                Fail
-                <input type="checkbox" class="ds-fail" />
-                <input type="checkbox" class="ds-fail" />
-                <input type="checkbox" class="ds-fail" />
-              </span>
-              <button id="clearDeathSavesBtn" class="rpg-btn mini" type="button">CLR</button>
-            </div>
-          </div>
-
-          <div class="btn-row no-print">
-            <button id="shortRestBtn" class="rpg-btn accent" type="button">SHORT REST (+Hit Die)</button>
-            <button id="sheetLongRestBtn" class="rpg-btn primary" type="button">LONG REST (FULL HP &amp; SLOTS)</button>
-          </div>
-          <div class="exhaustion-row">
-            <span>2024 Exhaustion (-2 d20 Tests, -5 ft Speed per lvl):</span>
-            <div id="exhaustionBoxes" class="inline-checks">
-              <label><input type="checkbox" data-ex="1" />1</label>
-              <label><input type="checkbox" data-ex="2" />2</label>
-              <label><input type="checkbox" data-ex="3" />3</label>
-              <label><input type="checkbox" data-ex="4" />4</label>
-              <label><input type="checkbox" data-ex="5" />5</label>
-              <label><input type="checkbox" data-ex="6" />6 (Death)</label>
-            </div>
-            <span id="exhaustionPenalty" class="penalty-text">Penalty: None</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ ABILITY SCORES, SAVES &amp; SKILLS ]</h2>
-          <div class="btn-row" style="margin-top:0;">
-            <button id="toggleAllAbilitiesBtn" class="rpg-btn mini no-print" type="button">EXPAND ALL</button>
+      <!-- All Hero Sheet sections below stay hidden until Character Creator is complete -->
+      <div id="heroSheetContent" style="display:none;">
+        <div class="rpg-box collapsible">
+          <div class="box-header">
+            <h2>[ VITALS, RESTS &amp; 2024 EXHAUSTION ]</h2>
             <button class="collapse-btn no-print" type="button">[-]</button>
           </div>
-        </div>
-        <div class="box-body">
-          <p class="hint">Proficiency Bonus: <strong id="profBonusDisplay">+2</strong>. Click an ability's <strong>[+]</strong> button to view its saving throw and skills.</p>
-          <div id="abilityAccordionGrid" class="ability-accordion-grid"></div>
-        </div>
-      </div>
+          <div class="box-body">
+            <div class="grid-5">
+              <label>HP Current <input type="number" id="hpCurrent" value="12" /></label>
+              <label>HP Max <input type="number" id="hpMax" value="12" /></label>
+              <label>Temp HP <input type="number" id="hpTemp" value="0" min="0" /></label>
+              <label>Armor Class <input type="number" id="ac" value="14" /></label>
+              <label>Speed (ft) <input type="number" id="speed" value="30" /></label>
+            </div>
 
-      <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ CLASS RESOURCES &amp; CHARGES ]</h2>
-          <button class="collapse-btn no-print" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <div class="grid-3 no-print">
-            <label>Resource Name <input type="text" id="resName" placeholder="Rage / Sorcery Points" /></label>
-            <label>Max Charges <input type="number" id="resMax" value="2" min="1" max="99" /></label>
-            <label>Reset On
-              <select id="resReset">
-                <option value="long">Long Rest</option>
-                <option value="short">Short Rest</option>
-                <option value="manual">Manual Only</option>
-              </select>
-            </label>
+            <div class="vitals-subrow">
+              <div class="hit-dice-box">
+                <span>Hit Dice (<strong id="hitDieType">d8</strong>):</span>
+                <div class="counter-controls">
+                  <button id="hitDiceDecBtn" class="rpg-btn mini" type="button">-</button>
+                  <strong id="hitDiceDisplay">1 / 1</strong>
+                  <button id="hitDiceIncBtn" class="rpg-btn mini" type="button">+</button>
+                </div>
+              </div>
+              <div class="death-saves-box">
+                <span>Death Saves:</span>
+                <span class="save-group">
+                  Succ
+                  <input type="checkbox" class="ds-succ" />
+                  <input type="checkbox" class="ds-succ" />
+                  <input type="checkbox" class="ds-succ" />
+                </span>
+                <span class="save-group">
+                  Fail
+                  <input type="checkbox" class="ds-fail" />
+                  <input type="checkbox" class="ds-fail" />
+                  <input type="checkbox" class="ds-fail" />
+                </span>
+                <button id="clearDeathSavesBtn" class="rpg-btn mini" type="button">CLR</button>
+              </div>
+            </div>
+
+            <div class="btn-row no-print">
+              <button id="shortRestBtn" class="rpg-btn accent" type="button">SHORT REST (+Hit Die)</button>
+              <button id="sheetLongRestBtn" class="rpg-btn primary" type="button">LONG REST (FULL HP &amp; SLOTS)</button>
+            </div>
+            <div class="exhaustion-row">
+              <span>2024 Exhaustion (-2 d20 Tests, -5 ft Speed per lvl):</span>
+              <div id="exhaustionBoxes" class="inline-checks">
+                <label><input type="checkbox" data-ex="1" />1</label>
+                <label><input type="checkbox" data-ex="2" />2</label>
+                <label><input type="checkbox" data-ex="3" />3</label>
+                <label><input type="checkbox" data-ex="4" />4</label>
+                <label><input type="checkbox" data-ex="5" />5</label>
+                <label><input type="checkbox" data-ex="6" />6 (Death)</label>
+              </div>
+              <span id="exhaustionPenalty" class="penalty-text">Penalty: None</span>
+            </div>
           </div>
-          <button id="addResourceBtn" class="rpg-btn primary no-print" type="button">ADD RESOURCE</button>
-          <div id="resourcesList" class="card-grid" style="margin-top:12px;"></div>
         </div>
-      </div>
 
-      <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ FEATURES BY ORIGIN (SPECIES, BACKGROUND, CLASS, SUBCLASS) ]</h2>
-          <button class="collapse-btn no-print" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <p class="hint">Each group is collapsible. Click any feature to read its 2024 rules explanation and roll a check.</p>
-          <div id="featuresGroupedContainer" class="feature-groups"></div>
-        </div>
-      </div>
-
-      <div class="rpg-box collapsible">
-        <div class="box-header">
-          <h2>[ INVENTORY, COINAGE &amp; WEAPON MASTERY ]</h2>
-          <button class="collapse-btn no-print" type="button">[-]</button>
-        </div>
-        <div class="box-body">
-          <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
-          <div class="grid-5 coins-grid">
-            <label>CP <input type="number" id="coinCp" value="0" min="0" /></label>
-            <label>SP <input type="number" id="coinSp" value="0" min="0" /></label>
-            <label>EP <input type="number" id="coinEp" value="0" min="0" /></label>
-            <label>GP <input type="number" id="coinGp" value="10" min="0" /></label>
-            <label>PP <input type="number" id="coinPp" value="0" min="0" /></label>
+        <div class="rpg-box collapsible">
+          <div class="box-header">
+            <h2>[ ABILITY SCORES, SAVES &amp; SKILLS ]</h2>
+            <div class="btn-row" style="margin-top:0;">
+              <button id="toggleAllAbilitiesBtn" class="rpg-btn mini no-print" type="button">EXPAND ALL</button>
+              <button class="collapse-btn no-print" type="button">[-]</button>
+            </div>
           </div>
-          <div class="attunement-row">
-            <span>Attunement Slots:</span>
-            <label><input type="checkbox" id="attune1" /> Slot 1</label>
-            <label><input type="checkbox" id="attune2" /> Slot 2</label>
-            <label><input type="checkbox" id="attune3" /> Slot 3</label>
+          <div class="box-body">
+            <p class="hint">Proficiency Bonus: <strong id="profBonusDisplay">+2</strong>. Click an ability's <strong>[+]</strong> button to view its saving throw and skills.</p>
+            <div id="abilityAccordionGrid" class="ability-accordion-grid"></div>
           </div>
-          <ul id="inventoryList" class="item-list"></ul>
         </div>
-      </div>
 
-      <div class="btn-row no-print">
-        <button id="saveSheetBtn" class="rpg-btn primary">SAVE HERO LOCALLY</button>
-        <button id="downloadBackupBtn" class="rpg-btn">DOWNLOAD SAVE FILE (.JSON)</button>
-        <label class="rpg-btn" style="cursor:pointer; display:inline-block;">
-          LOAD SAVE FILE
-          <input type="file" id="loadBackupInput" accept=".json" style="display:none;" />
-        </label>
-        <button id="newCharacterBtn" class="rpg-btn danger" type="button">NEW CHARACTER</button>
+        <div class="rpg-box collapsible">
+          <div class="box-header">
+            <h2>[ CLASS RESOURCES &amp; CHARGES ]</h2>
+            <button class="collapse-btn no-print" type="button">[-]</button>
+          </div>
+          <div class="box-body">
+            <div class="grid-3 no-print">
+              <label>Resource Name <input type="text" id="resName" placeholder="Rage / Sorcery Points" /></label>
+              <label>Max Charges <input type="number" id="resMax" value="2" min="1" max="99" /></label>
+              <label>Reset On
+                <select id="resReset">
+                  <option value="long">Long Rest</option>
+                  <option value="short">Short Rest</option>
+                  <option value="manual">Manual Only</option>
+                </select>
+              </label>
+            </div>
+            <button id="addResourceBtn" class="rpg-btn primary no-print" type="button">ADD RESOURCE</button>
+            <div id="resourcesList" class="card-grid" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="rpg-box collapsible">
+          <div class="box-header">
+            <h2>[ FEATURES BY ORIGIN (SPECIES, BACKGROUND, CLASS, SUBCLASS) ]</h2>
+            <button class="collapse-btn no-print" type="button">[-]</button>
+          </div>
+          <div class="box-body">
+            <p class="hint">Each group is collapsible. Click any feature to read its 2024 rules explanation and roll a check.</p>
+            <div id="featuresGroupedContainer" class="feature-groups"></div>
+          </div>
+        </div>
+
+        <div class="rpg-box collapsible">
+          <div class="box-header">
+            <h2>[ INVENTORY, COINAGE &amp; WEAPON MASTERY ]</h2>
+            <button class="collapse-btn no-print" type="button">[-]</button>
+          </div>
+          <div class="box-body">
+            <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
+            <div class="grid-5 coins-grid">
+              <label>CP <input type="number" id="coinCp" value="0" min="0" /></label>
+              <label>SP <input type="number" id="coinSp" value="0" min="0" /></label>
+              <label>EP <input type="number" id="coinEp" value="0" min="0" /></label>
+              <label>GP <input type="number" id="coinGp" value="10" min="0" /></label>
+              <label>PP <input type="number" id="coinPp" value="0" min="0" /></label>
+            </div>
+            <div class="attunement-row">
+              <span>Attunement Slots:</span>
+              <label><input type="checkbox" id="attune1" /> Slot 1</label>
+              <label><input type="checkbox" id="attune2" /> Slot 2</label>
+              <label><input type="checkbox" id="attune3" /> Slot 3</label>
+            </div>
+            <ul id="inventoryList" class="item-list"></ul>
+          </div>
+        </div>
+
+        <div class="btn-row no-print">
+          <button id="saveSheetBtn" class="rpg-btn primary">SAVE HERO LOCALLY</button>
+          <button id="downloadBackupBtn" class="rpg-btn">DOWNLOAD SAVE FILE (.JSON)</button>
+          <label class="rpg-btn" style="cursor:pointer; display:inline-block;">
+            LOAD SAVE FILE
+            <input type="file" id="loadBackupInput" accept=".json" style="display:none;" />
+          </label>
+          <button id="newCharacterBtn" class="rpg-btn danger" type="button">NEW CHARACTER</button>
+        </div>
+        <span id="saveStatus" class="status-msg no-print"></span>
       </div>
-      <span id="saveStatus" class="status-msg no-print"></span>
     </section>
 
     <!-- ==================== SPELLBOOK TAB ==================== -->
