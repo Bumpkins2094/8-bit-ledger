@@ -219,6 +219,11 @@ function hasMagicAccess() {
 function syncTabVisibility() {
   const complete = isCreatorComplete();
   const magic = hasMagicAccess();
+
+  if ($('heroSheetContent')) {
+    $('heroSheetContent').style.display = complete ? 'block' : 'none';
+  }
+
   document.querySelectorAll('.gated-tab').forEach(btn => {
     const tab = btn.dataset.tab;
     if (!complete) {
