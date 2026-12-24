@@ -35,6 +35,7 @@
   <div id="combatStrip" class="combat-strip no-print" style="display:none;">
     <span>HP: <strong id="stripHp">12/12</strong></span>
     <span>AC: <strong id="stripAc">14</strong></span>
+    <span>Init: <strong id="stripInit">+1</strong></span>
     <span>Conc: <strong id="stripConc">None</strong></span>
     <span id="stripInsp" class="badge" style="display:none;">★ INSP</span>
   </div>
@@ -153,6 +154,12 @@
           <button id="reopenCreatorBtn" class="rpg-btn mini no-print" type="button">EDIT CREATOR</button>
         </div>
         <div id="classSummaryBar" class="class-summary-bar" style="display:none;"></div>
+        <div id="subclassAssignRow" class="grid-2 no-print" style="display:none; margin-top:10px;">
+          <label>Assign Subclass (Lvl 3+)
+            <select id="profileSubclassSelect"></select>
+          </label>
+          <div class="hint" id="profileSubclassHint" style="align-self:end; margin-bottom:6px;"></div>
+        </div>
       </div>
 
       <!-- All Hero Sheet sections below stay hidden until Character Creator is complete -->
@@ -188,7 +195,7 @@
             <button class="collapse-btn no-print" type="button">[-]</button>
           </div>
           <div class="box-body">
-            <p class="hint">Click any item below to Attack, Use, or Roll its dice!</p>
+            <p class="hint">Click any item below to Equip/Attack, Use, or Roll its dice!</p>
             <div class="grid-5 coins-grid">
               <label>CP <input type="number" id="coinCp" value="0" min="0" /></label>
               <label>SP <input type="number" id="coinSp" value="0" min="0" /></label>
@@ -203,6 +210,19 @@
               <label><input type="checkbox" id="attune3" /> Slot 3</label>
             </div>
             <ul id="inventoryList" class="item-list"></ul>
+          </div>
+        </div>
+
+        <div class="rpg-box collapsible">
+          <div class="box-header">
+            <h2>[ SESSION LOG ]</h2>
+            <div class="btn-row" style="margin-top:0;">
+              <button id="clearSessionLogBtn" class="rpg-btn mini danger no-print" type="button">CLEAR LOG</button>
+              <button class="collapse-btn no-print" type="button">[-]</button>
+            </div>
+          </div>
+          <div class="box-body">
+            <ul id="sessionLogList" class="log-list"></ul>
           </div>
         </div>
 
@@ -223,6 +243,33 @@
     <section id="combat" class="tab-content" data-theme="combat">
       <div class="zone-ribbon no-print">ZONE 06 // COMBAT DECK — VITALS, RESTS, CHARGES &amp; ATTACKS</div>
 
+      <!-- Initiative, Round & Conditions -->
+      <div class="rpg-box collapsible">
+        <div class="box-header">
+          <h2>[ INITIATIVE, ROUND &amp; CONDITIONS ]</h2>
+          <button class="collapse-btn no-print" type="button">[-]</button>
+        </div>
+        <div class="box-body">
+          <div class="vitals-subrow" style="margin-top:0; padding-top:0; border-top:none;">
+            <div class="hit-dice-box">
+              <span>Initiative (<strong id="initModDisplay">+1</strong>):</span>
+              <input type="number" id="initScore" value="0" style="width:76px; margin-top:0; text-align:center;" />
+              <button id="rollInitBtn" class="rpg-btn mini accent" type="button">ROLL INIT</button>
+            </div>
+            <div class="hit-dice-box">
+              <span>Round:</span>
+              <div class="counter-controls">
+                <button id="roundDecBtn" class="rpg-btn mini" type="button">-</button>
+                <strong id="roundDisplay">1</strong>
+                <button id="roundIncBtn" class="rpg-btn mini" type="button">+</button>
+                <button id="clearConditionsBtn" class="rpg-btn mini" type="button">CLR COND</button>
+              </div>
+            </div>
+          </div>
+          <div id="conditionsBar" class="conditions-bar"></div>
+        </div>
+      </div>
+
       <div id="combatVitalsBox" class="rpg-box collapsible">
         <div class="box-header">
           <h2>[ VITALS, RESTS &amp; 2024 EXHAUSTION ]</h2>
@@ -239,6 +286,12 @@
 
           <div class="vitals-subrow">
             <div class="hit-dice-box">
+              <span>HP Delta:</span>
+              <input type="number" id="hpDeltaInput" value="5" min="1" style="width:72px; margin-top:0; text-align:center;" />
+              <button id="applyDamageBtn" class="rpg-btn mini danger" type="button">DMG (TEMP FIRST)</button>
+              <button id="applyHealBtn" class="rpg-btn mini primary" type="button">HEAL</button>
+            </div>
+            <div class="hit-dice-box">
               <span>Hit Dice (<strong id="hitDieType">d8</strong>):</span>
               <div class="counter-controls">
                 <button id="hitDiceDecBtn" class="rpg-btn mini" type="button">-</button>
@@ -246,6 +299,9 @@
                 <button id="hitDiceIncBtn" class="rpg-btn mini" type="button">+</button>
               </div>
             </div>
+          </div>
+
+          <div class="vitals-subrow">
             <div class="death-saves-box">
               <span>Death Saves:</span>
               <span class="save-group">
@@ -261,6 +317,20 @@
                 <input type="checkbox" class="ds-fail" />
               </span>
               <button id="clearDeathSavesBtn" class="rpg-btn mini" type="button">CLR</button>
+            </div>
+            <div class="hit-dice-box no-print">
+              <label style="flex-direction:row; align-items:center; gap:6px; margin-bottom:0;">
+                Rest Dice
+                <select id="shortRestDiceCount" style="margin-top:0;">
+                  <option value="1">1 HD</option>
+                  <option value="2">2 HD</option>
+                  <option value="3">3 HD</option>
+                </select>
+              </label>
+              <select id="shortRestMode" style="margin-top:0;">
+                <option value="roll">ROLL</option>
+                <option value="avg">AVG</option>
+              </select>
             </div>
           </div>
 
@@ -399,6 +469,24 @@
     <!-- ==================== PARTY JOURNAL TAB ==================== -->
     <section id="journal" class="tab-content" data-theme="journal">
       <div class="zone-ribbon no-print">ZONE 03 // PARTY JOURNAL — NPCS, LOCATIONS &amp; HANDOUTS</div>
+
+      <div class="rpg-box collapsible no-print">
+        <div class="box-header"><h2>[ PLAYER NOTE ENTRY ]</h2><button class="collapse-btn" type="button">[-]</button></div>
+        <div class="box-body">
+          <div class="grid-2">
+            <label>Note Title <input type="text" id="playerNoteTitle" placeholder="Tavern Rumor / Clue" /></label>
+            <label>Category
+              <select id="playerNoteCategory">
+                <option value="Party Clue">Party Clue</option>
+                <option value="Session Recap">Session Recap</option>
+                <option value="Shopping List">Shopping List</option>
+              </select>
+            </label>
+          </div>
+          <textarea id="playerNoteBody" rows="2" placeholder="Write a quick reminder for the party..."></textarea>
+          <button id="addPlayerNoteBtn" class="rpg-btn primary" type="button">SAVE PARTY NOTE</button>
+        </div>
+      </div>
 
       <div class="rpg-box collapsible">
         <div class="box-header"><h2>[ NPCs MET ]</h2><button class="collapse-btn no-print" type="button">[-]</button></div>
@@ -576,7 +664,10 @@
         <div class="box-body">
           <p class="hint">Paste ANY <strong>8BL:</strong> code here (Item, Level-Up Permission, NPC, Location, Note, or Hero):</p>
           <textarea id="importInput" rows="4" placeholder="Paste 8BL:... code here"></textarea>
-          <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
+          <div id="importPreviewBox" class="info-callout" style="display:none;"></div>
+          <div class="btn-row">
+            <button id="importBtn" class="rpg-btn primary">IMPORT INTO LEDGER</button>
+          </div>
           <span id="importStatus" class="status-msg"></span>
         </div>
       </div>
