@@ -192,6 +192,18 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .counter-controls { display: flex; align-items: center; gap: 6px; }
 .save-group { display: inline-flex; align-items: center; gap: 4px; background: #0c0e1a; padding: 3px 8px; border: 1px solid #4a5580; }
 
+.conditions-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.cond-chip {
+  background: #0c0e1a; color: var(--muted); border: 2px solid #4a5580;
+  padding: 5px 8px; font-family: 'Press Start 2P', monospace; font-size: 9px; cursor: pointer;
+}
+.cond-chip.active { background: var(--red); color: #fff; border-color: #fff; }
+
+.log-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.log-entry { background: #0c0e1a; border-left: 3px solid var(--accent); padding: 6px 10px; font-size: 18px; }
+
 /* Collapsible Ability Accordions */
 .ability-accordion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
 .ability-card { background: #0c0e1a; border: 2px solid #4a5580; padding: 10px; }
@@ -250,6 +262,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   background: #14182e; border: 2px solid #4a5580; padding: 10px; margin-bottom: 8px;
   display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer;
 }
+.item-card.equipped { border-color: var(--green); }
 .item-card:hover { border-color: var(--accent); }
 .item-meta { color: var(--accent); font-size: 18px; }
 
@@ -258,6 +271,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .journal-card img, .portrait-preview { width: 100%; max-width: 180px; height: auto; border: 2px solid var(--accent); image-rendering: pixelated; margin-top: 6px; }
 .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .badge { display: inline-block; background: #232a4f; color: var(--accent); padding: 2px 6px; font-size: 16px; border: 1px solid var(--accent); }
+.badge.equipped { background: #0b2e26; color: var(--green); border-color: var(--green); }
 
 .slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .slot-row { background: #0c0e1a; border: 2px solid #4a5580; padding: 8px; }
