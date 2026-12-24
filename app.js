@@ -38,6 +38,26 @@ const CLASS_STARTER_RESOURCES = {
   Sorcerer: [{ name: 'Sorcery Points', max: 2, current: 2, reset: 'long' }]
 };
 
+const DRAGONBORN_ANCESTRY = {
+  Black: { dmgType: 'Acid', save: 'DEX' },
+  Blue: { dmgType: 'Lightning', save: 'DEX' },
+  Brass: { dmgType: 'Fire', save: 'DEX' },
+  Bronze: { dmgType: 'Lightning', save: 'DEX' },
+  Copper: { dmgType: 'Acid', save: 'DEX' },
+  Gold: { dmgType: 'Fire', save: 'DEX' },
+  Green: { dmgType: 'Poison', save: 'CON' },
+  Red: { dmgType: 'Fire', save: 'DEX' },
+  Silver: { dmgType: 'Cold', save: 'CON' },
+  White: { dmgType: 'Cold', save: 'CON' }
+};
+
+const GOLIATH_ANCESTRY = {
+  "Fire's Burn": { dice: '1d10', modStat: null, desc: 'Extra Fire damage on a hit.' },
+  "Frost's Chill": { dice: '1d6', modStat: null, desc: 'Extra Cold damage & -10 ft speed.' },
+  "Stone's Endurance": { dice: '1d12', modStat: 'con', desc: 'Reaction to reduce incoming damage.' },
+  "Storm's Thunder": { dice: '1d8', modStat: null, desc: 'Reaction Thunder damage when hit.' }
+};
+
 const SKILLS_2024 = [
   ['Acrobatics', 'dex'], ['Animal Handling', 'wis'], ['Arcana', 'int'], ['Athletics', 'str'],
   ['Deception', 'cha'], ['History', 'int'], ['Insight', 'wis'], ['Intimidation', 'cha'],
@@ -81,7 +101,7 @@ const CLASS_STARTER_FEATURES = {
   Monk: ['Martial Arts', 'Unarmored Defense'],
   Paladin: ['Lay on Hands', 'Spellcasting'],
   Ranger: ['Favored Enemy', 'Spellcasting', 'Weapon Mastery'],
-  Rogue: ['Expertise', 'Sneak Attack', 'Thieves\' Cantrip', 'Weapon Mastery'],
+  Rogue: ['Expertise', 'Sneak Attack', "Thieves' Cantrip", 'Weapon Mastery'],
   Sorcerer: ['Innately Sorcerous', 'Spellcasting'],
   Warlock: ['Pact Magic', 'Eldritch Invocations'],
   Wizard: ['Ritual Adept', 'Spellcasting']
@@ -108,14 +128,14 @@ const SUBCLASSES_2024 = {
   Barbarian: { 'Path of the Berserker': 'Frenzy (extra damage while Reckless)', 'Path of the Wild Heart': 'Animal Speaker & Rage aspect powers', 'Path of the World Tree': 'Vitality of the Tree temp HP', 'Path of the Zealot': 'Divine Fury radiant/necrotic strikes' },
   Bard: { 'College of Dance': 'Dazzling Footwork unarmored AC', 'College of Glamour': 'Beguiling Magic & Mantle of Inspiration', 'College of Lore': 'Bonus Proficiencies & Cutting Words', 'College of Valor': 'Combat Inspiration & Martial training' },
   Cleric: { 'Life Domain': 'Disciple of Life boosted healing', 'Light Domain': 'Warding Flare disadvantage on attackers', 'Trickery Domain': 'Invoke Duplicity illusory double', 'War Domain': 'War Priest bonus action attacks' },
-  Druid: { 'Circle of the Land': 'Land\'s Aid & bonus terrain spells', 'Circle of the Moon': 'Circle Forms stronger Wild Shape', 'Circle of the Sea': 'Wrath of the Sea stormy aura', 'Circle of the Stars': 'Star Map & Starry Form' },
+  Druid: { 'Circle of the Land': "Land's Aid & bonus terrain spells", 'Circle of the Moon': 'Circle Forms stronger Wild Shape', 'Circle of the Sea': 'Wrath of the Sea stormy aura', 'Circle of the Stars': 'Star Map & Starry Form' },
   Fighter: { 'Battle Master': 'Combat Superiority maneuvers & d8 dice', 'Champion': 'Improved Critical (19-20)', 'Eldritch Knight': 'Weapon Bond & Wizard Spellcasting', 'Psi Warrior': 'Psionic Energy dice powers' },
   Monk: { 'Warrior of Mercy': 'Hand of Healing & Harm', 'Warrior of Shadow': 'Shadow Arts & Darkness', 'Warrior of the Elements': 'Elemental Attunement reach strikes', 'Warrior of the Open Hand': 'Open Hand Technique push/topple' },
-  Paladin: { 'Oath of Devotion': 'Sacred Weapon bonus to attack rolls', 'Oath of Glory': 'Peerless Athlete & Inspiring Smite', 'Oath of the Ancients': 'Nature\'s Wrath restraining vines', 'Oath of Vengeance': 'Vow of Enmity advantage on attacks' },
-  Ranger: { 'Beast Master': 'Primal Companion animal ally', 'Fey Wanderer': 'Dreadful Strikes psychic damage', 'Gloom Stalker': 'Dread Ambusher initiative & burst', 'Hunter': 'Hunter\'s Prey (Colossus Slayer)' },
+  Paladin: { 'Oath of Devotion': 'Sacred Weapon bonus to attack rolls', 'Oath of Glory': 'Peerless Athlete & Inspiring Smite', 'Oath of the Ancients': "Nature's Wrath restraining vines", 'Oath of Vengeance': 'Vow of Enmity advantage on attacks' },
+  Ranger: { 'Beast Master': 'Primal Companion animal ally', 'Fey Wanderer': 'Dreadful Strikes psychic damage', 'Gloom Stalker': 'Dread Ambusher initiative & burst', 'Hunter': "Hunter's Prey (Colossus Slayer)" },
   Rogue: { 'Arcane Trickster': 'Mage Hand Legerdemain & Wizard Spells', 'Assassin': 'Assassinate advantage & bonus damage', 'Soulknife': 'Psionic Power & Psychic Blades', 'Thief': 'Fast Hands & Second-Story Work' },
   Sorcerer: { 'Aberrant Sorcery': 'Telepathic Speech', 'Clockwork Sorcery': 'Restore Balance', 'Draconic Sorcery': 'Draconic Resilience AC & bonus HP', 'Wild Magic Sorcery': 'Wild Magic Surge' },
-  Warlock: { 'Archfey Patron': 'Steps of the Fey teleportation', 'Celestial Patron': 'Healing Light bonus action heal', 'Fiend Patron': 'Dark One\'s Blessing temp HP', 'Great Old One Patron': 'Awakened Mind telepathy' },
+  Warlock: { 'Archfey Patron': 'Steps of the Fey teleportation', 'Celestial Patron': 'Healing Light bonus action heal', 'Fiend Patron': "Dark One's Blessing temp HP", 'Great Old One Patron': 'Awakened Mind telepathy' },
   Wizard: { 'Abjurer': 'Arcane Ward', 'Diviner': 'Portent dice', 'Evoker': 'Sculpt Spells', 'Illusionist': 'Improved Illusions' }
 };
 
@@ -146,6 +166,9 @@ let features = [];
 let classLevels = {};
 let subclasses = {};
 let resources = [];
+let speciesAncestry = 'Red';
+let goliathAncestry = "Fire's Burn";
+let speciesUses = {};
 let saveProfs = { str: false, dex: false, con: false, int: false, wis: false, cha: false };
 let skillModes = {};
 let openAbilities = { str: false, dex: false, con: false, int: false, wis: false, cha: false };
@@ -170,6 +193,7 @@ const stats = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 function getMod(stat) { return Math.floor(((parseInt($(stat)?.value, 10) || 10) - 10) / 2); }
 function getProfBonus() { return Math.ceil((parseInt($('charLevel')?.value, 10) || 1) / 4) + 1; }
 function getExhaustionPenalty() { return document.querySelectorAll('#exhaustionBoxes input:checked').length * 2; }
+function getBreathDiceCount(level) { return level >= 17 ? 4 : level >= 11 ? 3 : level >= 5 ? 2 : 1; }
 
 function showToast(text, type = 'short') {
   let toast = $('restToast');
@@ -251,6 +275,7 @@ function syncTabVisibility() {
 function syncActiveHeroUI() {
   renderAbilityAccordions();
   renderCombatWeapons();
+  renderSpeciesActions();
   renderResources();
   renderConcentration();
   renderSpellSlots();
@@ -286,7 +311,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // DM Forge Passcode Gate
   $('unlockDmForgeBtn')?.addEventListener('click', () => {
     const val = ($('dmPasscodeInput')?.value || '').trim();
     if (val === DM_PASSCODE) {
@@ -298,7 +322,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('lockDmForgeBtn')?.addEventListener('click', () => { dmUnlocked = false; syncDmLockGate(); });
 
-  // Roster & Print
   $('rosterSelect')?.addEventListener('change', () => {
     saveRosterCurrent(); activeHeroId = $('rosterSelect').value;
     localStorage.setItem(STORAGE_ACTIVE_ID, activeHeroId); loadHeroData(roster[activeHeroId]);
@@ -322,7 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('printSheetBtn')?.addEventListener('click', () => window.print());
 
-  // Ability Accordion Expand/Collapse All
   $('toggleAllAbilitiesBtn')?.addEventListener('click', () => {
     const anyClosed = stats.some(s => !openAbilities[s]);
     stats.forEach(s => { openAbilities[s] = anyClosed; });
@@ -330,13 +352,13 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAbilityAccordions(); saveHero(false);
   });
 
-  // Creator Field Locking + Auto-Features
   $('charName')?.addEventListener('change', () => { if ($('charName').value.trim()) locks.name = true; syncCreatorState(); saveHero(false); });
   $('unlockNameBtn')?.addEventListener('click', () => { locks.name = false; creatorOverrideOpen = true; syncCreatorState(); });
   $('charSpecies')?.addEventListener('change', () => {
     const sp = $('charSpecies').value;
+    speciesUses = {};
     if (sp) { locks.species = true; features = features.filter(f => !f.startsWith('[Species:')); (SPECIES_FEATURES[sp] || []).forEach(t => features.push(`[Species: ${sp}] ${t}`)); renderFeatures(); }
-    syncCreatorState(); saveHero(false);
+    syncCreatorState(); renderSpeciesActions(); saveHero(false);
   });
   $('unlockSpeciesBtn')?.addEventListener('click', () => { locks.species = false; creatorOverrideOpen = true; syncCreatorState(); });
   $('charClass')?.addEventListener('change', () => {
@@ -369,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('charLevel')?.addEventListener('input', () => {
     const lvl = Math.max(1, Math.min(20, parseInt($('charLevel').value, 10) || 1));
     hitDiceRemaining = Math.min(lvl, Math.max(hitDiceRemaining, lvl));
-    updateMods(); updateHitDiceUI(); updateProfileSummary(); saveHero(false);
+    updateMods(); renderSpeciesActions(); updateHitDiceUI(); updateProfileSummary(); saveHero(false);
   });
   document.querySelectorAll('#exhaustionBoxes input').forEach(cb => cb.addEventListener('change', () => { updateExhaustion(); saveHero(false); }));
 
@@ -447,7 +469,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('exportCharBtn')?.addEventListener('click', () => { $('exportCharOutput').value = encodePayload('character', getHeroData()); });
   $('importBtn')?.addEventListener('click', handleImport);
 
-  // Storage Load + v8 Migration
   try {
     roster = JSON.parse(localStorage.getItem(STORAGE_ROSTER) || 'null') || JSON.parse(localStorage.getItem(STORAGE_LEGACY_ROSTER) || '{}');
   } catch (e) { roster = {}; }
@@ -471,7 +492,20 @@ function syncDmLockGate() {
 }
 
 function makeBlankHero(id) {
-  return { id, name: '', species: '', charClass: '', level: 1, bg: '', originFeat: '', inspiration: false, hpCurrent: 12, hpMax: 12, hpTemp: 0, ac: 14, speed: 30, hitDiceRemaining: 1, coins: { cp: 0, sp: 0, ep: 0, gp: 10, pp: 0 }, deathSaves: { succ: [false, false, false], fail: [false, false, false] }, activeConcentration: '', exhaustion: 0, attunement: [false, false, false], stats: { str: 15, dex: 12, con: 14, int: 10, wis: 11, cha: 8 }, saveProfs: { str: false, dex: false, con: false, int: false, wis: false, cha: false }, skillModes: {}, openAbilities: { str: false, dex: false, con: false, int: false, wis: false, cha: false }, openFeatureGroups: { species: true, background: true, class: true, subclass: true }, resources: [], locks: { name: false, species: false, charClass: false, bg: false }, inventory: [], features: [], classLevels: {}, subclasses: {}, spells: [], spellSlots: {}, levelUpPending: false, levelUpNote: '' };
+  return {
+    id, name: '', species: '', charClass: '', level: 1, bg: '', originFeat: '', inspiration: false,
+    hpCurrent: 12, hpMax: 12, hpTemp: 0, ac: 14, speed: 30, hitDiceRemaining: 1,
+    coins: { cp: 0, sp: 0, ep: 0, gp: 10, pp: 0 }, deathSaves: { succ: [false, false, false], fail: [false, false, false] },
+    activeConcentration: '', exhaustion: 0, attunement: [false, false, false],
+    stats: { str: 15, dex: 12, con: 14, int: 10, wis: 11, cha: 8 },
+    saveProfs: { str: false, dex: false, con: false, int: false, wis: false, cha: false },
+    skillModes: {}, openAbilities: { str: false, dex: false, con: false, int: false, wis: false, cha: false },
+    openFeatureGroups: { species: true, background: true, class: true, subclass: true },
+    resources: [], speciesAncestry: 'Red', goliathAncestry: "Fire's Burn", speciesUses: {},
+    locks: { name: false, species: false, charClass: false, bg: false },
+    inventory: [], features: [], classLevels: {}, subclasses: {}, spells: [], spellSlots: {},
+    levelUpPending: false, levelUpNote: ''
+  };
 }
 
 function renderRosterSelect() {
@@ -533,7 +567,7 @@ function renderAbilityAccordions() {
           ${skillsForStat.map(([name]) => `<div class="skill-row" data-skill="${name}"><span class="skill-roll"></span><div class="skill-toggles"><button class="mini-toggle" data-m="prof" type="button">P</button><button class="mini-toggle exp" data-m="exp" type="button">E</button></div></div>`).join('')}
         </div>
       `;
-      card.querySelector(`#${s}`)?.addEventListener('input', () => { renderAbilityAccordions(); saveHero(false); });
+      card.querySelector(`#${s}`)?.addEventListener('input', () => { renderAbilityAccordions(); renderSpeciesActions(); saveHero(false); });
       card.querySelector('.ability-toggle')?.addEventListener('click', () => { openAbilities[s] = !openAbilities[s]; renderAbilityAccordions(); saveHero(false); });
       card.querySelector('.save-row .mini-toggle')?.addEventListener('click', () => { saveProfs[s] = !saveProfs[s]; renderAbilityAccordions(); saveHero(false); });
       card.querySelectorAll('.skill-row[data-skill]').forEach(row => {
@@ -589,6 +623,183 @@ function renderCombatWeapons() {
     card.innerHTML = `<strong>${item.name}</strong><div class="item-meta">${item.stat || 'No dice'}${item.mastery && item.mastery !== 'None' ? ` • ${item.mastery}` : ''}</div><button class="rpg-btn primary" type="button">OPEN ATTACK DECK</button>`;
     card.querySelector('button').addEventListener('click', () => openItemPopup(item, idx));
     el.appendChild(card);
+  });
+}
+
+// ==================== SPECIES ACTION DECK ====================
+function getSpeciesActionDefs() {
+  const sp = $('charSpecies')?.value || '';
+  const lvl = Math.max(1, parseInt($('charLevel')?.value, 10) || 1);
+  const prof = getProfBonus();
+  const dc = 8 + getMod('con') + prof;
+  const defs = [];
+
+  if (sp === 'Dragonborn') {
+    const anc = DRAGONBORN_ANCESTRY[speciesAncestry] || DRAGONBORN_ANCESTRY.Red;
+    const diceCount = getBreathDiceCount(lvl);
+    defs.push({
+      key: 'breath', name: `Breath Weapon (${anc.dmgType})`, max: prof, reset: 'long',
+      meta: `${diceCount}d10 ${anc.dmgType} • DC ${dc} ${anc.save} • 15-ft Cone / 30-ft Line`,
+      actionLabel: 'ROLL BREATH',
+      onUse: () => animateDiceRoll(diceCount, 10, 0, `${speciesAncestry} Breath (${anc.dmgType})`)
+    });
+    if (lvl >= 5) {
+      defs.push({
+        key: 'flight', name: 'Draconic Flight', max: 1, reset: 'long',
+        meta: 'Bonus Action • Fly Speed = Speed for 10 min',
+        actionLabel: 'ACTIVATE FLIGHT',
+        onUse: () => showMessage('Draconic Flight active for 10 minutes!')
+      });
+    }
+  } else if (sp === 'Aasimar') {
+    defs.push({
+      key: 'healingHands', name: 'Healing Hands', max: 1, reset: 'long',
+      meta: `Magic Action • Heal ${prof}d4 HP`,
+      actionLabel: 'ROLL HEAL',
+      onUse: () => {
+        const heal = Array.from({ length: prof }, () => Math.floor(Math.random() * 4) + 1).reduce((a, b) => a + b, 0);
+        const maxHp = parseInt($('hpMax')?.value, 10) || 12;
+        const curHp = parseInt($('hpCurrent')?.value, 10) || 0;
+        if ($('hpCurrent')) $('hpCurrent').value = Math.min(maxHp, curHp + heal);
+        if (curHp + heal > 0) clearDeathSaves();
+        syncCombatStrip();
+        animateDiceRoll(prof, 4, 0, 'Healing Hands');
+      }
+    });
+    if (lvl >= 3) {
+      defs.push({
+        key: 'revelation', name: 'Celestial Revelation', max: 1, reset: 'long',
+        meta: `Bonus Action • +${prof} dmg/turn (1 min)`,
+        actionLabel: 'ROLL BONUS DMG',
+        onUse: () => animateDiceRoll(1, prof === 2 ? 4 : prof, 0, 'Celestial Revelation')
+      });
+    }
+  } else if (sp === 'Orc') {
+    defs.push({
+      key: 'adrenaline', name: 'Adrenaline Rush', max: prof, reset: 'short',
+      meta: `Bonus Action • Dash + ${prof} Temp HP`,
+      actionLabel: 'GAIN TEMP HP',
+      onUse: () => {
+        const curTemp = parseInt($('hpTemp')?.value, 10) || 0;
+        if ($('hpTemp')) $('hpTemp').value = Math.max(curTemp, prof);
+        syncCombatStrip();
+        showMessage(`Adrenaline Rush: Dashed & set Temp HP to at least ${prof}!`);
+      }
+    });
+    defs.push({
+      key: 'relentless', name: 'Relentless Endurance', max: 1, reset: 'long',
+      meta: 'Drop to 1 HP instead of 0 HP',
+      actionLabel: 'SET 1 HP',
+      onUse: () => {
+        if ($('hpCurrent') && (parseInt($('hpCurrent').value, 10) || 0) <= 0) $('hpCurrent').value = 1;
+        clearDeathSaves(); syncCombatStrip();
+        showMessage('Relentless Endurance triggered: standing at 1 HP!');
+      }
+    });
+  } else if (sp === 'Goliath') {
+    const g = GOLIATH_ANCESTRY[goliathAncestry] || GOLIATH_ANCESTRY["Fire's Burn"];
+    defs.push({
+      key: 'giantAncestry', name: `Giant Ancestry: ${goliathAncestry}`, max: prof, reset: 'long',
+      meta: `${g.dice} • ${g.desc}`,
+      actionLabel: 'ROLL BOON',
+      onUse: () => {
+        const bonus = g.modStat ? getMod(g.modStat) : 0;
+        const sides = parseInt(g.dice.slice(1), 10) || 10;
+        animateDiceRoll(1, sides, bonus, goliathAncestry);
+      }
+    });
+    if (lvl >= 5) {
+      defs.push({
+        key: 'largeForm', name: 'Large Form', max: 1, reset: 'long',
+        meta: 'Bonus Action • Large size, Adv on STR checks (10 min)',
+        actionLabel: 'ROLL STR CHECK',
+        onUse: () => animateDiceRoll(1, 20, getMod('str') - getExhaustionPenalty(), 'Large Form STR Check')
+      });
+    }
+  } else if (sp === 'Gnome') {
+    defs.push({
+      key: 'speakAnimals', name: 'Speak With Animals', max: prof, reset: 'long',
+      meta: 'Free casts/Long Rest (Forest/2024 utility)',
+      actionLabel: 'CAST UTILITY',
+      onUse: () => showMessage('Speak With Animals cast without a slot!')
+    });
+  } else if (sp === 'Halfling') {
+    defs.push({
+      key: 'luckReroll', name: 'Luck Reroll', max: 1, reset: 'manual',
+      meta: 'Reroll a d20 Test after rolling a 1',
+      actionLabel: 'ROLL d20',
+      onUse: () => animateDiceRoll(1, 20, -getExhaustionPenalty(), 'Halfling Luck Reroll')
+    });
+  } else if (sp === 'Dwarf') {
+    defs.push({
+      key: 'stonecunning', name: 'Stonecunning Check', max: 1, reset: 'manual',
+      meta: 'Bonus Action • Tremorsense 60 ft on stone',
+      actionLabel: 'ROLL CHECK',
+      onUse: () => animateDiceRoll(1, 20, prof - getExhaustionPenalty(), 'Stonecunning')
+    });
+  } else if (sp === 'Human') {
+    defs.push({
+      key: 'resourceful', name: 'Resourceful Inspiration', max: 1, reset: 'long',
+      meta: 'Auto-grants Heroic Inspiration on Long Rest',
+      actionLabel: 'GRANT INSP',
+      onUse: () => {
+        if ($('charInspiration')) $('charInspiration').checked = true;
+        syncCombatStrip();
+        showMessage('Heroic Inspiration granted!');
+      }
+    });
+  }
+  return defs;
+}
+
+function renderSpeciesActions() {
+  const box = $('speciesActionsBox');
+  const bar = $('speciesAncestryBar');
+  const list = $('speciesActionsList');
+  if (!box || !list) return;
+
+  const sp = $('charSpecies')?.value || '';
+  const defs = getSpeciesActionDefs();
+  box.style.display = sp && defs.length ? 'block' : 'none';
+
+  if (bar) {
+    if (sp === 'Dragonborn') {
+      bar.style.display = 'grid';
+      bar.innerHTML = `<label>Dragonborn Ancestry<select id="dragonAncestrySel">${Object.keys(DRAGONBORN_ANCESTRY).map(k => `<option value="${k}" ${k === speciesAncestry ? 'selected' : ''}>${k} (${DRAGONBORN_ANCESTRY[k].dmgType})</option>`).join('')}</select></label>`;
+      $('dragonAncestrySel')?.addEventListener('change', e => { speciesAncestry = e.target.value; renderSpeciesActions(); saveHero(false); });
+    } else if (sp === 'Goliath') {
+      bar.style.display = 'grid';
+      bar.innerHTML = `<label>Giant Ancestry Boon<select id="goliathAncestrySel">${Object.keys(GOLIATH_ANCESTRY).map(k => `<option value="${k}" ${k === goliathAncestry ? 'selected' : ''}>${k}</option>`).join('')}</select></label>`;
+      $('goliathAncestrySel')?.addEventListener('change', e => { goliathAncestry = e.target.value; renderSpeciesActions(); saveHero(false); });
+    } else {
+      bar.style.display = 'none';
+      bar.innerHTML = '';
+    }
+  }
+
+  list.innerHTML = '';
+  defs.forEach(def => {
+    if (speciesUses[def.key] === undefined) speciesUses[def.key] = def.max;
+    const rem = Math.min(def.max, speciesUses[def.key]);
+    const card = document.createElement('div');
+    card.className = 'journal-card';
+    card.innerHTML = `<div class="card-header"><strong>${def.name}</strong><span class="badge">${rem}/${def.max}</span></div><div class="hint">${def.meta}</div><div class="btn-row"><button class="rpg-btn primary use-sp-btn" type="button" ${rem <= 0 && def.reset !== 'manual' ? 'disabled' : ''}>${def.actionLabel}</button><button class="rpg-btn mini ref-sp-btn" type="button">RESET</button></div>`;
+    card.querySelector('.use-sp-btn')?.addEventListener('click', () => {
+      if (def.reset !== 'manual') {
+        if (rem <= 0) return;
+        speciesUses[def.key] = rem - 1;
+      }
+      $('itemModalTitle').textContent = `[ ${def.name.toUpperCase()} ]`;
+      $('itemModalDetails').textContent = def.meta;
+      $('itemModalActions').innerHTML = '';
+      $('diceRollArea').style.display = 'none';
+      $('itemModal').style.display = 'flex';
+      def.onUse();
+      renderSpeciesActions();
+      saveHero(false);
+    });
+    card.querySelector('.ref-sp-btn')?.addEventListener('click', () => { speciesUses[def.key] = def.max; renderSpeciesActions(); saveHero(false); });
+    list.appendChild(card);
   });
 }
 
@@ -654,6 +865,14 @@ function resetNewCharacter() {
 }
 
 // ==================== CENTRALIZED REST STATE ====================
+function resetSpeciesUsesForRest(type) {
+  const defs = getSpeciesActionDefs();
+  defs.forEach(def => {
+    if (type === 'short' && def.reset === 'short') speciesUses[def.key] = def.max;
+    if (type === 'long' && (def.reset === 'short' || def.reset === 'long')) speciesUses[def.key] = def.max;
+  });
+}
+
 function applyRestState(type, btn) {
   if (btn) { btn.classList.remove('rest-pressed'); void btn.offsetWidth; btn.classList.add('rest-pressed'); setTimeout(() => btn.classList.remove('rest-pressed'), 400); }
   const vitalsBox = $('combatVitalsBox');
@@ -675,6 +894,7 @@ function applyRestState(type, btn) {
       extra = ` Rolled 1d${sides} (${roll}) + CON = +${heal} HP.`;
     } else extra = ' No Hit Dice left.';
     resources.forEach(r => { if (r.reset === 'short') r.current = r.max; });
+    resetSpeciesUsesForRest('short');
     if (cls === 'Warlock' || classLevels.Warlock) { Object.keys(spellSlots).forEach(k => spellSlots[k].used = 0); extra += ' Pact slots restored!'; }
     syncActiveHeroUI(); saveHero(false);
     showToast('SHORT REST COMPLETE', 'short');
@@ -687,11 +907,13 @@ function applyRestState(type, btn) {
     const lvl = Math.max(1, parseInt($('charLevel').value, 10) || 1);
     hitDiceRemaining = Math.min(lvl, hitDiceRemaining + Math.max(1, Math.floor(lvl / 2)));
     resources.forEach(r => { if (r.reset === 'long' || r.reset === 'short') r.current = r.max; });
+    resetSpeciesUsesForRest('long');
+    if ($('charSpecies')?.value === 'Human' && $('charInspiration')) $('charInspiration').checked = true;
     const checkedBoxes = Array.from(document.querySelectorAll('#exhaustionBoxes input:checked'));
     if (checkedBoxes.length > 0) { checkedBoxes[checkedBoxes.length - 1].checked = false; updateExhaustion(); }
     syncActiveHeroUI(); saveHero(false);
     showToast('LONG REST: FULL HP & SLOTS', 'long');
-    showMessage('Long Rest complete! Full HP, slots, Hit Dice recovered, -1 Exhaustion.');
+    showMessage('Long Rest complete! Full HP, slots, Hit Dice, species charges recovered, -1 Exhaustion.');
   }
 }
 
@@ -761,7 +983,7 @@ function showLevelUpPreview(targetClass, isMulti) {
     }
     updateSlotsForClassLevel(targetClass, newClassLvl);
     levelUpPending = false; levelUpNote = ''; $('levelUpBanner').style.display = 'none'; $('levelUpModal').style.display = 'none';
-    updateMods(); updateProfileSummary(); renderFeatures(); syncTabVisibility(); saveHero(false);
+    updateMods(); updateProfileSummary(); renderFeatures(); renderSpeciesActions(); syncTabVisibility(); saveHero(false);
     showMessage(`Level Up complete! Welcome to Level ${newTotalLvl}.`);
   });
 }
@@ -970,7 +1192,8 @@ function getHeroData() {
     deathSaves: { succ: Array.from(document.querySelectorAll('.ds-succ')).map(c => c.checked), fail: Array.from(document.querySelectorAll('.ds-fail')).map(c => c.checked) },
     activeConcentration, exhaustion: document.querySelectorAll('#exhaustionBoxes input:checked').length,
     attunement: [!!$('attune1')?.checked, !!$('attune2')?.checked, !!$('attune3')?.checked],
-    stats: {}, saveProfs, skillModes, openAbilities, openFeatureGroups, resources, locks, inventory, features, classLevels, subclasses, spells, spellSlots, levelUpPending, levelUpNote
+    stats: {}, saveProfs, skillModes, openAbilities, openFeatureGroups, resources, speciesAncestry, goliathAncestry, speciesUses,
+    locks, inventory, features, classLevels, subclasses, spells, spellSlots, levelUpPending, levelUpNote
   };
   stats.forEach(s => hero.stats[s] = $(s)?.value ?? 10);
   return hero;
@@ -1006,6 +1229,9 @@ function loadHeroData(hero) {
   openAbilities = { str: false, dex: false, con: false, int: false, wis: false, cha: false, ...(h.openAbilities || {}) };
   openFeatureGroups = { species: true, background: true, class: true, subclass: true, ...(h.openFeatureGroups || {}) };
   resources = Array.isArray(h.resources) ? h.resources : [];
+  speciesAncestry = h.speciesAncestry || 'Red';
+  goliathAncestry = h.goliathAncestry || "Fire's Burn";
+  speciesUses = h.speciesUses || {};
   locks = h.locks || { name: !!h.name, species: !!h.species, charClass: !!h.charClass, bg: !!h.bg };
   inventory = Array.isArray(h.inventory) ? h.inventory : []; features = Array.isArray(h.features) ? h.features : [];
   classLevels = h.classLevels || {}; subclasses = h.subclasses || {};
