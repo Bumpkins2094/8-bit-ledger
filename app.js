@@ -306,6 +306,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Subtle delegated press feedback across interactive buttons
+  document.addEventListener('pointerdown', e => {
+    const target = e.target.closest('.rpg-btn, .mini-toggle, .cond-chip, .collapse-btn');
+    if (!target || target.disabled) return;
+    target.classList.remove('tap-pulse');
+    void target.offsetWidth;
+    target.classList.add('tap-pulse');
+    clearTimeout(target._tapTimer);
+    target._tapTimer = setTimeout(() => target.classList.remove('tap-pulse'), 260);
+  }, { passive: true });
+
   // DM Forge Gate
   $('unlockDmForgeBtn')?.addEventListener('click', () => {
     if ((($('dmPasscodeInput')?.value || '').trim()) === DM_PASSCODE) { dmUnlocked = true; $('dmLockError').style.display = 'none'; $('dmPasscodeInput').value = ''; syncDmLockGate(); }
