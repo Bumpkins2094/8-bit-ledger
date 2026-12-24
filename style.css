@@ -275,6 +275,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .rpg-btn.armed { background: #fff; color: var(--red); border-color: var(--red); }
 .item-card .rpg-btn.danger, .card-header .rpg-btn.danger { padding: 4px 8px; margin-top: 0; }
 .rpg-btn.accent { background: var(--accent); color: #0c0e1a; border-color: #fff; }
+.rpg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Rest Animations & Toast */
 .rpg-btn.rest-pressed { animation: restButtonSnap 0.35s ease; }
